@@ -341,7 +341,7 @@ struct LegalView: View {
             switch kind {
             case .privacy:
                 ScreenTitle(title: Loc.s("Gizlilik politikası"))
-                Text(Loc.s("Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz."))
+                Text(Loc.s("Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz. Yakındaki camiler Apple Haritalar ile aranır; bu arama Apple'ın gizlilik koşullarına tabidir."))
             case .imprint:
                 ScreenTitle(title: Loc.s("Künye (Impressum)"))
                 Text(verbatim: "\(LegalInfo.name)\n\(LegalInfo.address)\nE-Mail: \(LegalInfo.email)")

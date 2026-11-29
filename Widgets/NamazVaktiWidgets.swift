@@ -15,9 +15,6 @@ private extension View {
     func brandBackground() -> some View {
         containerBackground(for: .widget) { Theme.heroGradient }
     }
-    func cardBackground() -> some View {
-        containerBackground(for: .widget) { Theme.card }
-    }
 }
 
 // MARK: - Next prayer (all sizes + Lock Screen)
@@ -170,7 +167,7 @@ struct NextPrayerView: View {
 struct SixTimesWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "SixTimes", provider: PrayerProvider()) { entry in
-            SixTimesView(entry: entry).cardBackground()
+            SixTimesView(entry: entry).brandBackground()
         }
         .configurationDisplayName(Loc.s("Günün vakitleri"))
         .description(Loc.s("Altı vakit küçük bir karede"))
@@ -179,42 +176,65 @@ struct SixTimesWidget: Widget {
 }
 
 struct SixTimesView: View {
+    @Environment(\.widgetRenderingMode) private var mode
     let entry: PrayerEntry
+
+    /// After Isha the list switches to tomorrow, so the highlighted Imsak matches the countdown.
+    private var shown: DayTimes? {
+        guard let m = entry.moment, let t = entry.times else { return entry.times }
+        if m.nextDate > t.time(.isha), let tomorrow = PrayerEngine.times(for: m.nextDate, place: entry.place) {
+            return tomorrow
+        }
+        return t
+    }
+
     var body: some View {
+        let full = mode == .fullColor
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 4) {
-                Text(verbatim: entry.place.city).font(.caption2.weight(.bold)).foregroundStyle(Theme.muted).lineLimit(1)
+                Text(verbatim: entry.place.city).font(.caption2.weight(.bold)).lineLimit(1)
+                    .foregroundStyle(full ? Theme.goldText : .primary)
                 Spacer(minLength: 2)
                 if let m = entry.moment {
                     Text(Fmt.inRelative(m.nextDate.timeIntervalSince(entry.date)))
                         .font(.system(size: 9, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
                         .padding(.horizontal, 6).padding(.vertical, 2)
-                        .background(Theme.softGold, in: Capsule()).foregroundStyle(Theme.goldInk)
+                        .background { if full { Capsule().fill(Theme.cream.opacity(0.14)) } }
+                        .foregroundStyle(full ? Theme.cream : .primary)
+                        .widgetAccentable()
                 }
             }
-            if let t = entry.times {
+            if let t = shown {
                 VStack(spacing: 1) {
-                    ForEach(PrayerKind.allCases) { k in row(k, t) }
+                    ForEach(PrayerKind.allCases) { k in row(k, t, full: full) }
                 }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 
-    private func row(_ k: PrayerKind, _ t: DayTimes) -> some View {
+    private func row(_ k: PrayerKind, _ t: DayTimes, full: Bool) -> some View {
         let isNext = k == entry.moment?.next
-        let isNow = k == entry.moment?.current
-        let passed = t.time(k) < entry.date && !isNow
+        let isToday = Calendar.current.isDate(t.day, inSameDayAs: entry.date) || t.day <= entry.date
+        let isNow = isToday && k == entry.moment?.current
+        let passed = isToday && t.time(k) < entry.date && !isNow
+        let shape = RoundedRectangle(cornerRadius: 6, style: .continuous)
         return HStack(spacing: 5) {
-            Circle().fill(isNow ? Theme.gold : Color.clear).frame(width: 4, height: 4)
+            Circle().fill(isNow ? (full ? Theme.gold : Color.primary) : Color.clear).frame(width: 4, height: 4)
             Text(k.name).font(.system(size: 12, weight: isNext ? .bold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
             Spacer(minLength: 2)
             Text(Fmt.time(t.time(k))).font(.system(size: 12, weight: .bold, design: .rounded)).monospacedDigit()
         }
-        .foregroundStyle(isNext ? Theme.onAccent : Theme.text)
-        .opacity(passed ? 0.4 : 1)
+        .foregroundStyle(full ? (isNext ? Theme.gold : Theme.cream) : Color.primary)
+        .opacity(passed ? 0.45 : 1)
         .padding(.horizontal, 5).frame(height: 18)
-        .background(isNext ? Theme.accent : Color.clear, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .background {
+            // In the clear / tinted styles a filled background turns into a white block, so outline it instead.
+            if isNext {
+                if full { shape.fill(Theme.gold.opacity(0.2)) } else { shape.stroke(Color.primary.opacity(0.6), lineWidth: 1) }
+            }
+        }
+        .widgetAccentable(isNext)
     }
 }
 

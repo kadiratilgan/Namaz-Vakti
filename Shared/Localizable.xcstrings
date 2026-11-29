@@ -9685,29 +9685,6 @@
         }
       }
     },
-    "Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Namaz Vakti does not collect personal data. Your location is used only on your device to calculate prayer times and the Qibla direction and is never sent to a server. The app contains no ads, analytics or tracking. Calendar access is used only when you ask to add the prayer times to your calendar; the app does not read your other events."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Namaz Vakti erhebt keine personenbezogenen Daten. Dein Standort wird nur auf deinem Gerät genutzt, um Gebetszeiten und die Qibla-Richtung zu berechnen, und nie an einen Server gesendet. Die App enthält keine Werbung, Analyse- oder Tracking-Tools. Der Kalenderzugriff wird nur genutzt, wenn du die Gebetszeiten in deinen Kalender eintragen lässt; andere Termine liest die App nicht."
-          }
-        }
-      }
-    },
     "Namaz Vakti takvimi silindi.": {
       "extractionState": "manual",
       "localizations": {
@@ -10256,6 +10233,98 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erinnerungen zwischen 23:00 und 04:30 kommen lautlos; Gebetszeit-Mitteilungen immer mit Ton"
+          }
+        }
+      }
+    },
+    "Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz. Yakındaki camiler Apple Haritalar ile aranır; bu arama Apple'ın gizlilik koşullarına tabidir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz. Yakındaki camiler Apple Haritalar ile aranır; bu arama Apple'ın gizlilik koşullarına tabidir."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz Vakti does not collect personal data. Your location is used only on your device to calculate prayer times and the Qibla direction and is never sent to a server. The app contains no ads, analytics or tracking. Calendar access is used only when you ask to add the prayer times to your calendar; the app does not read your other events. Nearby mosques are searched with Apple Maps; that search is subject to Apple's privacy terms."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz Vakti erhebt keine personenbezogenen Daten. Dein Standort wird nur auf deinem Gerät genutzt, um Gebetszeiten und die Qibla-Richtung zu berechnen, und nie an einen Server gesendet. Die App enthält keine Werbung, Analyse- oder Tracking-Tools. Der Kalenderzugriff wird nur genutzt, wenn du die Gebetszeiten in deinen Kalender eintragen lässt; andere Termine liest die App nicht. Moscheen in der Nähe werden mit Apple Karten gesucht; diese Suche unterliegt den Datenschutzbestimmungen von Apple."
+          }
+        }
+      }
+    },
+    "YAKINDAKİ CAMİLER": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YAKINDAKİ CAMİLER"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NEARBY MOSQUES"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MOSCHEEN IN DER NÄHE"
+          }
+        }
+      }
+    },
+    "Camiler aranıyor…": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camiler aranıyor…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching for mosques…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moscheen werden gesucht…"
+          }
+        }
+      }
+    },
+    "Apple Haritalar'da yol tarifi açar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Haritalar'da yol tarifi açar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens directions in Apple Maps"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet die Route in Apple Karten"
           }
         }
       }
