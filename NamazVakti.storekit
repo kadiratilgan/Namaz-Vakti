@@ -1,0 +1,94 @@
+{
+  "identifier": "A1B2C3D4",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "2989099276",
+      "localizations": [
+        {
+          "description": "Uygulamanın geliştirilmesine isteğe bağlı destek",
+          "displayName": "Kahve ısmarla",
+          "locale": "tr"
+        },
+        {
+          "description": "Optional support for the app's development",
+          "displayName": "Buy me a coffee",
+          "locale": "en_US"
+        },
+        {
+          "description": "Freiwillige Unterstützung der App-Entwicklung",
+          "displayName": "Einen Kaffee spendieren",
+          "locale": "de"
+        }
+      ],
+      "productID": "com.kadiratilgan.namazvakti.tip.coffee",
+      "referenceName": "Kahve ısmarla",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "1604242841",
+      "localizations": [
+        {
+          "description": "Uygulamanın geliştirilmesine isteğe bağlı destek",
+          "displayName": "Yemek ısmarla",
+          "locale": "tr"
+        },
+        {
+          "description": "Optional support for the app's development",
+          "displayName": "Buy me a meal",
+          "locale": "en_US"
+        },
+        {
+          "description": "Freiwillige Unterstützung der App-Entwicklung",
+          "displayName": "Ein Essen spendieren",
+          "locale": "de"
+        }
+      ],
+      "productID": "com.kadiratilgan.namazvakti.tip.meal",
+      "referenceName": "Yemek ısmarla",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "14.19",
+      "familyShareable": false,
+      "internalID": "1764432184",
+      "localizations": [
+        {
+          "description": "Uygulamanın geliştirilmesine isteğe bağlı destek",
+          "displayName": "Gelişime destek",
+          "locale": "tr"
+        },
+        {
+          "description": "Optional support for the app's development",
+          "displayName": "Support development",
+          "locale": "en_US"
+        },
+        {
+          "description": "Freiwillige Unterstützung der App-Entwicklung",
+          "displayName": "Die Weiterentwicklung unterstützen",
+          "locale": "de"
+        }
+      ],
+      "productID": "com.kadiratilgan.namazvakti.tip.develop",
+      "referenceName": "Gelişime destek",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "",
+    "_developerTeamID": "4T6TNR635C",
+    "_failTransactionsEnabled": false,
+    "_locale": "de_DE",
+    "_storefront": "DEU",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

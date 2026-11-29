@@ -191,5 +191,6 @@ schemes:
         - NamazVaktiUITests
     run:
       config: Debug
+      storeKitConfiguration: NamazVakti.storekit
     archive:
       config: Release
