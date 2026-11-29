@@ -99,8 +99,6 @@ struct AyarlarView: View {
                         RowDivider()
                         linkRow(Loc.s("Gizlilik politikası"), value: nil, subtitle: nil) { LegalView(kind: .privacy) }
                         RowDivider()
-                        linkRow(Loc.s("Künye (Impressum)"), value: nil, subtitle: nil) { LegalView(kind: .imprint) }
-                        RowDivider()
                         Link(destination: URL(string: "mailto:\(LegalInfo.email)")!) {
                             HStack {
                                 Text(Loc.s("Bize ulaşın")).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
@@ -267,7 +265,7 @@ struct KonumView: View {
 enum LegalInfo {
     static let name = "[AD SOYAD]"
     static let address = "[SOKAK NO, POSTA KODU ŞEHİR, ÜLKE]"
-    static let email = "destek@example.com"
+    static let email = "katechie@gmx.com"
 }
 
 struct LegalView: View {
