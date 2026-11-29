@@ -44,51 +44,94 @@ struct VakitlerView: View {
 
 private struct Hero: View {
     @EnvironmentObject private var state: AppState
+    @Environment(\.colorScheme) private var scheme
     let now: Date
     let moment: PrayerMoment
+
+    private var light: Bool { scheme == .light }
+    private var ink: Color { light ? Theme.deep : Theme.cream }
+    private var label: Color { light ? Theme.bordo.opacity(0.75) : Theme.goldText }
+    private var countdownStyle: AnyShapeStyle {
+        light ? AnyShapeStyle(LinearGradient(colors: [Theme.bordo, Color(hex: 0xB5475F)], startPoint: .leading, endPoint: .trailing))
+              : AnyShapeStyle(Theme.gold)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(Fmt.longDate(now)).font(.subheadline.weight(.semibold))
-                    Text(PrayerEngine.hijriString(now)).font(.footnote).foregroundStyle(Theme.goldText)
+                    Text(PrayerEngine.hijriString(now)).font(.footnote).foregroundStyle(light ? Theme.goldInk : Theme.goldText)
                 }
                 Spacer()
                 Text(verbatim: state.calcMethod.badge).font(.caption.weight(.semibold)).tracking(1)
                     .padding(.horizontal, 10).padding(.vertical, 5)
-                    .background(Theme.cream.opacity(0.14), in: RoundedRectangle(cornerRadius: 10))
+                    .background(light ? AnyShapeStyle(.white.opacity(0.55)) : AnyShapeStyle(Theme.cream.opacity(0.14)),
+                                in: Capsule())
+                    .overlay(Capsule().stroke(light ? Theme.bordo.opacity(0.12) : .clear, lineWidth: 1))
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(Loc.s("Şu anki vakit")).font(.caption.weight(.medium)).foregroundStyle(Theme.goldText)
+                Text(Loc.s("Şu anki vakit")).font(.caption.weight(.medium)).foregroundStyle(label)
                 Text(moment.current.name).font(.system(size: 44, weight: .bold, design: .rounded))
             }
-            Rectangle().fill(Theme.cream.opacity(0.18)).frame(height: 1)
+            Rectangle().fill(light ? Theme.bordo.opacity(0.1) : Theme.cream.opacity(0.18)).frame(height: 1)
             HStack(alignment: .bottom) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(Loc.s("Vaktin çıkmasına kalan")).font(.caption.weight(.medium)).foregroundStyle(Theme.goldText)
+                    Text(Loc.s("Vaktin çıkmasına kalan")).font(.caption.weight(.medium)).foregroundStyle(label)
                     Text(Fmt.countdown(moment.nextDate.timeIntervalSince(now)))
                         .font(.system(size: 36, weight: .bold, design: .rounded)).monospacedDigit()
-                        .foregroundStyle(Theme.gold)
+                        .foregroundStyle(countdownStyle)
+                        .contentTransition(.numericText())
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 4) {
-                    Text(Loc.s("Saat")).font(.caption.weight(.medium)).foregroundStyle(Theme.goldText)
+                    Text(Loc.s("Saat")).font(.caption.weight(.medium)).foregroundStyle(label)
                     Text(Fmt.time(now)).font(.system(size: 22, weight: .semibold, design: .rounded)).monospacedDigit()
                 }
             }
-            ProgressView(value: moment.progress(at: now)).tint(Theme.gold)
+            progressBar
             HStack {
                 Text(verbatim: "\(moment.current.name) \(Fmt.time(moment.currentStart))")
                 Spacer()
                 Text(verbatim: "\(moment.next.name) \(Fmt.time(moment.nextDate))")
             }
-            .font(.caption).foregroundStyle(Theme.goldText).monospacedDigit()
+            .font(.caption).foregroundStyle(label).monospacedDigit()
         }
-        .foregroundStyle(Theme.cream)
+        .foregroundStyle(ink)
         .padding(20)
-        .background(Theme.heroGradient, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .background { background }
         .accessibilityElement(children: .combine)
+    }
+
+    private var progressBar: some View {
+        GeometryReader { g in
+            ZStack(alignment: .leading) {
+                Capsule().fill(light ? Theme.bordo.opacity(0.1) : Theme.cream.opacity(0.18))
+                Capsule()
+                    .fill(light ? LinearGradient(colors: [Theme.bordo, Theme.gold], startPoint: .leading, endPoint: .trailing)
+                                : LinearGradient(colors: [Theme.gold, Theme.gold], startPoint: .leading, endPoint: .trailing))
+                    .frame(width: max(8, g.size.width * moment.progress(at: now)))
+            }
+        }
+        .frame(height: 6)
+    }
+
+    @ViewBuilder private var background: some View {
+        let shape = RoundedRectangle(cornerRadius: 28, style: .continuous)
+        if light {
+            ZStack {
+                // soft colour blobs that the glass blurs
+                Circle().fill(Theme.bordo.opacity(0.35)).frame(width: 220).blur(radius: 60).offset(x: -110, y: -70)
+                Circle().fill(Theme.gold.opacity(0.45)).frame(width: 200).blur(radius: 60).offset(x: 120, y: 80)
+                shape.fill(.ultraThinMaterial)
+                shape.fill(LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.2)], startPoint: .topLeading, endPoint: .bottomTrailing))
+            }
+            .clipShape(shape)
+            .overlay(shape.stroke(LinearGradient(colors: [.white, Theme.bordo.opacity(0.12)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
+            .shadow(color: Theme.bordo.opacity(0.12), radius: 24, y: 12)
+        } else {
+            shape.fill(Theme.heroGradient)
+        }
     }
 }
 
