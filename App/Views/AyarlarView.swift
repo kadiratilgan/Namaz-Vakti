@@ -15,8 +15,6 @@ struct AyarlarView: View {
             ScreenScroll {
                 ScreenTitle(title: Loc.s("Ayarlar"))
 
-                SupportCard()
-
                 SectionTitle(key: "GÖRÜNÜM")
                 Card {
                     VStack(alignment: .leading, spacing: 10) {
@@ -134,6 +132,8 @@ struct AyarlarView: View {
                     }
                     .padding(.horizontal, 14)
                 }
+
+                SupportCard().padding(.top, 8)
             }
             .toolbar(.hidden, for: .navigationBar)
         }
