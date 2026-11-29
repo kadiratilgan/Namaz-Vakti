@@ -99,7 +99,7 @@ private struct Hero: View {
         }
         .foregroundStyle(ink)
         .padding(20)
-        .background { background }
+        .background { HeroBackground() }
         .accessibilityElement(children: .combine)
     }
 
@@ -116,23 +116,6 @@ private struct Hero: View {
         .frame(height: 6)
     }
 
-    @ViewBuilder private var background: some View {
-        let shape = RoundedRectangle(cornerRadius: 28, style: .continuous)
-        if light {
-            ZStack {
-                // soft colour blobs that the glass blurs
-                Circle().fill(Theme.bordo.opacity(0.35)).frame(width: 220).blur(radius: 60).offset(x: -110, y: -70)
-                Circle().fill(Theme.gold.opacity(0.45)).frame(width: 200).blur(radius: 60).offset(x: 120, y: 80)
-                shape.fill(.ultraThinMaterial)
-                shape.fill(LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.2)], startPoint: .topLeading, endPoint: .bottomTrailing))
-            }
-            .clipShape(shape)
-            .overlay(shape.stroke(LinearGradient(colors: [.white, Theme.bordo.opacity(0.12)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
-            .shadow(color: Theme.bordo.opacity(0.12), radius: 24, y: 12)
-        } else {
-            shape.fill(Theme.heroGradient)
-        }
-    }
 }
 
 private struct TimesList: View {

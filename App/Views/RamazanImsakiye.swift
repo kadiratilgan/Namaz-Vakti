@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Ramadan imsakiye shown in the calendar tab: the current Ramadan, or the next one.
 struct RamazanImsakiye: View {
+    @Environment(\.colorScheme) private var scheme
     @EnvironmentObject private var state: AppState
 
     private var days: [Date] {
@@ -33,15 +34,15 @@ struct RamazanImsakiye: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(Loc.f("Ramazan %@", String(PrayerEngine.hijriYear(first)))).font(.title3.bold())
                     Text(verbatim: "\(Fmt.shortDate(first)) – \(Fmt.shortDate(last)) · \(state.place.city)")
-                        .font(.footnote).foregroundStyle(Theme.goldText)
+                        .font(.footnote).foregroundStyle(scheme == .light ? Theme.goldInk : Theme.goldText)
                     if !PrayerEngine.isRamadan(Date()) {
                         let n = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: first).day ?? 0
-                        Text(Loc.f("Ramazan'a %lld gün kaldı", n)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.gold)
+                        Text(Loc.f("Ramazan'a %lld gün kaldı", n)).font(.subheadline.weight(.semibold)).foregroundStyle(scheme == .light ? Theme.bordo : Theme.gold)
                     }
                 }
-                .foregroundStyle(Theme.cream)
+                .foregroundStyle(scheme == .light ? Theme.deep : Theme.cream)
                 .padding(18).frame(maxWidth: .infinity, alignment: .leading)
-                .background(Theme.heroGradient, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .background { HeroBackground(cornerRadius: 22) }
             }
             Card(padding: 8) {
                 VStack(spacing: 2) {

@@ -131,3 +131,26 @@ struct CheckCircle: View {
         .frame(width: size, height: size)
     }
 }
+
+/// Bordo gradient in dark mode, frosted glass with soft colour glow in light mode.
+struct HeroBackground: View {
+    @Environment(\.colorScheme) private var scheme
+    var cornerRadius: CGFloat = 28
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        if scheme == .light {
+            ZStack {
+                Circle().fill(Theme.bordo.opacity(0.35)).frame(width: 220).blur(radius: 60).offset(x: -110, y: -60)
+                Circle().fill(Theme.gold.opacity(0.45)).frame(width: 200).blur(radius: 60).offset(x: 120, y: 60)
+                shape.fill(.ultraThinMaterial)
+                shape.fill(LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.2)], startPoint: .topLeading, endPoint: .bottomTrailing))
+            }
+            .clipShape(shape)
+            .overlay(shape.stroke(LinearGradient(colors: [.white, Theme.bordo.opacity(0.12)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
+            .shadow(color: Theme.bordo.opacity(0.12), radius: 24, y: 12)
+        } else {
+            shape.fill(Theme.heroGradient)
+        }
+    }
+}
