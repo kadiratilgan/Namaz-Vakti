@@ -49,21 +49,42 @@ struct NextPrayerView: View {
     }
 
     private var small: some View {
-        VStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: 0) {
             if let m = entry.moment {
-                ZStack {
-                    RingProgress(progress: m.progress(at: entry.date), lineWidth: 8)
-                    VStack(spacing: 0) {
-                        Text(verbatim: "\(Fmt.minutes(m.nextDate.timeIntervalSince(entry.date)))")
-                            .font(.system(size: 26, weight: .bold, design: .rounded))
-                        Text(Loc.s("dakika")).font(.caption2).foregroundStyle(Theme.goldText)
+                HStack(spacing: 5) {
+                    Image(systemName: m.current.symbol).font(.caption2.weight(.bold))
+                    Text(verbatim: entry.place.city).font(.caption2.weight(.semibold)).lineLimit(1)
+                }
+                .foregroundStyle(Theme.goldText)
+                Spacer(minLength: 0)
+                Text(Loc.s(m.next.untilKey)).font(.caption.weight(.medium)).foregroundStyle(Theme.cream.opacity(0.75))
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                Countdown(to: m.nextDate)
+                    .font(.system(size: 30, weight: .bold, design: .rounded))
+                    .foregroundStyle(Theme.cream)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                Spacer(minLength: 0)
+                GeometryReader { g in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Theme.cream.opacity(0.18))
+                        Capsule().fill(Theme.gold).frame(width: max(6, g.size.width * m.progress(at: entry.date)))
                     }
                 }
-                .frame(width: 92, height: 92)
-                Text(verbatim: "\(m.next.name) · \(Fmt.time(m.nextDate))").font(.footnote.weight(.semibold))
+                .frame(height: 5)
+                .padding(.bottom, 8)
+                HStack(alignment: .firstTextBaseline) {
+                    Text(m.next.name).font(.subheadline.weight(.bold))
+                    Spacer(minLength: 4)
+                    Text(Fmt.time(m.nextDate)).font(.system(.subheadline, design: .rounded).weight(.bold)).monospacedDigit()
+                        .foregroundStyle(Theme.gold)
+                }
+                .foregroundStyle(Theme.cream)
             }
         }
-        .foregroundStyle(Theme.cream)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .background(alignment: .topTrailing) {
+            MosqueMark().frame(width: 64, height: 64).opacity(0.12).offset(x: 14, y: -10)
+        }
     }
 
     private var medium: some View {
@@ -160,32 +181,40 @@ struct SixTimesWidget: Widget {
 struct SixTimesView: View {
     let entry: PrayerEntry
     var body: some View {
-        VStack(spacing: 6) {
-            HStack {
-                Text(verbatim: entry.place.city).font(.caption2.bold()).lineLimit(1)
-                Spacer()
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 4) {
+                Text(verbatim: entry.place.city).font(.caption2.weight(.bold)).foregroundStyle(Theme.muted).lineLimit(1)
+                Spacer(minLength: 2)
                 if let m = entry.moment {
-                    Text(verbatim: "\(m.next.name) \(Fmt.minutes(m.nextDate.timeIntervalSince(entry.date))) " + Loc.s("dk"))
-                        .font(.caption2.bold()).foregroundStyle(Theme.accent).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(Fmt.inRelative(m.nextDate.timeIntervalSince(entry.date)))
+                        .font(.system(size: 9, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                        .padding(.horizontal, 6).padding(.vertical, 2)
+                        .background(Theme.softGold, in: Capsule()).foregroundStyle(Theme.goldInk)
                 }
             }
             if let t = entry.times {
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 4), GridItem(.flexible(), spacing: 4)], spacing: 4) {
-                    ForEach(PrayerKind.allCases) { k in
-                        let next = k == entry.moment?.next
-                        VStack(alignment: .leading, spacing: 0) {
-                            Text(k.name).font(.system(size: 10)).lineLimit(1).minimumScaleFactor(0.7)
-                                .foregroundStyle(next ? Theme.onAccent : Theme.muted)
-                            Text(Fmt.time(t.time(k))).font(.system(size: 15, weight: .bold, design: .rounded)).monospacedDigit()
-                                .foregroundStyle(next ? Theme.onAccent : Theme.text)
-                        }
-                        .padding(.horizontal, 7).padding(.vertical, 4)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(next ? Theme.accent : Theme.line.opacity(0.6), in: RoundedRectangle(cornerRadius: 9))
-                    }
+                VStack(spacing: 1) {
+                    ForEach(PrayerKind.allCases) { k in row(k, t) }
                 }
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    }
+
+    private func row(_ k: PrayerKind, _ t: DayTimes) -> some View {
+        let isNext = k == entry.moment?.next
+        let isNow = k == entry.moment?.current
+        let passed = t.time(k) < entry.date && !isNow
+        return HStack(spacing: 5) {
+            Circle().fill(isNow ? Theme.gold : Color.clear).frame(width: 4, height: 4)
+            Text(k.name).font(.system(size: 12, weight: isNext ? .bold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
+            Spacer(minLength: 2)
+            Text(Fmt.time(t.time(k))).font(.system(size: 12, weight: .bold, design: .rounded)).monospacedDigit()
+        }
+        .foregroundStyle(isNext ? Theme.onAccent : Theme.text)
+        .opacity(passed ? 0.4 : 1)
+        .padding(.horizontal, 5).frame(height: 18)
+        .background(isNext ? Theme.accent : Color.clear, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
     }
 }
 
