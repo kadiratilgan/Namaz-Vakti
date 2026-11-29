@@ -10236,6 +10236,29 @@
           }
         }
       }
+    },
+    "23:00 – 04:30 arası hatırlatmalar sessiz gelir; vakit girdi bildirimleri her zaman sesli": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "23:00 – 04:30 arası hatırlatmalar sessiz gelir; vakit girdi bildirimleri her zaman sesli"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders between 23:00 and 04:30 arrive silently; prayer-time notifications always play a sound"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen zwischen 23:00 und 04:30 kommen lautlos; Gebetszeit-Mitteilungen immer mit Ton"
+          }
+        }
+      }
     }
   }
 }

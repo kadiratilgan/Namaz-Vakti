@@ -107,11 +107,20 @@ final class AppState: ObservableObject {
 
     // MARK: Side effects
 
+    private var pendingChange: Task<Void, Never>?
+
+    /// Recomputes everything that depends on the times. Debounced, so tapping a stepper several times
+    /// or applying a preset (three settings at once) only reschedules once.
     func afterChange() {
-        reschedule()
-        syncLiveActivity()
-        SharedStore.reloadWidgets()
-        if CalendarExport.isSyncing { try? CalendarExport.sync(place: place) }
+        pendingChange?.cancel()
+        pendingChange = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: 400_000_000)
+            guard let self, !Task.isCancelled else { return }
+            self.reschedule()
+            self.syncLiveActivity()
+            SharedStore.reloadWidgets()
+            if CalendarExport.isSyncing { _ = try? CalendarExport.sync(place: self.place) }
+        }
     }
 
     /// Applies one of the organisation presets.

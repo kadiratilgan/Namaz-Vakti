@@ -13,7 +13,9 @@ enum CalendarExport {
 
     static func requestAccess() async -> Bool {
         if hasAccess { return true }
-        return (try? await store.requestFullAccessToEvents()) ?? false
+        let granted = (try? await store.requestFullAccessToEvents()) ?? false
+        if granted { store.reset() }   // the store only sees the user's calendars after a reset
+        return granted
     }
 
     /// Writes the next 30 days into the app's own calendar, replacing what was there. Returns the number of events.

@@ -32,7 +32,7 @@ struct BildirimlerView: View {
             SectionTitle(key: "GENEL")
             Card(padding: 0) {
                 VStack(spacing: 0) {
-                    ToggleRow(title: Loc.s("Sessiz saatler"), subtitle: Loc.s("23:00 – 04:30 arası sessiz (İmsak hariç)"), isOn: $state.notif.quietHours)
+                    ToggleRow(title: Loc.s("Sessiz saatler"), subtitle: Loc.s("23:00 – 04:30 arası hatırlatmalar sessiz gelir; vakit girdi bildirimleri her zaman sesli"), isOn: $state.notif.quietHours)
                     RowDivider()
                     ToggleRow(title: Loc.s("Sessiz modda titreşim"), subtitle: Loc.s("Bildirimler ses çalmaz, yalnızca titreşir"), isOn: $state.notif.vibrateOnly)
                 }

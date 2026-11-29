@@ -26,11 +26,13 @@ struct NamazVaktiApp: App {
             }
         }
         .backgroundTask(.appRefresh(Self.refreshTaskID)) {
+            // Await the work itself: the system may suspend the app as soon as this closure returns.
+            await NotificationService.reschedule(place: SharedStore.place, settings: NotifSettings.stored,
+                                                 special: SpecialReminders.stored)
             await MainActor.run {
-                let s = AppState()
-                s.reschedule()
-                s.syncLiveActivity()
+                AppState().syncLiveActivity()
                 SharedStore.reloadWidgets()
+                if CalendarExport.isSyncing { _ = try? CalendarExport.sync(place: SharedStore.place) }
             }
             Self.scheduleRefresh()
         }
@@ -59,7 +61,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
-        let info = response.notification.request.content.userInfo
         switch response.actionIdentifier {
         case NotificationService.Action.snooze:
             NotificationService.snooze(response.notification.request.content)

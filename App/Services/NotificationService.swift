@@ -114,9 +114,10 @@ enum NotificationService {
             }
         }
 
+        // Nothing is dropped during quiet hours: in northern Europe Isha can be after 23:00 in summer.
+        // Reminders in quiet hours arrive silently instead; the prayer-time notifications themselves keep their sound.
         let upcoming = items
             .filter { $0.date > now }
-            .filter { $0.alwaysAllowed || !settings.quietHours || !inQuietHours($0.date) }
             .sorted { $0.date < $1.date }
             .prefix(60)
 
@@ -126,8 +127,9 @@ enum NotificationService {
             content.body = p.body
             content.userInfo = p.info
             if let c = p.category { content.categoryIdentifier = c }
-            content.sound = sound(p.sound, vibrateOnly: settings.vibrateOnly)
-            content.interruptionLevel = .timeSensitive
+            let quiet = settings.quietHours && !p.alwaysAllowed && !p.id.hasSuffix(".start") && inQuietHours(p.date)
+            content.sound = quiet ? nil : sound(p.sound, vibrateOnly: settings.vibrateOnly)
+            content.interruptionLevel = quiet ? .passive : .timeSensitive
             let comps = cal.dateComponents([.year, .month, .day, .hour, .minute, .second], from: p.date)
             let request = UNNotificationRequest(identifier: p.id, content: content,
                                                 trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false))
