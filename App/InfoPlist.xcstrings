@@ -47,6 +47,29 @@
           }
         }
       }
+    },
+    "NSCalendarsFullAccessUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz vakitlerini, istediğin zaman ayrı bir “Namaz Vakti” takvimine eklemek ve güncel tutmak için."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To add the prayer times to a separate “Namaz Vakti” calendar when you ask and keep it up to date."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um die Gebetszeiten auf Wunsch in einen eigenen Kalender „Namaz Vakti“ einzutragen und aktuell zu halten."
+          }
+        }
+      }
     }
   }
 }

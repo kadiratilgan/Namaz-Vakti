@@ -8833,6 +8833,1409 @@
           }
         }
       }
+    },
+    "%lld dk önce": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dk önce"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min before"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Min. vorher"
+          }
+        }
+      }
+    },
+    "%lld vakit takvime eklendi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld vakit takvime eklendi."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld prayer times added to your calendar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Gebetszeiten wurden zum Kalender hinzugefügt."
+          }
+        }
+      }
+    },
+    "12 saat": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 saat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12-hour"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 Std."
+          }
+        }
+      }
+    },
+    "24 saat": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 saat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24-hour"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 Std."
+          }
+        }
+      }
+    },
+    "48. enlemin kuzeyinde gecenin yedide biri kullanılır": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "48. enlemin kuzeyinde gecenin yedide biri kullanılır"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "North of latitude 48°, one seventh of the night is used"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nördlich des 48. Breitengrads wird ein Siebtel der Nacht verwendet"
+          }
+        }
+      }
+    },
+    "Almanya, Avusturya, Hollanda ve Belçika'daki Türk camileri": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almanya, Avusturya, Hollanda ve Belçika'daki Türk camileri"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turkish mosques in Germany, Austria, the Netherlands and Belgium"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Türkische Moscheen in Deutschland, Österreich, den Niederlanden und Belgien"
+          }
+        }
+      }
+    },
+    "Avrupa genel (MWL)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avrupa genel (MWL)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Europe general (MWL)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Europa allgemein (MWL)"
+          }
+        }
+      }
+    },
+    "Avrupa'da birçok cami Cuma namazını öğle vaktinin başında değil, sabit bir saatte kılar. Kapalıysa öğle vakti esas alınır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avrupa'da birçok cami Cuma namazını öğle vaktinin başında değil, sabit bir saatte kılar. Kapalıysa öğle vakti esas alınır."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Europe many mosques hold the Friday prayer at a fixed time rather than at the start of Dhuhr. When off, the start of Dhuhr is used."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Europa beten viele Moscheen das Freitagsgebet zu einer festen Uhrzeit statt zu Beginn von Dhuhr. Wenn aus, gilt der Beginn von Dhuhr."
+          }
+        }
+      }
+    },
+    "Avrupa'daki pek çok cami ve İslam merkezi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avrupa'daki pek çok cami ve İslam merkezi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many mosques and Islamic centres in Europe"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viele Moscheen und islamische Zentren in Europa"
+          }
+        }
+      }
+    },
+    "Açıya göre": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açıya göre"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By angle"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Winkel"
+          }
+        }
+      }
+    },
+    "Camimde sabit saatte kılınıyor": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camimde sabit saatte kılınıyor"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My mosque prays at a fixed time"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meine Moschee betet zu einer festen Uhrzeit"
+          }
+        }
+      }
+    },
+    "Camindeki Cuma saati ve hatırlatma": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camindeki Cuma saati ve hatırlatma"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your mosque's Friday time and reminder"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freitagsgebet deiner Moschee und Erinnerung"
+          }
+        }
+      }
+    },
+    "Cuma hatırlatması": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuma hatırlatması"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friday reminder"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freitagserinnerung"
+          }
+        }
+      }
+    },
+    "Cuma namazı %@ · %lld dk sonra": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuma namazı %@ · %lld dk sonra"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friday prayer %@ · in %lld min"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freitagsgebet %@ · in %lld Min."
+          }
+        }
+      }
+    },
+    "Cuma namazı saati": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuma namazı saati"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friday prayer time"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uhrzeit des Freitagsgebets"
+          }
+        }
+      }
+    },
+    "Dakika düzeltmesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dakika düzeltmesi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minute adjustment"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutenkorrektur"
+          }
+        }
+      }
+    },
+    "DİTİB / Diyanet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DİTİB / Diyanet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DITIB / Diyanet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DITIB / Diyanet"
+          }
+        }
+      }
+    },
+    "Ev, iş ya da memleket gibi yerleri kaydet, tek dokunuşla geç.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ev, iş ya da memleket gibi yerleri kaydet, tek dokunuşla geç."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save places such as home, work or your hometown and switch with one tap."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichere Orte wie Zuhause, Arbeit oder Heimatstadt und wechsle mit einem Tippen."
+          }
+        }
+      }
+    },
+    "Ev, İş, Memleket…": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ev, İş, Memleket…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home, Work, Hometown…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuhause, Arbeit, Heimat…"
+          }
+        }
+      }
+    },
+    "Fransa (UOIF)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fransa (UOIF)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "France (UOIF)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frankreich (UOIF)"
+          }
+        }
+      }
+    },
+    "Fransa (UOIF, 12°)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fransa (UOIF, 12°)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "France (UOIF, 12°)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frankreich (UOIF, 12°)"
+          }
+        }
+      }
+    },
+    "Fransa ve Belçika'daki pek çok cami": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fransa ve Belçika'daki pek çok cami"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many mosques in France and Belgium"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viele Moscheen in Frankreich und Belgien"
+          }
+        }
+      }
+    },
+    "Fransa ve Belçika'daki pek çok cami (12°)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fransa ve Belçika'daki pek çok cami (12°)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many mosques in France and Belgium (12°)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viele Moscheen in Frankreich und Belgien (12°)"
+          }
+        }
+      }
+    },
+    "Gece yedi parçaya bölünür; Avrupa'da en yaygın": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gece yedi parçaya bölünür; Avrupa'da en yaygın"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The night is split into seven parts; most common in Europe"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Nacht wird in sieben Teile geteilt; in Europa am verbreitetsten"
+          }
+        }
+      }
+    },
+    "Gece, yöntemin açısına göre bölünür": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gece, yöntemin açısına göre bölünür"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The night is split according to the method's angle"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Nacht wird nach dem Winkel der Methode geteilt"
+          }
+        }
+      }
+    },
+    "Gecenin yarısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gecenin yarısı"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middle of the night"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitte der Nacht"
+          }
+        }
+      }
+    },
+    "Gecenin yedide biri": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gecenin yedide biri"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One seventh of the night"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Siebtel der Nacht"
+          }
+        }
+      }
+    },
+    "Gittiğin caminin bağlı olduğu kuruma göre seç; yöntem ve yüksek enlem ayarı birlikte değişir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gittiğin caminin bağlı olduğu kuruma göre seç; yöntem ve yüksek enlem ayarı birlikte değişir."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the organisation your mosque belongs to; the method and high-latitude rule change together."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle den Verband deiner Moschee; Methode und Regel für hohe Breiten ändern sich gemeinsam."
+          }
+        }
+      }
+    },
+    "Hatırlatma": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatma"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerung"
+          }
+        }
+      }
+    },
+    "Hazır ayarlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır ayarlar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presets"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voreinstellungen"
+          }
+        }
+      }
+    },
+    "Hazır ayarlar, yüksek enlem, dakika ve hicri tarih düzeltmesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır ayarlar, yüksek enlem, dakika ve hicri tarih düzeltmesi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presets, high latitude, minute and Hijri date adjustment"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voreinstellungen, hohe Breiten, Minuten- und Hidschri-Korrektur"
+          }
+        }
+      }
+    },
+    "Hicri takvim": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hicri takvim"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hijri calendar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidschri-Kalender"
+          }
+        }
+      }
+    },
+    "Hicri tarih": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hicri tarih"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hijri date"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidschri-Datum"
+          }
+        }
+      }
+    },
+    "Kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern"
+          }
+        }
+      }
+    },
+    "Kayıtlı konumlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı konumlar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved places"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeicherte Orte"
+          }
+        }
+      }
+    },
+    "Konuma bir ad ver": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuma bir ad ver"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name this place"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ort benennen"
+          }
+        }
+      }
+    },
+    "Kuzey Avrupa'da yazın güneş yeterince batmadığı için yatsı ve imsak hesaplanamaz. Bu ayar o günlerde vakitlerin nasıl bulunacağını belirler.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuzey Avrupa'da yazın güneş yeterince batmadığı için yatsı ve imsak hesaplanamaz. Bu ayar o günlerde vakitlerin nasıl bulunacağını belirler."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In northern Europe the sun doesn't set far enough in summer for Isha and Fajr to be calculated. This setting decides how the times are found on those days."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Nordeuropa geht die Sonne im Sommer nicht tief genug unter, um Ischa und Fadschr zu berechnen. Diese Einstellung legt fest, wie die Zeiten an diesen Tagen bestimmt werden."
+          }
+        }
+      }
+    },
+    "Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz Vakti does not collect personal data. Your location is used only on your device to calculate prayer times and the Qibla direction and is never sent to a server. The app contains no ads, analytics or tracking. Calendar access is used only when you ask to add the prayer times to your calendar; the app does not read your other events."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz Vakti erhebt keine personenbezogenen Daten. Dein Standort wird nur auf deinem Gerät genutzt, um Gebetszeiten und die Qibla-Richtung zu berechnen, und nie an einen Server gesendet. Die App enthält keine Werbung, Analyse- oder Tracking-Tools. Der Kalenderzugriff wird nur genutzt, wenn du die Gebetszeiten in deinen Kalender eintragen lässt; andere Termine liest die App nicht."
+          }
+        }
+      }
+    },
+    "Namaz Vakti takvimi silindi.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz Vakti takvimi silindi."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Namaz Vakti calendar was removed."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Kalender „Namaz Vakti“ wurde entfernt."
+          }
+        }
+      }
+    },
+    "Outlook, Google Takvim ya da başka bir takvime içe aktarmak için. Dosya 30 günlüktür; ay bitince yeniden paylaşman gerekir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outlook, Google Takvim ya da başka bir takvime içe aktarmak için. Dosya 30 günlüktür; ay bitince yeniden paylaşman gerekir."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To import into Outlook, Google Calendar or another calendar. The file covers 30 days; share it again when the month is over."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Import in Outlook, Google Kalender oder einen anderen Kalender. Die Datei gilt 30 Tage; teile sie danach erneut."
+          }
+        }
+      }
+    },
+    "Ramazan ve bayram, yaşadığın ülkede bir gün önce ya da sonra başlıyorsa buradan düzelt. İmsakiye ve kandil hatırlatmaları da buna göre kayar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ramazan ve bayram, yaşadığın ülkede bir gün önce ya da sonra başlıyorsa buradan düzelt. İmsakiye ve kandil hatırlatmaları da buna göre kayar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If Ramadan and Eid start a day earlier or later where you live, correct it here. The Ramadan timetable and holy-night reminders shift accordingly."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn Ramadan und Bayram in deinem Land einen Tag früher oder später beginnen, korrigiere es hier. Ramadan-Kalender und Erinnerungen verschieben sich entsprechend."
+          }
+        }
+      }
+    },
+    "Saat biçimi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat biçimi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time format"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitformat"
+          }
+        }
+      }
+    },
+    "Takvim dosyası paylaş (.ics)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim dosyası paylaş (.ics)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share calendar file (.ics)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalenderdatei teilen (.ics)"
+          }
+        }
+      }
+    },
+    "Takvim izni verilmedi. Ayarlar › Namaz Vakti › Takvimler'den tam erişime izin verebilirsin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim izni verilmedi. Ayarlar › Namaz Vakti › Takvimler'den tam erişime izin verebilirsin."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar access was not granted. You can allow full access in Settings › Namaz Vakti › Calendars."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Kalenderzugriff. Du kannst ihn unter Einstellungen › Namaz Vakti › Kalender erlauben."
+          }
+        }
+      }
+    },
+    "Takvimden kaldır": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvimden kaldır"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from calendar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus dem Kalender entfernen"
+          }
+        }
+      }
+    },
+    "Takvime ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvime ekle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to calendar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Kalender hinzufügen"
+          }
+        }
+      }
+    },
+    "Takvime eklenemedi. Lütfen tekrar dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvime eklenemedi. Lütfen tekrar dene."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't add to the calendar. Please try again."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konnte nicht zum Kalender hinzugefügt werden. Bitte versuche es erneut."
+          }
+        }
+      }
+    },
+    "Takvimi şimdi güncelle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvimi şimdi güncelle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update calendar now"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender jetzt aktualisieren"
+          }
+        }
+      }
+    },
+    "iPhone Takvimi'ne ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Takvimi'ne ekle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to iPhone Calendar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum iPhone-Kalender hinzufügen"
+          }
+        }
+      }
+    },
+    "Vakit ayarları": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vakit ayarları"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time settings"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeiteinstellungen"
+          }
+        }
+      }
+    },
+    "Vakitleri camindeki takvimle birebir eşitlemek için her vakte dakika ekle ya da çıkar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vakitleri camindeki takvimle birebir eşitlemek için her vakte dakika ekle ya da çıkar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add or subtract minutes for each prayer to match your mosque's timetable exactly."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge jeder Gebetszeit Minuten hinzu oder ziehe sie ab, damit sie genau zum Kalender deiner Moschee passt."
+          }
+        }
+      }
+    },
+    "Vakitleri takvime ekle": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vakitleri takvime ekle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add times to calendar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeiten in den Kalender"
+          }
+        }
+      }
+    },
+    "Vazgeç": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        }
+      }
+    },
+    "Yatsı en geç gece yarısı, imsak en erken gece yarısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatsı en geç gece yarısı, imsak en erken gece yarısı"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isha at the latest at midnight, Fajr at the earliest at midnight"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ischa spätestens um Mitternacht, Fadschr frühestens um Mitternacht"
+          }
+        }
+      }
+    },
+    "Yüksek enlem": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek enlem"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High latitude"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hohe Breiten"
+          }
+        }
+      }
+    },
+    "gün": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gün"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tage"
+          }
+        }
+      }
+    },
+    "iPhone Takvimi, Outlook, Google Takvim": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Takvimi, Outlook, Google Takvim"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Calendar, Outlook, Google Calendar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone-Kalender, Outlook, Google Kalender"
+          }
+        }
+      }
+    },
+    "Önümüzdeki 30 günün beş vakti, ayrı bir “Namaz Vakti” takvimine eklenir ve uygulama her açıldığında güncellenir. iCloud ya da Exchange hesabındaysa Mac'inde ve iş takviminde de görünür.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önümüzdeki 30 günün beş vakti, ayrı bir “Namaz Vakti” takvimine eklenir ve uygulama her açıldığında güncellenir. iCloud ya da Exchange hesabındaysa Mac'inde ve iş takviminde de görünür."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The five daily prayers for the next 30 days are added to a separate “Namaz Vakti” calendar and updated whenever you open the app. If it is in your iCloud or Exchange account, it also shows on your Mac and work calendar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die fünf Gebete der nächsten 30 Tage werden in einen eigenen Kalender „Namaz Vakti“ eingetragen und bei jedem Öffnen der App aktualisiert. Liegt er in deinem iCloud- oder Exchange-Konto, erscheint er auch auf deinem Mac und im Arbeitskalender."
+          }
+        }
+      }
+    },
+    "İngiltere (Moonsighting)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İngiltere (Moonsighting)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UK (Moonsighting)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Großbritannien (Moonsighting)"
+          }
+        }
+      }
+    },
+    "İngiltere ve İrlanda'daki pek çok cami": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İngiltere ve İrlanda'daki pek çok cami"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many mosques in the UK and Ireland"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viele Moscheen in Großbritannien und Irland"
+          }
+        }
+      }
+    },
+    "“%@” konumunu kaydet": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” konumunu kaydet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save “%@”"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ speichern"
+          }
+        }
+      }
     }
   }
 }

@@ -18,6 +18,13 @@ final class AppState: ObservableObject {
     @Published var onboarded: Bool { didSet { d.set(onboarded, forKey: K.onboarded) } }
     @Published var calcMethod: CalcMethod { didSet { d.set(calcMethod.rawValue, forKey: K.calcMethod); afterChange() } }
     @Published var asrMethod: AsrMethod { didSet { d.set(asrMethod.rawValue, forKey: K.asrMethod); afterChange() } }
+    @Published var highLat: HighLatRule { didSet { d.set(highLat.rawValue, forKey: K.highLat); afterChange() } }
+    @Published var offsets: TimeOffsets { didSet { TimeOffsets.stored = offsets; afterChange() } }
+    @Published var hijriOffset: Int { didSet { d.set(hijriOffset, forKey: K.hijriOffset); afterChange() } }
+    @Published var timeFormat: TimeFormat { didSet { d.set(timeFormat.rawValue, forKey: K.timeFormat); afterChange() } }
+    @Published var fridayMinutes: Int? { didSet { FridayPrayer.fixedMinutes = fridayMinutes; reschedule() } }
+    @Published var fridayBefore: Int { didSet { FridayPrayer.reminderBefore = fridayBefore; reschedule() } }
+    @Published var savedPlaces: [SavedPlace] { didSet { SavedPlace.stored = savedPlaces } }
 
     let location = LocationService()
 
@@ -32,6 +39,13 @@ final class AppState: ObservableObject {
         onboarded = d.bool(forKey: K.onboarded)
         calcMethod = CalcMethod.stored
         asrMethod = AsrMethod.stored
+        highLat = HighLatRule.stored
+        offsets = TimeOffsets.stored
+        hijriOffset = d.integer(forKey: K.hijriOffset)
+        timeFormat = TimeFormat.stored
+        fridayMinutes = FridayPrayer.fixedMinutes
+        fridayBefore = FridayPrayer.reminderBefore
+        savedPlaces = SavedPlace.stored
 
         // UI tests: skip onboarding, use a fixed city and the requested language/theme.
         let args = ProcessInfo.processInfo.arguments
@@ -97,6 +111,14 @@ final class AppState: ObservableObject {
         reschedule()
         syncLiveActivity()
         SharedStore.reloadWidgets()
+        if CalendarExport.isSyncing { try? CalendarExport.sync(place: place) }
+    }
+
+    /// Applies one of the organisation presets.
+    func apply(_ preset: CalcPreset) {
+        calcMethod = preset.method
+        asrMethod = .standard
+        highLat = preset.highLat
     }
 
     func reschedule() {

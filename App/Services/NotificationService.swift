@@ -82,9 +82,11 @@ enum NotificationService {
 
             // Friday prayer
             if special.friday, cal.component(.weekday, from: day) == 6 {
-                let at = t.time(.dhuhr).addingTimeInterval(-45 * 60)
+                let prayer = FridayPrayer.time(on: day, times: t, calendar: place.calendar)
+                let at = prayer.addingTimeInterval(-Double(FridayPrayer.reminderBefore) * 60)
                 items.append(Pending(id: "nv.\(key).friday", date: at, title: Loc.s("Cuma namazı"),
-                                     body: Loc.s("Cuma günü öğleden 45 dk önce"), category: nil, sound: "bildirim", info: [:], alwaysAllowed: false))
+                                     body: Loc.f("Cuma namazı %@ · %lld dk sonra", Fmt.time(prayer), FridayPrayer.reminderBefore),
+                                     category: nil, sound: "bildirim", info: [:], alwaysAllowed: false))
             }
             // Ramadan
             if PrayerEngine.isRamadan(day) {
@@ -178,7 +180,8 @@ enum NotificationService {
     private static func holyNightKey(on day: Date) -> String? {
         let cal = PrayerEngine.hijriCalendar
         guard let next = Calendar.current.date(byAdding: .day, value: 1, to: day) else { return nil }
-        let m = cal.component(.month, from: next), d = cal.component(.day, from: next)
+        let h = PrayerEngine.hijriDate(next)
+        let m = cal.component(.month, from: h), d = cal.component(.day, from: h)
         switch (m, d) {
         case (3, 12): return "Mevlid Kandili"
         case (7, 27): return "Miraç Kandili"

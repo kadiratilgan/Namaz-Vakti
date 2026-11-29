@@ -14,7 +14,7 @@ settings:
     SWIFT_VERSION: "5.0"
     CODE_SIGN_STYLE: Automatic
     # Apple Developer hesabındaki Team ID'yi buraya yaz (Xcode › Settings › Accounts).
-    DEVELOPMENT_TEAM: ""
+    DEVELOPMENT_TEAM: "4T6TNR635C"
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
 
@@ -55,6 +55,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSSupportsLiveActivities: true
         NSLocationWhenInUseUsageDescription: "Namaz vakitlerini ve kıble yönünü bulunduğun yere göre hesaplamak için konumunu kullanırız. Konumun cihazından çıkmaz."
+        NSCalendarsFullAccessUsageDescription: "Namaz vakitlerini, istediğin zaman ayrı bir “Namaz Vakti” takvimine eklemek ve güncel tutmak için."
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [com.kadiratilgan.namazvakti.refresh]
     settings:

@@ -50,7 +50,7 @@ enum PrayerKind: String, CaseIterable, Codable, Identifiable, Hashable {
 /// The most widely used calculation methods (the ones the Adhan library implements and most prayer apps offer).
 enum CalcMethod: String, CaseIterable, Identifiable {
     case turkey, muslimWorldLeague, northAmerica, egyptian, ummAlQura, karachi
-    case moonsightingCommittee, dubai, kuwait, qatar, singapore, tehran
+    case moonsightingCommittee, dubai, kuwait, qatar, singapore, tehran, france
 
     var id: String { rawValue }
 
@@ -68,6 +68,20 @@ enum CalcMethod: String, CaseIterable, Identifiable {
         case .qatar: return .qatar
         case .singapore: return .singapore
         case .tehran: return .tehran
+        case .france: return .other
+        }
+    }
+
+    /// Calculation parameters, including methods the Adhan library has no preset for.
+    var params: CalculationParameters {
+        switch self {
+        case .france:
+            var p = CalculationMethod.other.params
+            p.fajrAngle = 12
+            p.ishaAngle = 12
+            return p
+        default:
+            return adhan.params
         }
     }
 
@@ -86,6 +100,7 @@ enum CalcMethod: String, CaseIterable, Identifiable {
         case .qatar: return "Katar"
         case .singapore: return "Singapur (MUIS)"
         case .tehran: return "Tahran Jeofizik Enstitüsü"
+        case .france: return "Fransa (UOIF, 12°)"
         }
     }
 
@@ -104,6 +119,7 @@ enum CalcMethod: String, CaseIterable, Identifiable {
         case .qatar: return "Katar"
         case .singapore: return "Singapur, Malezya, Endonezya"
         case .tehran: return "İran ve bazı Şii toplulukları"
+        case .france: return "Fransa ve Belçika'daki pek çok cami"
         }
     }
 
@@ -122,6 +138,7 @@ enum CalcMethod: String, CaseIterable, Identifiable {
         case .qatar: return "QATAR"
         case .singapore: return "MUIS"
         case .tehran: return "TEHRAN"
+        case .france: return "UOIF"
         }
     }
 
@@ -169,12 +186,15 @@ struct PrayerMoment: Hashable {
 enum PrayerEngine {
     static func parameters(for place: Place) -> CalculationParameters {
         let method = CalcMethod.stored
-        var params = method.adhan.params
+        var params = method.params
         params.madhab = AsrMethod.stored == .hanafi ? .hanafi : .shafi
-        // Far north/south the sun barely sets in summer; Diyanet already accounts for this in its own way.
-        if method != .turkey && abs(place.lat) > 48 {
+        if let rule = HighLatRule.stored.adhan {
+            params.highLatitudeRule = rule
+        } else if method != .turkey && abs(place.lat) > 48 {
+            // Far north/south the sun barely sets in summer; Diyanet already accounts for this in its own way.
             params.highLatitudeRule = .seventhOfTheNight
         }
+        params.adjustments = TimeOffsets.stored.adhan
         return params
     }
 
@@ -255,23 +275,31 @@ enum PrayerEngine {
         return c
     }
 
+    /// User correction (±2 days) for countries where the month starts a day earlier or later.
+    static var hijriOffset: Int { SharedStore.defaults.integer(forKey: SharedStore.Key.hijriOffset) }
+
+    /// The date to look up in the hijri calendar, after the user's correction.
+    static func hijriDate(_ date: Date) -> Date {
+        date.addingTimeInterval(TimeInterval(hijriOffset) * 86_400)
+    }
+
     static func hijriString(_ date: Date) -> String {
         let f = DateFormatter()
         f.calendar = hijriCalendar
         f.locale = Loc.locale
         f.dateFormat = "d MMMM y"
-        return f.string(from: date)
+        return f.string(from: hijriDate(date))
     }
 
     static func isRamadan(_ date: Date) -> Bool {
-        hijriCalendar.component(.month, from: date) == 9
+        hijriCalendar.component(.month, from: hijriDate(date)) == 9
     }
 
     static func ramadanDay(_ date: Date) -> Int? {
-        isRamadan(date) ? hijriCalendar.component(.day, from: date) : nil
+        isRamadan(date) ? hijriCalendar.component(.day, from: hijriDate(date)) : nil
     }
 
-    static func hijriYear(_ date: Date) -> Int { hijriCalendar.component(.year, from: date) }
+    static func hijriYear(_ date: Date) -> Int { hijriCalendar.component(.year, from: hijriDate(date)) }
 }
 
 // MARK: - Formatting helpers
@@ -283,7 +311,7 @@ enum Fmt {
         let f = DateFormatter()
         f.timeZone = timeZone
         f.locale = Loc.locale
-        f.dateFormat = "HH:mm"
+        f.dateFormat = TimeFormat.uses12h ? "h:mm a" : "HH:mm"
         return f.string(from: date)
     }
 

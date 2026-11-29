@@ -25,6 +25,11 @@ struct AyarlarView: View {
                             Text(Loc.s("Sistem")).tag("sistem")
                         }
                         .pickerStyle(.segmented)
+                        Text(Loc.s("Saat biçimi")).font(.body.weight(.semibold)).foregroundStyle(Theme.text).padding(.top, 6)
+                        Picker(Loc.s("Saat biçimi"), selection: $state.timeFormat) {
+                            ForEach(TimeFormat.allCases) { Text(Loc.s($0.nameKey)).tag($0) }
+                        }
+                        .pickerStyle(.segmented)
                     }
                 }
 
@@ -49,6 +54,9 @@ struct AyarlarView: View {
                         RowDivider()
                         linkRow(Loc.s("Hesaplama yöntemi"), value: nil,
                                 subtitle: state.calcMethod.name + " · " + Loc.s(state.asrMethod.nameKey)) { HesaplamaView() }
+                        RowDivider()
+                        linkRow(Loc.s("Vakit ayarları"), value: nil,
+                                subtitle: Loc.s("Hazır ayarlar, yüksek enlem, dakika ve hicri tarih düzeltmesi")) { VakitAyarlariView() }
                     }
                     .padding(.horizontal, 14)
                 }
@@ -63,9 +71,23 @@ struct AyarlarView: View {
                                 subtitle: Loc.s("Her vakit için hatırlatma, ses ve “vakit çıkmadan” uyarısı")) { BildirimlerView() }
                         RowDivider()
                         linkRow(Loc.s("Özel hatırlatmalar"), value: nil, subtitle: Loc.s("Cuma, sahur, iftar, kandiller")) { BildirimlerView() }
+                        RowDivider()
+                        linkRow(Loc.s("Cuma namazı"), value: state.fridayMinutes.map { m in
+                                    Fmt.time(state.place.calendar.date(byAdding: .minute, value: m, to: state.place.calendar.startOfDay(for: Date())) ?? Date())
+                                } ?? Loc.s("Öğle"),
+                                subtitle: Loc.s("Camindeki Cuma saati ve hatırlatma")) { CumaView() }
                     }
                     .padding(.horizontal, 14)
                     .opacity(state.notif.master ? 1 : 0.5)
+                }
+
+                SectionTitle(key: "TAKVİM")
+                Card(padding: 0) {
+                    VStack(spacing: 0) {
+                        linkRow(Loc.s("Vakitleri takvime ekle"), value: nil,
+                                subtitle: Loc.s("iPhone Takvimi, Outlook, Google Takvim")) { TakvimeEkleView() }
+                    }
+                    .padding(.horizontal, 14)
                 }
 
                 SectionTitle(key: "CANLI ETKİNLİK")
@@ -219,6 +241,8 @@ struct KonumView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
     @State private var results: [MKMapItem] = []
+    @State private var naming = false
+    @State private var label = ""
 
     var body: some View {
         List {
@@ -229,6 +253,38 @@ struct KonumView: View {
                 } label: {
                     Label(Loc.s("Bulunduğum konumu kullan"), systemImage: "location.fill")
                 }
+            }
+            Section {
+                ForEach(state.savedPlaces) { sp in
+                    Button {
+                        state.setManualPlace(sp.place)
+                        dismiss()
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(verbatim: sp.label).foregroundStyle(Theme.text)
+                                Text(verbatim: sp.place.city).font(.caption).foregroundStyle(Theme.muted)
+                            }
+                            Spacer()
+                            if sp.place == state.place && !state.autoLocation {
+                                Image(systemName: "checkmark").foregroundStyle(Theme.accent).fontWeight(.bold)
+                            }
+                        }
+                    }
+                }
+                .onDelete { state.savedPlaces.remove(atOffsets: $0) }
+                if !state.savedPlaces.contains(where: { $0.place == state.place }) {
+                    Button {
+                        label = ""
+                        naming = true
+                    } label: {
+                        Label(Loc.f("“%@” konumunu kaydet", state.place.city), systemImage: "bookmark")
+                    }
+                }
+            } header: {
+                Text(Loc.s("Kayıtlı konumlar"))
+            } footer: {
+                Text(Loc.s("Ev, iş ya da memleket gibi yerleri kaydet, tek dokunuşla geç."))
             }
             Section(Loc.s("Şehir ara")) {
                 ForEach(results, id: \.self) { item in
@@ -256,6 +312,14 @@ struct KonumView: View {
             results = (try? await MKLocalSearch(request: request).start().mapItems) ?? []
         }
         .navigationTitle(Loc.s("Manuel konum"))
+        .alert(Loc.s("Konuma bir ad ver"), isPresented: $naming) {
+            TextField(Loc.s("Ev, İş, Memleket…"), text: $label)
+            Button(Loc.s("Kaydet")) {
+                let name = label.trimmingCharacters(in: .whitespaces)
+                state.savedPlaces.append(SavedPlace(label: name.isEmpty ? state.place.city : name, place: state.place))
+            }
+            Button(Loc.s("Vazgeç"), role: .cancel) {}
+        }
     }
 }
 
@@ -277,7 +341,7 @@ struct LegalView: View {
             switch kind {
             case .privacy:
                 ScreenTitle(title: Loc.s("Gizlilik politikası"))
-                Text(Loc.s("Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur."))
+                Text(Loc.s("Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz."))
             case .imprint:
                 ScreenTitle(title: Loc.s("Künye (Impressum)"))
                 Text(verbatim: "\(LegalInfo.name)\n\(LegalInfo.address)\nE-Mail: \(LegalInfo.email)")

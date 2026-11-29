@@ -10,6 +10,8 @@ final class PrayerEngineTests: XCTestCase {
         Place(lat: 21.4225, lon: 39.8262, city: "Mekke")
     ]
 
+    private let berlin = Place(lat: 52.52, lon: 13.405, city: "Berlin", tz: "Europe/Berlin")
+
     private func date(_ y: Int, _ m: Int, _ d: Int) -> Date {
         Calendar.current.date(from: DateComponents(year: y, month: m, day: d, hour: 12))!
     }
@@ -102,4 +104,48 @@ final class PrayerEngineTests: XCTestCase {
         }
     }
 
+    func testMinuteOffsetsShiftTimes() {
+        defer { SharedStore.defaults.removeObject(forKey: SharedStore.Key.offsets) }
+        let day = Date()
+        let before = PrayerEngine.times(for: day, place: berlin)!
+        var o = TimeOffsets(); o[.maghrib] = 5; o[.fajr] = -3
+        TimeOffsets.stored = o
+        let after = PrayerEngine.times(for: day, place: berlin)!
+        XCTAssertEqual(after.time(.maghrib).timeIntervalSince(before.time(.maghrib)), 300, accuracy: 61)
+        XCTAssertEqual(after.time(.fajr).timeIntervalSince(before.time(.fajr)), -180, accuracy: 61)
+    }
+
+    func testHighLatitudeRuleGivesTimesInSummerNorth() {
+        defer {
+            SharedStore.defaults.removeObject(forKey: SharedStore.Key.highLat)
+            SharedStore.defaults.removeObject(forKey: SharedStore.Key.calcMethod)
+        }
+        let oslo = Place(lat: 59.91, lon: 10.75, city: "Oslo", tz: "Europe/Oslo")
+        let june = DateComponents(calendar: oslo.calendar, year: 2026, month: 6, day: 21, hour: 12).date!
+        for m in [CalcMethod.muslimWorldLeague, .france] {
+            SharedStore.defaults.set(m.rawValue, forKey: SharedStore.Key.calcMethod)
+            for r in HighLatRule.allCases {
+                SharedStore.defaults.set(r.rawValue, forKey: SharedStore.Key.highLat)
+                let t = PrayerEngine.times(for: june, place: oslo)
+                XCTAssertNotNil(t, "\(m) \(r)")
+                if let t { XCTAssertLessThan(t.time(.maghrib), t.time(.isha), "\(m) \(r)") }
+            }
+        }
+    }
+
+    func testHijriOffsetMovesDate() {
+        defer { SharedStore.defaults.removeObject(forKey: SharedStore.Key.hijriOffset) }
+        let d = Date()
+        let base = PrayerEngine.hijriCalendar.component(.day, from: d)
+        SharedStore.defaults.set(1, forKey: SharedStore.Key.hijriOffset)
+        let shifted = PrayerEngine.hijriCalendar.component(.day, from: PrayerEngine.hijriDate(d))
+        XCTAssertNotEqual(base, shifted)
+    }
+
+    func testIcsFileIsValid() throws {
+        let url = try CalendarExport.icsFile(place: berlin)
+        let text = try String(contentsOf: url, encoding: .utf8)
+        XCTAssertTrue(text.hasPrefix("BEGIN:VCALENDAR"))
+        XCTAssertEqual(text.components(separatedBy: "BEGIN:VEVENT").count - 1, CalendarExport.days * CalendarExport.kinds.count)
+    }
 }
