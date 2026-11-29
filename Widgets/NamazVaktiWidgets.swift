@@ -13,7 +13,28 @@ struct NamazVaktiWidgetBundle: WidgetBundle {
 
 private extension View {
     func brandBackground() -> some View {
-        containerBackground(for: .widget) { Theme.heroGradient }
+        containerBackground(for: .widget) { WidgetBackground() }
+    }
+}
+
+/// Follows the system appearance like the app icon: white with bordo in light mode, bordo with cream in dark mode.
+struct WidgetPalette {
+    let light: Bool
+    init(_ scheme: ColorScheme) { light = scheme == .light }
+    var ink: Color { light ? Theme.deep : Theme.cream }
+    var sub: Color { light ? Theme.bordo.opacity(0.7) : Theme.goldText }
+    var gold: Color { light ? Color(hex: 0xC98A2E) : Theme.gold }
+    var accent: Color { light ? Theme.bordo : Theme.gold }
+}
+
+private struct WidgetBackground: View {
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        if scheme == .light {
+            LinearGradient(colors: [.white, Color(hex: 0xFBF3F0)], startPoint: .top, endPoint: .bottom)
+        } else {
+            Theme.heroGradient
+        }
     }
 }
 
@@ -31,6 +52,8 @@ struct NextPrayerWidget: Widget {
 }
 
 struct NextPrayerView: View {
+    @Environment(\.colorScheme) private var scheme
+    private var p: WidgetPalette { WidgetPalette(scheme) }
     @Environment(\.widgetFamily) private var family
     let entry: PrayerEntry
 
@@ -52,19 +75,19 @@ struct NextPrayerView: View {
                     Image(systemName: m.current.symbol).font(.caption2.weight(.bold))
                     Text(verbatim: entry.place.city).font(.caption2.weight(.semibold)).lineLimit(1)
                 }
-                .foregroundStyle(Theme.goldText)
+                .foregroundStyle(p.sub)
                 Spacer(minLength: 0)
-                Text(Loc.s(m.next.untilKey)).font(.caption.weight(.medium)).foregroundStyle(Theme.cream.opacity(0.75))
+                Text(Loc.s(m.next.untilKey)).font(.caption.weight(.medium)).foregroundStyle(p.ink.opacity(0.75))
                     .lineLimit(1).minimumScaleFactor(0.8)
                 Countdown(to: m.nextDate)
                     .font(.system(size: 30, weight: .bold, design: .rounded))
-                    .foregroundStyle(Theme.cream)
+                    .foregroundStyle(p.ink)
                     .lineLimit(1).minimumScaleFactor(0.6)
                 Spacer(minLength: 0)
                 GeometryReader { g in
                     ZStack(alignment: .leading) {
-                        Capsule().fill(Theme.cream.opacity(0.18))
-                        Capsule().fill(Theme.gold).frame(width: max(6, g.size.width * m.progress(at: entry.date)))
+                        Capsule().fill(p.ink.opacity(0.18))
+                        Capsule().fill(p.gold).frame(width: max(6, g.size.width * m.progress(at: entry.date)))
                     }
                 }
                 .frame(height: 5)
@@ -73,14 +96,14 @@ struct NextPrayerView: View {
                     Text(m.next.name).font(.subheadline.weight(.bold))
                     Spacer(minLength: 4)
                     Text(Fmt.time(m.nextDate)).font(.system(.subheadline, design: .rounded).weight(.bold)).monospacedDigit()
-                        .foregroundStyle(Theme.gold)
+                        .foregroundStyle(p.gold)
                 }
-                .foregroundStyle(Theme.cream)
+                .foregroundStyle(p.ink)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background(alignment: .topTrailing) {
-            MosqueMark().frame(width: 64, height: 64).opacity(0.12).offset(x: 14, y: -10)
+            MosqueMark().frame(width: 64, height: 64).colorMultiply(p.light ? Theme.bordo : .white).opacity(p.light ? 0.10 : 0.12).offset(x: 14, y: -10)
         }
     }
 
@@ -88,11 +111,11 @@ struct NextPrayerView: View {
         HStack(spacing: 14) {
             if let m = entry.moment {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(verbatim: "\(Loc.s("Şu an")) · \(entry.place.city)").font(.caption).foregroundStyle(Theme.goldText)
+                    Text(verbatim: "\(Loc.s("Şu an")) · \(entry.place.city)").font(.caption).foregroundStyle(p.sub)
                     Text(m.current.name).font(.title3.bold())
                     Spacer(minLength: 0)
-                    Text(Loc.s(m.next.untilKey)).font(.caption).foregroundStyle(Theme.goldText)
-                    Countdown(to: m.nextDate).font(.system(size: 26, weight: .bold, design: .rounded)).foregroundStyle(Theme.gold)
+                    Text(Loc.s(m.next.untilKey)).font(.caption).foregroundStyle(p.sub)
+                    Countdown(to: m.nextDate).font(.system(size: 26, weight: .bold, design: .rounded)).foregroundStyle(p.gold)
                 }
                 .frame(width: 118, alignment: .leading)
             }
@@ -107,7 +130,7 @@ struct NextPrayerView: View {
                 }
             }
         }
-        .foregroundStyle(Theme.cream)
+        .foregroundStyle(p.ink)
     }
 
     private var large: some View {
@@ -115,22 +138,22 @@ struct NextPrayerView: View {
             HStack {
                 Text(Loc.s("Namaz Vakti")).font(.subheadline.bold())
                 Spacer()
-                Text(verbatim: entry.place.city).font(.caption).foregroundStyle(Theme.goldText)
+                Text(verbatim: entry.place.city).font(.caption).foregroundStyle(p.sub)
             }
             if let m = entry.moment {
                 HStack(alignment: .bottom) {
                     VStack(alignment: .leading) {
-                        Text(Loc.s("Şu anki vakit")).font(.caption).foregroundStyle(Theme.goldText)
+                        Text(Loc.s("Şu anki vakit")).font(.caption).foregroundStyle(p.sub)
                         Text(m.current.name).font(.title2.bold())
                     }
                     Spacer()
                     VStack(alignment: .trailing) {
-                        Text(Loc.s(m.next.untilKey)).font(.caption).foregroundStyle(Theme.goldText)
-                        Countdown(to: m.nextDate).font(.system(size: 30, weight: .bold, design: .rounded)).foregroundStyle(Theme.gold)
+                        Text(Loc.s(m.next.untilKey)).font(.caption).foregroundStyle(p.sub)
+                        Countdown(to: m.nextDate).font(.system(size: 30, weight: .bold, design: .rounded)).foregroundStyle(p.gold)
                             .multilineTextAlignment(.trailing)
                     }
                 }
-                ProgressView(value: m.progress(at: entry.date)).tint(Theme.gold)
+                ProgressView(value: m.progress(at: entry.date)).tint(p.gold)
             }
             if let t = entry.times {
                 VStack(spacing: 2) {
@@ -141,14 +164,14 @@ struct NextPrayerView: View {
                             Text(Fmt.time(t.time(k))).monospacedDigit().fontWeight(.bold)
                         }
                         .font(.subheadline)
-                        .foregroundStyle(k == entry.moment?.next ? Theme.gold : Theme.cream)
+                        .foregroundStyle(k == entry.moment?.next ? p.accent : p.ink)
                         .padding(.horizontal, 10).frame(height: 28)
-                        .background(k == entry.moment?.current ? Theme.gold.opacity(0.16) : Color.clear, in: RoundedRectangle(cornerRadius: 8))
+                        .background(k == entry.moment?.current ? p.gold.opacity(0.16) : Color.clear, in: RoundedRectangle(cornerRadius: 8))
                     }
                 }
             }
         }
-        .foregroundStyle(Theme.cream)
+        .foregroundStyle(p.ink)
     }
 
     private func timeCell(_ k: PrayerKind, _ t: DayTimes) -> some View {
@@ -158,7 +181,7 @@ struct NextPrayerView: View {
             Text(Fmt.time(t.time(k))).monospacedDigit().fontWeight(.bold)
         }
         .font(.caption)
-        .foregroundStyle(k == entry.moment?.next ? Theme.gold : Theme.cream)
+        .foregroundStyle(k == entry.moment?.next ? p.accent : p.ink)
     }
 }
 
@@ -176,6 +199,8 @@ struct SixTimesWidget: Widget {
 }
 
 struct SixTimesView: View {
+    @Environment(\.colorScheme) private var scheme
+    private var p: WidgetPalette { WidgetPalette(scheme) }
     @Environment(\.widgetRenderingMode) private var mode
     let entry: PrayerEntry
 
@@ -193,14 +218,14 @@ struct SixTimesView: View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 4) {
                 Text(verbatim: entry.place.city).font(.caption2.weight(.bold)).lineLimit(1)
-                    .foregroundStyle(full ? Theme.goldText : .primary)
+                    .foregroundStyle(full ? p.sub : .primary)
                 Spacer(minLength: 2)
                 if let m = entry.moment {
                     Text(Fmt.inRelative(m.nextDate.timeIntervalSince(entry.date)))
                         .font(.system(size: 9, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
                         .padding(.horizontal, 6).padding(.vertical, 2)
-                        .background { if full { Capsule().fill(Theme.cream.opacity(0.14)) } }
-                        .foregroundStyle(full ? Theme.cream : .primary)
+                        .background { if full { Capsule().fill(p.ink.opacity(0.14)) } }
+                        .foregroundStyle(full ? p.ink : .primary)
                         .widgetAccentable()
                 }
             }
@@ -220,18 +245,18 @@ struct SixTimesView: View {
         let passed = isToday && t.time(k) < entry.date && !isNow
         let shape = RoundedRectangle(cornerRadius: 6, style: .continuous)
         return HStack(spacing: 5) {
-            Circle().fill(isNow ? (full ? Theme.gold : Color.primary) : Color.clear).frame(width: 4, height: 4)
+            Circle().fill(isNow ? (full ? p.gold : Color.primary) : Color.clear).frame(width: 4, height: 4)
             Text(k.name).font(.system(size: 12, weight: isNext ? .bold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
             Spacer(minLength: 2)
             Text(Fmt.time(t.time(k))).font(.system(size: 12, weight: .bold, design: .rounded)).monospacedDigit()
         }
-        .foregroundStyle(full ? (isNext ? Theme.gold : Theme.cream) : Color.primary)
+        .foregroundStyle(full ? (isNext ? p.accent : p.ink) : Color.primary)
         .opacity(passed ? 0.45 : 1)
         .padding(.horizontal, 5).frame(height: 18)
         .background {
             // In the clear / tinted styles a filled background turns into a white block, so outline it instead.
             if isNext {
-                if full { shape.fill(Theme.gold.opacity(0.2)) } else { shape.stroke(Color.primary.opacity(0.6), lineWidth: 1) }
+                if full { shape.fill(p.gold.opacity(0.2)) } else { shape.stroke(Color.primary.opacity(0.6), lineWidth: 1) }
             }
         }
         .widgetAccentable(isNext)
