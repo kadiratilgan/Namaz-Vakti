@@ -102,12 +102,4 @@ final class PrayerEngineTests: XCTestCase {
         }
     }
 
-    func testStreakCountsFullDays() {
-        let day = date(2026, 1, 10)
-        for offset in 0..<3 {
-            let d = Calendar.current.date(byAdding: .day, value: -offset, to: day)!
-            for k in PrayerKind.fard { SharedStore.setPrayed(k, on: d, true) }
-        }
-        XCTAssertGreaterThanOrEqual(SharedStore.streak(now: day), 3)
-    }
 }

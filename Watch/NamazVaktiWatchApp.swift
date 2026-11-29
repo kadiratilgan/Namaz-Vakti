@@ -17,7 +17,6 @@ struct NamazVaktiWatchApp: App {
 final class WatchModel: NSObject, ObservableObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
     @Published var place: Place = SharedStore.place
-    @Published var revision = 0
 
     override init() {
         super.init()
@@ -31,12 +30,6 @@ final class WatchModel: NSObject, ObservableObject, CLLocationManagerDelegate {
         } else {
             manager.requestLocation()
         }
-    }
-
-    func toggle(_ kind: PrayerKind) {
-        let now = Date()
-        SharedStore.setPrayed(kind, on: now, !SharedStore.isPrayed(kind, on: now))
-        revision += 1
     }
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
@@ -70,7 +63,6 @@ struct WatchRootView: View {
             let now = ctx.date
             let times = PrayerEngine.times(for: now, place: model.place)
             let m = PrayerEngine.moment(at: now, place: model.place)
-            let _ = model.revision
             List {
                 if let m {
                     VStack(alignment: .leading, spacing: 2) {
@@ -83,21 +75,15 @@ struct WatchRootView: View {
                 }
                 if let times {
                     ForEach(PrayerKind.allCases) { k in
-                        Button {
-                            if k.isFard && now >= times.time(k) { model.toggle(k) }
-                        } label: {
                             HStack {
-                                if k.isFard {
-                                    Image(systemName: SharedStore.isPrayed(k, on: now) ? "checkmark.circle.fill" : "circle")
-                                        .foregroundStyle(Theme.gold)
-                                }
+                                Image(systemName: k.symbol).foregroundStyle(Theme.gold)
                                 Text(k.name)
                                 Spacer()
                                 Text(Fmt.time(times.time(k))).monospacedDigit().fontWeight(.semibold)
                             }
                             .foregroundStyle(k == m?.next ? Theme.gold : .white)
-                        }
-                        .accessibilityLabel(k.name + " " + Fmt.time(times.time(k)))
+                            .accessibilityElement(children: .combine)
+                            .accessibilityLabel(k.name + " " + Fmt.time(times.time(k)))
                     }
                 }
             }

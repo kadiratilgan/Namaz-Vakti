@@ -25,6 +25,7 @@ struct TakvimView: View {
                     Text(Loc.s("Haftalık")).tag(0)
                     Text(Loc.s("Aylık")).tag(1)
                     Text(Loc.s("Yıllık")).tag(2)
+                    Text(Loc.s("Ramazan")).tag(3)
                 }
                 .pickerStyle(.segmented)
                 .accessibilityLabel(Loc.s("Takvim görünümü"))
@@ -32,7 +33,8 @@ struct TakvimView: View {
                 switch mode {
                 case 0: week
                 case 1: month
-                default: year
+                case 2: year
+                default: RamazanImsakiye()
                 }
             }
             .toolbar(.hidden, for: .navigationBar)

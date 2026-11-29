@@ -113,7 +113,7 @@ struct BildirimlerView: View {
                     if kind.isFard {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(Loc.s("Vakit çıkmadan uyar")).font(.subheadline.weight(.semibold))
-                            + Text(verbatim: " ") + Text(Loc.s("· “Kıldım” işaretlediysen gelmez")).font(.footnote).foregroundStyle(Theme.muted)
+                            + Text(verbatim: " ") + Text(Loc.s("· vakit bitmeden hatırlatır")).font(.footnote).foregroundStyle(Theme.muted)
                             ChipPicker(options: [0, 15, 30, 45].map { ($0, $0 == 0 ? Loc.s("Kapalı") : Loc.f("%lld dk", $0)) }, selection: b.beforeEnd)
                         }
                     }

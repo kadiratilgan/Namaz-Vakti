@@ -43,7 +43,7 @@ struct NamazVaktiApp: App {
     }
 }
 
-/// Handles the "Prayed" and "Snooze" buttons on notifications.
+/// Shows notifications while the app is open and handles the "Snooze" button.
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
@@ -61,12 +61,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
         let info = response.notification.request.content.userInfo
         switch response.actionIdentifier {
-        case NotificationService.Action.prayed:
-            if let raw = info["kind"] as? String, let kind = PrayerKind(rawValue: raw),
-               let dayKey = info["day"] as? String, let day = Self.date(fromKey: dayKey) {
-                SharedStore.setPrayed(kind, on: day, true)
-                NotificationService.removeEndWarning(kind: kind, day: day)
-            }
         case NotificationService.Action.snooze:
             NotificationService.snooze(response.notification.request.content)
         default:
@@ -75,13 +69,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         completionHandler()
     }
 
-    static func date(fromKey key: String) -> Date? {
-        let f = DateFormatter()
-        f.calendar = Calendar(identifier: .gregorian)
-        f.timeZone = .current
-        f.dateFormat = "yyyy-MM-dd"
-        return f.date(from: key)
-    }
 }
 
 struct RootView: View {
@@ -97,14 +84,8 @@ struct RootView: View {
                     .tabItem { Label(Loc.s("Takvim"), systemImage: "calendar") }.tag(1)
                 KibleView()
                     .tabItem { Label(Loc.s("Kıble"), systemImage: "location.north.circle") }.tag(2)
-                KesfetView()
-                    .tabItem { Label(Loc.s("Keşfet"), systemImage: "square.grid.2x2") }.tag(3)
                 AyarlarView()
-                    .tabItem { Label(Loc.s("Ayarlar"), systemImage: "slider.horizontal.3") }.tag(4)
-            }
-            .onOpenURL { url in
-                // namazvakti://takip from the tracking widget opens Discover (where tracking lives)
-                if url.host == "takip" { tab = 3 }
+                    .tabItem { Label(Loc.s("Ayarlar"), systemImage: "slider.horizontal.3") }.tag(3)
             }
         } else {
             OnboardingView()

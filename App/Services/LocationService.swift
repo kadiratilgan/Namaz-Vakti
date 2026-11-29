@@ -1,8 +1,7 @@
 import CoreLocation
 import Foundation
 
-/// Location for prayer times (one-shot), compass heading for the qibla, and significant-change
-/// monitoring for travel mode. The location never leaves the device.
+/// Location for prayer times (one-shot), compass heading for the qibla, of the device. The location never leaves the device.
 final class LocationService: NSObject, ObservableObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
 
@@ -43,21 +42,6 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
     }
 
     func stopHeading() { manager.stopUpdatingHeading() }
-
-    /// Travel mode relaunches the app after large moves when "Always" is allowed; otherwise
-    /// the location is checked whenever the app becomes active.
-    func configureTravel(_ on: Bool) {
-        guard CLLocationManager.significantLocationChangeMonitoringAvailable() else { return }
-        if on && authorization == .authorizedAlways {
-            manager.startMonitoringSignificantLocationChanges()
-        } else {
-            manager.stopMonitoringSignificantLocationChanges()
-        }
-    }
-
-    func requestAlwaysForTravel() {
-        manager.requestAlwaysAuthorization()
-    }
 
     // MARK: CLLocationManagerDelegate
 

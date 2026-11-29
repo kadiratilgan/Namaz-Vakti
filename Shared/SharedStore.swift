@@ -83,54 +83,6 @@ enum SharedStore {
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
 
-    // MARK: Prayer tracking
-    static var prayedLog: [String: [String]] {
-        get { get(Key.prayed, as: [String: [String]].self) ?? [:] }
-        set { set(newValue, for: Key.prayed) }
-    }
-
-    static func isPrayed(_ kind: PrayerKind, on day: Date) -> Bool {
-        prayedLog[dayKey(day)]?.contains(kind.rawValue) ?? false
-    }
-
-    static func setPrayed(_ kind: PrayerKind, on day: Date, _ value: Bool) {
-        var log = prayedLog
-        var list = Set(log[dayKey(day)] ?? [])
-        if value { list.insert(kind.rawValue) } else { list.remove(kind.rawValue) }
-        log[dayKey(day)] = Array(list)
-        prayedLog = log
-        reloadWidgets()
-    }
-
-    static func prayedCount(on day: Date) -> Int {
-        PrayerKind.fard.filter { isPrayed($0, on: day) }.count
-    }
-
-    /// Consecutive full days (5/5) ending yesterday, plus today if already complete.
-    static func streak(now: Date = Date(), calendar: Calendar = .current) -> Int {
-        var count = 0
-        var day = now
-        if prayedCount(on: day) == 5 { count += 1 }
-        while let prev = calendar.date(byAdding: .day, value: -1, to: day) {
-            day = prev
-            if prayedCount(on: day) == 5 { count += 1 } else { break }
-            if count > 3650 { break }
-        }
-        return count
-    }
-
-    // MARK: Kaza (missed prayers)
-    static var kaza: [String: Int] {
-        get { get(Key.kaza, as: [String: Int].self) ?? [:] }
-        set { set(newValue, for: Key.kaza) }
-    }
-
-    // MARK: Fasting
-    static var fasting: [String: String] {
-        get { get(Key.fasting, as: [String: String].self) ?? [:] }
-        set { set(newValue, for: Key.fasting); reloadWidgets() }
-    }
-
     static func reloadWidgets() {
         #if canImport(WidgetKit)
         WidgetCenter.shared.reloadAllTimelines()

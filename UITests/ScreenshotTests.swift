@@ -19,24 +19,16 @@ final class ScreenshotTests: XCTestCase {
         let p = "\(lang)-\(theme)"
         snap(app, "\(p)-01-vakitler")
         let tabs = app.tabBars.buttons
-        guard tabs.count >= 5 else { return XCTFail("tab bar not found") }
+        guard tabs.count >= 4 else { return XCTFail("tab bar not found") }
         tabs.element(boundBy: 1).tap(); snap(app, "\(p)-02-takvim")
-        tabs.element(boundBy: 2).tap(); snap(app, "\(p)-03-kible")
-        tabs.element(boundBy: 4).tap(); snap(app, "\(p)-05-ayarlar")
-        app.swipeUp(); snap(app, "\(p)-05b-ayarlar")
-        tabs.element(boundBy: 3).tap(); snap(app, "\(p)-04-kesfet")
-        // Each feature screen from Discover
-        let buttons = app.scrollViews.firstMatch.buttons
-        let count = buttons.count
-        for i in 1..<min(count, 9) {
-            tabs.element(boundBy: 3).tap()
-            let b = app.scrollViews.firstMatch.buttons.element(boundBy: i)
-            if b.exists && b.isHittable {
-                b.tap()
-                snap(app, "\(p)-04-kesfet-\(i)")
-                if app.navigationBars.buttons.firstMatch.exists { app.navigationBars.buttons.firstMatch.tap() }
-            }
+        let seg = app.segmentedControls.firstMatch.buttons
+        if seg.count >= 4 {
+            seg.element(boundBy: 1).tap(); snap(app, "\(p)-02b-aylik")
+            seg.element(boundBy: 3).tap(); snap(app, "\(p)-02c-ramazan")
         }
+        tabs.element(boundBy: 2).tap(); snap(app, "\(p)-03-kible")
+        tabs.element(boundBy: 3).tap(); snap(app, "\(p)-04-ayarlar")
+        app.swipeUp(); snap(app, "\(p)-04b-ayarlar")
         app.terminate()
     }
 

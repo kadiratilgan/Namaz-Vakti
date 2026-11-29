@@ -30,17 +30,16 @@
 - [ ] Açıklama, anahtar kelimeler, destek URL'si.
 - [ ] Taslak metinler aşağıda.
 
-**Alt başlık (TR):** Vakitler, kıble, zikir ve Ramazan
-**Anahtar kelimeler (TR):** ezan,namaz,vakit,kıble,imsakiye,ramazan,zikirmatik,tesbih,diyanet,cami,iftar,sahur
+**Alt başlık (TR):** Vakitler, imsakiye ve kıble
+**Anahtar kelimeler (TR):** ezan,namaz,vakit,kıble,imsakiye,ramazan,diyanet,iftar,sahur,takvim,pusula
 
 **Açıklama (TR):**
 Namaz Vakti, bulunduğun yere göre hesaplanan namaz vakitlerini sade ve şık bir tasarımla sunar. Diyanet, Müslüman Dünya Birliği, ISNA, Ümmü'l-Kurâ ve diğer yaygın hesaplama yöntemlerinden birini seçebilirsin.
-• Sıradaki vakte canlı geri sayım, kilit ekranında ve Dynamic Island'da
-• Ana ekran ve kilit ekranı widget'ları, Apple Watch komplikasyonları
+• Girilen vakit ve vaktin çıkmasına kalan süre, altında günün vakitleri
+• Haftalık, aylık ve yıllık takvim; Ramazan imsakiyesi
+• Kıble pusulası
 • Her vakit için ayrı bildirim, hatırlatma ve "vakit çıkmadan" uyarısı
-• Namaz takibi, seri ve kaza sayacı
-• Ramazan modu: imsakiye, sahur ve iftar geri sayımı, oruç takibi
-• Kıble pusulası, yakındaki camiler, zikirmatik ve tesbihat rehberi
+• Kilit ekranında ve Dynamic Island'da canlı geri sayım, widget'lar, Apple Watch
 • Türkçe, İngilizce ve Almanca; açık ve koyu tema
 Konumun cihazından çıkmaz, reklam ve takip yoktur.
 
@@ -52,7 +51,7 @@ Konumun cihazından çıkmaz, reklam ve takip yoktur.
 - [ ] Sürüm sayfasında derlemeyi seç → **İncelemeye Gönder**.
 
 **İnceleme notu (App Review Information › Notes) için öneri:**
-> The app calculates prayer times on-device (Adhan library; Diyanet by default, other common methods selectable). Location is used only on device for prayer times, Qibla and travel mode; no data is collected or sent to a server. "Always" location permission is optional and only requested if the user enables background travel mode. Live Activity shows the countdown to the next prayer. No login required.
+> The app calculates prayer times on-device (Adhan library; Diyanet by default, other common methods selectable). Location is used only on device for prayer times, Qibla and travel mode; no data is collected or sent to a server. Live Activity shows the countdown to the next prayer. No login required.
 
 ## 6. Bilinen sınırlar (sonraki sürümler için)
 

@@ -7,8 +7,6 @@ struct NamazVaktiWidgetBundle: WidgetBundle {
     var body: some Widget {
         NextPrayerWidget()
         SixTimesWidget()
-        RamadanWidget()
-        TrackingWidget()
         PrayerLiveActivity()
     }
 }
@@ -188,91 +186,6 @@ struct SixTimesView: View {
                 }
             }
         }
-    }
-}
-
-// MARK: - Ramadan
-
-struct RamadanWidget: Widget {
-    var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "Ramadan", provider: PrayerProvider()) { entry in
-            RamadanWidgetView(entry: entry)
-        }
-        .configurationDisplayName(Loc.s("Ramazan"))
-        .description(Loc.s("İftar ve sahur geri sayımı; Ramazan dışında sıradaki vakit"))
-        .supportedFamilies([.systemSmall, .accessoryRectangular])
-    }
-}
-
-struct RamadanWidgetView: View {
-    @Environment(\.widgetFamily) private var family
-    let entry: PrayerEntry
-
-    private var target: (String, Date)? {
-        guard entry.isRamadan, let iftar = entry.iftar, let imsak = entry.nextImsak else { return nil }
-        return entry.date < iftar ? ("İftara kalan", iftar) : ("Sahura kalan", imsak)
-    }
-
-    var body: some View {
-        if family == .accessoryRectangular {
-            VStack(alignment: .leading) {
-                if let t = target {
-                    Text(Loc.s(t.0)).font(.headline).widgetAccentable()
-                    Countdown(to: t.1)
-                } else {
-                    AccessoryRectangularView(entry: entry)
-                }
-            }
-            .containerBackground(for: .widget) { Color.clear }
-        } else {
-            VStack(alignment: .leading, spacing: 6) {
-                if let t = target {
-                    Text(Loc.s(t.0)).font(.caption).foregroundStyle(Theme.goldText)
-                    Countdown(to: t.1).font(.system(size: 26, weight: .bold, design: .rounded)).foregroundStyle(Theme.gold)
-                    Spacer(minLength: 0)
-                    Text(verbatim: "\(Loc.s("İftar")) \(entry.iftar.map(Fmt.time) ?? "") · " + Loc.f("%lld. gün", entry.ramadanDay ?? 1))
-                        .font(.caption2)
-                } else if let m = entry.moment {
-                    Text(Loc.s(m.next.untilKey)).font(.caption).foregroundStyle(Theme.goldText)
-                    Countdown(to: m.nextDate).font(.system(size: 26, weight: .bold, design: .rounded)).foregroundStyle(Theme.gold)
-                    Spacer(minLength: 0)
-                    Text(verbatim: "\(m.next.name) \(Fmt.time(m.nextDate))").font(.caption2)
-                }
-            }
-            .foregroundStyle(Theme.cream)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .brandBackground()
-        }
-    }
-}
-
-// MARK: - Prayer tracking
-
-struct TrackingWidget: Widget {
-    var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "Tracking", provider: PrayerProvider()) { entry in
-            VStack(alignment: .leading, spacing: 8) {
-                Text(Loc.s("BUGÜN")).font(.caption.bold()).foregroundStyle(Theme.accent)
-                Text(verbatim: "\(entry.prayedToday)/5").font(.system(size: 34, weight: .bold, design: .rounded)).foregroundStyle(Theme.text)
-                HStack(spacing: 5) {
-                    ForEach(PrayerKind.fard) { k in
-                        let done = SharedStore.isPrayed(k, on: entry.date)
-                        let next = k == entry.moment?.next
-                        Circle().fill(done ? Theme.accent : Theme.line)
-                            .overlay(Circle().stroke(next ? Theme.gold : Color.clear, lineWidth: 2))
-                            .frame(width: 18, height: 18)
-                    }
-                }
-                Spacer(minLength: 0)
-                Text(Loc.f("%lld gün seri", entry.streak)).font(.caption).foregroundStyle(Theme.muted)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .widgetURL(URL(string: "namazvakti://takip"))
-            .cardBackground()
-        }
-        .configurationDisplayName(Loc.s("Namaz takibi"))
-        .description(Loc.s("Bugün kılınan vakitler ve serin"))
-        .supportedFamilies([.systemSmall])
     }
 }
 

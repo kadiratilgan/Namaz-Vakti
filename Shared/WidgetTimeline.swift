@@ -7,27 +7,13 @@ struct PrayerEntry: TimelineEntry {
     let place: Place
     let times: DayTimes?
     let moment: PrayerMoment?
-    let prayedToday: Int
-    let streak: Int
-    let isRamadan: Bool
-    let ramadanDay: Int?
-    let iftar: Date?
-    let nextImsak: Date?
 
     static func make(at date: Date) -> PrayerEntry {
         let place = SharedStore.place
         let times = PrayerEngine.times(for: date, place: place)
-        let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: date) ?? date
-        let ramadanOn = SharedStore.bool(SharedStore.Key.ramadanAuto, default: true) && PrayerEngine.isRamadan(date)
         return PrayerEntry(
             date: date, place: place, times: times,
-            moment: PrayerEngine.moment(at: date, place: place),
-            prayedToday: SharedStore.prayedCount(on: date),
-            streak: SharedStore.streak(now: date),
-            isRamadan: ramadanOn,
-            ramadanDay: PrayerEngine.ramadanDay(date),
-            iftar: times?.time(.maghrib),
-            nextImsak: PrayerEngine.times(for: tomorrow, place: place)?.time(.fajr))
+            moment: PrayerEngine.moment(at: date, place: place))
     }
 }
 

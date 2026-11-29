@@ -47,29 +47,6 @@
           }
         }
       }
-    },
-    "NSLocationAlwaysAndWhenInUseUsageDescription": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seyahat modunda şehir değiştiğinde vakitleri otomatik güncellemek için konumunu kullanırız. Konumun cihazından çıkmaz."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In travel mode we use your location to update prayer times automatically when you change city. Your location never leaves your device."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Im Reisemodus nutzen wir deinen Standort, um die Gebetszeiten bei einem Ortswechsel automatisch anzupassen. Dein Standort verlässt dein Gerät nicht."
-          }
-        }
-      }
     }
   }
 }

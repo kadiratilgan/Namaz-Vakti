@@ -10,7 +10,6 @@ enum NotificationService {
         static let end = "PRAYER_END"
     }
     enum Action {
-        static let prayed = "PRAYED"
         static let snooze = "SNOOZE"
     }
 
@@ -19,11 +18,10 @@ enum NotificationService {
     }
 
     static func registerCategories() {
-        let prayed = UNNotificationAction(identifier: Action.prayed, title: Loc.s("Kıldım ✓"), options: [])
         let snooze = UNNotificationAction(identifier: Action.snooze, title: Loc.f("%lld dk ertele", 10), options: [])
         center.setNotificationCategories([
-            UNNotificationCategory(identifier: Category.start, actions: [prayed], intentIdentifiers: [], options: []),
-            UNNotificationCategory(identifier: Category.end, actions: [prayed, snooze], intentIdentifiers: [], options: [])
+            UNNotificationCategory(identifier: Category.start, actions: [], intentIdentifiers: [], options: []),
+            UNNotificationCategory(identifier: Category.end, actions: [snooze], intentIdentifiers: [], options: [])
         ])
     }
 
@@ -72,12 +70,12 @@ enum NotificationService {
                                          body: "\(place.city) · \(Fmt.time(start))",
                                          category: nil, sound: "bildirim", info: info, alwaysAllowed: kind == .fajr))
                 }
-                if kind.isFard, s.beforeEnd > 0, !SharedStore.isPrayed(kind, on: day),
+                if kind.isFard, s.beforeEnd > 0,
                    let end = PrayerEngine.endOfTime(for: kind, on: day, place: place) {
                     let at = end.addingTimeInterval(TimeInterval(-s.beforeEnd * 60))
                     items.append(Pending(id: endID(kind: kind, dayKey: key), date: at,
                                          title: Loc.f("%@ vaktinin çıkmasına %lld dk kaldı", kind.name, s.beforeEnd),
-                                         body: Loc.s("Henüz “kıldım” olarak işaretlemedin."),
+                                         body: "\(place.city) · \(Fmt.time(end))",
                                          category: Category.end, sound: "bildirim", info: info, alwaysAllowed: kind == .fajr))
                 }
             }

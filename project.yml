@@ -55,12 +55,8 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSSupportsLiveActivities: true
         NSLocationWhenInUseUsageDescription: "Namaz vakitlerini ve kıble yönünü bulunduğun yere göre hesaplamak için konumunu kullanırız. Konumun cihazından çıkmaz."
-        NSLocationAlwaysAndWhenInUseUsageDescription: "Seyahat modunda şehir değiştiğinde vakitleri otomatik güncellemek için konumunu kullanırız. Konumun cihazından çıkmaz."
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [com.kadiratilgan.namazvakti.refresh]
-        CFBundleURLTypes:
-          - CFBundleURLName: com.kadiratilgan.namazvakti
-            CFBundleURLSchemes: [namazvakti]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.kadiratilgan.namazvakti

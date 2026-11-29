@@ -49,9 +49,6 @@ struct AyarlarView: View {
                         RowDivider()
                         linkRow(Loc.s("Hesaplama yöntemi"), value: nil,
                                 subtitle: state.calcMethod.name + " · " + Loc.s(state.asrMethod.nameKey)) { HesaplamaView() }
-                        RowDivider()
-                        linkRow(Loc.s("Seyahat modu"), value: nil,
-                                subtitle: Loc.s(state.travelMode ? "Açık · şehir değişince vakitler güncellenir" : "Kapalı")) { SeyahatView() }
                     }
                     .padding(.horizontal, 14)
                 }
@@ -282,7 +279,7 @@ struct LegalView: View {
             switch kind {
             case .privacy:
                 ScreenTitle(title: Loc.s("Gizlilik politikası"))
-                Text(Loc.s("Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur. Namaz takibi, oruç ve zikir kayıtların yalnızca cihazında saklanır. Yakındaki camiler aranırken Apple Haritalar kullanılır; bu arama Apple'ın gizlilik koşullarına tabidir."))
+                Text(Loc.s("Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur."))
             case .imprint:
                 ScreenTitle(title: Loc.s("Künye (Impressum)"))
                 Text(verbatim: "\(LegalInfo.name)\n\(LegalInfo.address)\nE-Mail: \(LegalInfo.email)")
