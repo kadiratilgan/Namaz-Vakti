@@ -33,7 +33,7 @@ struct TakvimView: View {
                 switch mode {
                 case 0:
                     week
-                    NamesOfDayCard(date: selected, calendar: cal)
+                    EsmaOfDayCard(date: selected, calendar: cal)
                 case 1: month
                 case 2: year
                 default: RamazanImsakiye()
@@ -203,11 +203,13 @@ struct TakvimView: View {
     }
 }
 
-// MARK: - Names of the day
+// MARK: - Esmaü'l-Hüsnâ of the day
 
-/// A traditional Muslim name with its meaning, shown as "names of the day" for newborns.
-struct BabyName {
+/// One of the 99 beautiful names of Allah (in the order narrated by Tirmidhi).
+struct EsmaName {
+    let number: Int
     let name: String
+    let arabic: String
     let tr: String
     let en: String
     let de: String
@@ -221,131 +223,151 @@ struct BabyName {
     }
 }
 
-enum BabyNames {
-    static let boys: [BabyName] = [
-        BabyName(name: "Muhammed", tr: "Övülmüş, övgüye layık", en: "Praised, worthy of praise", de: "Gepriesen, des Lobes würdig"),
-        BabyName(name: "Ahmet", tr: "Çok övülen", en: "Much praised", de: "Viel gepriesen"),
-        BabyName(name: "Mustafa", tr: "Seçilmiş, seçkin", en: "Chosen, select", de: "Auserwählt"),
-        BabyName(name: "Ali", tr: "Yüce, yüksek", en: "Exalted, high", de: "Erhaben, hoch"),
-        BabyName(name: "Hasan", tr: "Güzel, iyi", en: "Handsome, good", de: "Schön, gut"),
-        BabyName(name: "Hüseyin", tr: "Küçük güzel", en: "Little handsome one", de: "Der kleine Schöne"),
-        BabyName(name: "Ömer", tr: "Hayat, uzun ömürlü", en: "Life, long-lived", de: "Leben, langlebig"),
-        BabyName(name: "Yusuf", tr: "Hz. Yusuf'un adı; Allah artırır", en: "Name of Prophet Joseph; God increases", de: "Name des Propheten Josef; Gott vermehrt"),
-        BabyName(name: "İbrahim", tr: "Hz. İbrahim'in adı; milletlerin babası", en: "Name of Prophet Abraham; father of nations", de: "Name des Propheten Abraham; Vater der Völker"),
-        BabyName(name: "İsmail", tr: "Hz. İsmail'in adı; Allah işitir", en: "Name of Prophet Ishmael; God hears", de: "Name des Propheten Ismael; Gott hört"),
-        BabyName(name: "Davut", tr: "Hz. Davut'un adı; sevilen", en: "Name of Prophet David; beloved", de: "Name des Propheten David; geliebt"),
-        BabyName(name: "Süleyman", tr: "Hz. Süleyman'ın adı; barış dolu", en: "Name of Prophet Solomon; peaceful", de: "Name des Propheten Salomo; friedvoll"),
-        BabyName(name: "Yunus", tr: "Hz. Yunus'un adı; güvercin", en: "Name of Prophet Jonah; dove", de: "Name des Propheten Jona; Taube"),
-        BabyName(name: "Yahya", tr: "Hz. Yahya'nın adı; yaşayan", en: "Name of Prophet John; he lives", de: "Name des Propheten Johannes; er lebt"),
-        BabyName(name: "İdris", tr: "Hz. İdris'in adı; çok okuyan, öğreten", en: "Name of Prophet Idris; one who studies and teaches", de: "Name des Propheten Idris; der viel lernt und lehrt"),
-        BabyName(name: "Harun", tr: "Hz. Harun'un adı", en: "Name of Prophet Aaron", de: "Name des Propheten Aaron"),
-        BabyName(name: "Bilal", tr: "Serinlik, ferahlık; ilk müezzin Hz. Bilal", en: "Freshness; Bilal, the first muezzin", de: "Frische; Bilal, der erste Muezzin"),
-        BabyName(name: "Hamza", tr: "Güçlü, aslan gibi", en: "Strong, lion-like", de: "Stark, wie ein Löwe"),
-        BabyName(name: "Abdullah", tr: "Allah'ın kulu", en: "Servant of God", de: "Diener Gottes"),
-        BabyName(name: "Abdurrahman", tr: "Rahman olan Allah'ın kulu", en: "Servant of the Most Merciful", de: "Diener des Allerbarmers"),
-        BabyName(name: "Emin", tr: "Güvenilir, emin", en: "Trustworthy", de: "Vertrauenswürdig"),
-        BabyName(name: "Selim", tr: "Sağlam, kusursuz, esen", en: "Sound, flawless, safe", de: "Heil, makellos"),
-        BabyName(name: "Kerem", tr: "Cömertlik, iyilik", en: "Generosity, kindness", de: "Großzügigkeit, Güte"),
-        BabyName(name: "Halil", tr: "Dost, candan arkadaş", en: "Close friend", de: "Enger Freund"),
-        BabyName(name: "Talha", tr: "Bir ağaç türü; cennetle müjdelenen sahabe", en: "A kind of tree; a Companion promised Paradise", de: "Eine Baumart; ein Gefährte, dem das Paradies verheißen wurde"),
-        BabyName(name: "Enes", tr: "Yakınlık, dostluk, sevinç", en: "Closeness, friendship, joy", de: "Nähe, Freundschaft, Freude"),
-        BabyName(name: "Salih", tr: "İyi, dürüst, yararlı", en: "Righteous, good", de: "Rechtschaffen, gut"),
-        BabyName(name: "Furkan", tr: "Hakkı batıldan ayıran; Kur'an'ın bir adı", en: "That which distinguishes right from wrong; a name of the Quran", de: "Das Recht und Unrecht unterscheidet; ein Name des Korans"),
-        BabyName(name: "Taha", tr: "Kur'an'da bir sure", en: "A chapter of the Quran", de: "Eine Sure des Korans"),
-        BabyName(name: "Yasin", tr: "Kur'an'da bir sure", en: "A chapter of the Quran", de: "Eine Sure des Korans"),
-        BabyName(name: "Ensar", tr: "Yardımcılar; Medineli Müslümanlar", en: "Helpers; the Muslims of Medina", de: "Helfer; die Muslime Medinas"),
-        BabyName(name: "Mehmet", tr: "Muhammed adının Türkçe söylenişi", en: "Turkish form of Muhammad", de: "Türkische Form von Muhammad"),
-        BabyName(name: "Muhsin", tr: "İyilik eden", en: "One who does good", de: "Der Gutes tut"),
-        BabyName(name: "Necip", tr: "Soylu, asil", en: "Noble", de: "Edel"),
-        BabyName(name: "Rıdvan", tr: "Hoşnutluk, rıza; cennetin bekçisi", en: "Contentment, approval; the keeper of Paradise", de: "Wohlgefallen; der Hüter des Paradieses"),
-        BabyName(name: "Tarık", tr: "Sabah yıldızı; Kur'an'da bir sure", en: "Morning star; a chapter of the Quran", de: "Morgenstern; eine Sure des Korans"),
-        BabyName(name: "Yasir", tr: "Kolaylaştıran", en: "One who makes things easy", de: "Der es leicht macht"),
-        BabyName(name: "Kadir", tr: "Güçlü, kudretli", en: "Powerful, capable", de: "Mächtig, fähig"),
-        BabyName(name: "Fatih", tr: "Fetheden, açan", en: "Conqueror, opener", de: "Eroberer, Öffner"),
-        BabyName(name: "Arif", tr: "Bilen, irfan sahibi", en: "Knowing, wise", de: "Wissend, weise"),
-        BabyName(name: "Zekeriya", tr: "Hz. Zekeriya'nın adı; Allah'ın andığı", en: "Name of Prophet Zechariah; God remembers", de: "Name des Propheten Zacharias; Gott gedenkt"),
-        BabyName(name: "Eyüp", tr: "Hz. Eyüp'ün adı; sabrın simgesi", en: "Name of Prophet Job; a symbol of patience", de: "Name des Propheten Hiob; Sinnbild der Geduld")
+enum EsmaulHusna {
+    static let all: [EsmaName] = [
+        EsmaName(number: 1, name: "Allah", arabic: "الله", tr: "Eşi benzeri olmayan, bütün güzel isimleri kendinde toplayan yüce Allah", en: "God, the One who unites all the beautiful names", de: "Gott, der alle schönen Namen in sich vereint"),
+        EsmaName(number: 2, name: "Er-Rahmân", arabic: "الرحمن", tr: "Dünyada bütün yaratılmışlara merhamet eden", en: "The Most Compassionate, merciful to all creation", de: "Der Allerbarmer, barmherzig zu aller Schöpfung"),
+        EsmaName(number: 3, name: "Er-Rahîm", arabic: "الرحيم", tr: "Ahirette müminlere merhamet eden", en: "The Most Merciful to the believers", de: "Der Barmherzige gegenüber den Gläubigen"),
+        EsmaName(number: 4, name: "El-Melik", arabic: "الملك", tr: "Mülkün gerçek sahibi ve hükümdarı", en: "The King, the true Sovereign", de: "Der König, der wahre Herrscher"),
+        EsmaName(number: 5, name: "El-Kuddûs", arabic: "القدوس", tr: "Her türlü eksiklikten uzak, tertemiz", en: "The Most Holy, free of all imperfection", de: "Der Heilige, frei von jedem Makel"),
+        EsmaName(number: 6, name: "Es-Selâm", arabic: "السلام", tr: "Esenlik veren, her tehlikeden selamete çıkaran", en: "The Source of Peace and safety", de: "Der Friede, Quelle der Sicherheit"),
+        EsmaName(number: 7, name: "El-Mü'min", arabic: "المؤمن", tr: "Güven veren, imanı nasip eden", en: "The Giver of Security and faith", de: "Der Sicherheit und Glauben schenkt"),
+        EsmaName(number: 8, name: "El-Müheymin", arabic: "المهيمن", tr: "Her şeyi gözetip koruyan", en: "The Guardian over all things", de: "Der über alles wacht"),
+        EsmaName(number: 9, name: "El-Azîz", arabic: "العزيز", tr: "İzzet sahibi, yenilmesi imkânsız", en: "The Almighty, the Invincible", de: "Der Allmächtige, der Unbesiegbare"),
+        EsmaName(number: 10, name: "El-Cebbâr", arabic: "الجبار", tr: "Dilediğini yaptıran, kırıkları onaran", en: "The Compeller, who mends what is broken", de: "Der Bezwingende, der Gebrochenes heilt"),
+        EsmaName(number: 11, name: "El-Mütekebbir", arabic: "المتكبر", tr: "Büyüklükte eşi olmayan", en: "The Supreme in Greatness", de: "Der in seiner Größe Erhabene"),
+        EsmaName(number: 12, name: "El-Hâlık", arabic: "الخالق", tr: "Yoktan var eden", en: "The Creator", de: "Der Schöpfer"),
+        EsmaName(number: 13, name: "El-Bâri'", arabic: "البارئ", tr: "Her şeyi kusursuz ve uyumlu yaratan", en: "The Maker, who creates in perfect harmony", de: "Der Erschaffer in vollkommener Harmonie"),
+        EsmaName(number: 14, name: "El-Musavvir", arabic: "المصور", tr: "Her şeye bir şekil veren", en: "The Fashioner of forms", de: "Der Gestalter der Formen"),
+        EsmaName(number: 15, name: "El-Gaffâr", arabic: "الغفار", tr: "Günahları çokça bağışlayan", en: "The Ever-Forgiving", de: "Der immer wieder Vergebende"),
+        EsmaName(number: 16, name: "El-Kahhâr", arabic: "القهار", tr: "Her şeye galip gelen", en: "The Subduer", de: "Der Bezwinger"),
+        EsmaName(number: 17, name: "El-Vehhâb", arabic: "الوهاب", tr: "Karşılıksız bol bol veren", en: "The Bestower of gifts", de: "Der reichlich Schenkende"),
+        EsmaName(number: 18, name: "Er-Rezzâk", arabic: "الرزاق", tr: "Bütün canlıların rızkını veren", en: "The Provider", de: "Der Versorger"),
+        EsmaName(number: 19, name: "El-Fettâh", arabic: "الفتاح", tr: "Darlıkları açan, hayır kapılarını açan", en: "The Opener", de: "Der Öffnende"),
+        EsmaName(number: 20, name: "El-Alîm", arabic: "العليم", tr: "Her şeyi bilen", en: "The All-Knowing", de: "Der Allwissende"),
+        EsmaName(number: 21, name: "El-Kâbıd", arabic: "القابض", tr: "Dilediğine darlık veren", en: "The Withholder", de: "Der Zurückhaltende"),
+        EsmaName(number: 22, name: "El-Bâsıt", arabic: "الباسط", tr: "Dilediğine bolluk veren", en: "The Extender of plenty", de: "Der reichlich Gewährende"),
+        EsmaName(number: 23, name: "El-Hâfıd", arabic: "الخافض", tr: "Dilediğini alçaltan", en: "The Abaser", de: "Der Erniedrigende"),
+        EsmaName(number: 24, name: "Er-Râfi'", arabic: "الرافع", tr: "Dilediğini yükselten", en: "The Exalter", de: "Der Erhöhende"),
+        EsmaName(number: 25, name: "El-Muizz", arabic: "المعز", tr: "Dilediğini aziz kılan", en: "The Bestower of honour", de: "Der Ehre Verleihende"),
+        EsmaName(number: 26, name: "El-Müzill", arabic: "المذل", tr: "Dilediğini zelil kılan", en: "The Humbler", de: "Der Demütigende"),
+        EsmaName(number: 27, name: "Es-Semî'", arabic: "السميع", tr: "Her şeyi işiten", en: "The All-Hearing", de: "Der Allhörende"),
+        EsmaName(number: 28, name: "El-Basîr", arabic: "البصير", tr: "Her şeyi gören", en: "The All-Seeing", de: "Der Allsehende"),
+        EsmaName(number: 29, name: "El-Hakem", arabic: "الحكم", tr: "Hakkı yerine getiren hüküm sahibi", en: "The Judge", de: "Der Richter"),
+        EsmaName(number: 30, name: "El-Adl", arabic: "العدل", tr: "Mutlak adalet sahibi", en: "The Utterly Just", de: "Der vollkommen Gerechte"),
+        EsmaName(number: 31, name: "El-Latîf", arabic: "اللطيف", tr: "Lütfu bol, en ince işleri bilen", en: "The Subtle, the Gentle", de: "Der Feinfühlige, der Gütige"),
+        EsmaName(number: 32, name: "El-Habîr", arabic: "الخبير", tr: "Her şeyin iç yüzünden haberdar", en: "The All-Aware", de: "Der Kundige"),
+        EsmaName(number: 33, name: "El-Halîm", arabic: "الحليم", tr: "Cezada acele etmeyen, yumuşak davranan", en: "The Forbearing", de: "Der Nachsichtige"),
+        EsmaName(number: 34, name: "El-Azîm", arabic: "العظيم", tr: "Pek yüce, azamet sahibi", en: "The Magnificent", de: "Der Gewaltige"),
+        EsmaName(number: 35, name: "El-Gafûr", arabic: "الغفور", tr: "Affı ve bağışlaması bol", en: "The All-Forgiving", de: "Der Verzeihende"),
+        EsmaName(number: 36, name: "Eş-Şekûr", arabic: "الشكور", tr: "Az amele çok karşılık veren", en: "The Appreciative", de: "Der Anerkennende"),
+        EsmaName(number: 37, name: "El-Aliyy", arabic: "العلي", tr: "Yüceler yücesi", en: "The Most High", de: "Der Höchste"),
+        EsmaName(number: 38, name: "El-Kebîr", arabic: "الكبير", tr: "Büyüklükte eşsiz", en: "The Most Great", de: "Der Große"),
+        EsmaName(number: 39, name: "El-Hafîz", arabic: "الحفيظ", tr: "Her şeyi koruyup gözeten", en: "The Preserver", de: "Der Bewahrer"),
+        EsmaName(number: 40, name: "El-Mukît", arabic: "المقيت", tr: "Her canlının gıdasını veren", en: "The Nourisher", de: "Der Ernährer"),
+        EsmaName(number: 41, name: "El-Hasîb", arabic: "الحسيب", tr: "Herkesin hesabını gören, kuluna yeten", en: "The Reckoner, the Sufficient", de: "Der Abrechnende, der Genügende"),
+        EsmaName(number: 42, name: "El-Celîl", arabic: "الجليل", tr: "Celal ve azamet sahibi", en: "The Majestic", de: "Der Majestätische"),
+        EsmaName(number: 43, name: "El-Kerîm", arabic: "الكريم", tr: "İkramı ve cömertliği bol", en: "The Generous", de: "Der Edelmütige"),
+        EsmaName(number: 44, name: "Er-Rakîb", arabic: "الرقيب", tr: "Her an gözeten", en: "The Watchful", de: "Der Wachsame"),
+        EsmaName(number: 45, name: "El-Mucîb", arabic: "المجيب", tr: "Duaları kabul eden", en: "The Responsive, who answers prayers", de: "Der Erhörende"),
+        EsmaName(number: 46, name: "El-Vâsi'", arabic: "الواسع", tr: "Rahmeti ve ilmi her şeyi kuşatan", en: "The All-Encompassing", de: "Der Allumfassende"),
+        EsmaName(number: 47, name: "El-Hakîm", arabic: "الحكيم", tr: "Her işi hikmetli", en: "The All-Wise", de: "Der Allweise"),
+        EsmaName(number: 48, name: "El-Vedûd", arabic: "الودود", tr: "Kullarını seven, sevilmeye layık", en: "The Loving", de: "Der Liebevolle"),
+        EsmaName(number: 49, name: "El-Mecîd", arabic: "المجيد", tr: "Şanı yüce, şerefi büyük", en: "The Glorious", de: "Der Ruhmreiche"),
+        EsmaName(number: 50, name: "El-Bâis", arabic: "الباعث", tr: "Ölüleri dirilten", en: "The Resurrector", de: "Der Auferweckende"),
+        EsmaName(number: 51, name: "Eş-Şehîd", arabic: "الشهيد", tr: "Her şeye şahit", en: "The Witness", de: "Der Zeuge"),
+        EsmaName(number: 52, name: "El-Hak", arabic: "الحق", tr: "Varlığı hiç değişmeyen, gerçeğin ta kendisi", en: "The Truth", de: "Die Wahrheit"),
+        EsmaName(number: 53, name: "El-Vekîl", arabic: "الوكيل", tr: "Kendisine güvenenlerin işini en iyi gören", en: "The Trustee", de: "Der Sachwalter"),
+        EsmaName(number: 54, name: "El-Kaviyy", arabic: "القوي", tr: "Çok güçlü", en: "The Strong", de: "Der Starke"),
+        EsmaName(number: 55, name: "El-Metîn", arabic: "المتين", tr: "Gücünde sarsılmaz", en: "The Firm", de: "Der Feste"),
+        EsmaName(number: 56, name: "El-Veliyy", arabic: "الولي", tr: "Müminlerin dostu ve yardımcısı", en: "The Protecting Friend", de: "Der schützende Freund"),
+        EsmaName(number: 57, name: "El-Hamîd", arabic: "الحميد", tr: "Her türlü övgüye layık", en: "The Praiseworthy", de: "Der Preiswürdige"),
+        EsmaName(number: 58, name: "El-Muhsî", arabic: "المحصي", tr: "Her şeyin sayısını bilen", en: "The Accounter of all things", de: "Der alles Erfassende"),
+        EsmaName(number: 59, name: "El-Mübdi'", arabic: "المبدئ", tr: "Örneksiz ilk kez yaratan", en: "The Originator", de: "Der Urheber"),
+        EsmaName(number: 60, name: "El-Muîd", arabic: "المعيد", tr: "Yok ettiğini yeniden yaratan", en: "The Restorer", de: "Der Wiederherstellende"),
+        EsmaName(number: 61, name: "El-Muhyî", arabic: "المحيي", tr: "Hayat veren", en: "The Giver of Life", de: "Der Lebensspender"),
+        EsmaName(number: 62, name: "El-Mümît", arabic: "المميت", tr: "Ölümü yaratan", en: "The Taker of Life", de: "Der sterben lässt"),
+        EsmaName(number: 63, name: "El-Hayy", arabic: "الحي", tr: "Ezelî ve ebedî hayat sahibi", en: "The Ever-Living", de: "Der Lebendige"),
+        EsmaName(number: 64, name: "El-Kayyûm", arabic: "القيوم", tr: "Her şeyi ayakta tutan", en: "The Self-Subsisting Sustainer", de: "Der Beständige, der alles erhält"),
+        EsmaName(number: 65, name: "El-Vâcid", arabic: "الواجد", tr: "Dilediğini dilediği an bulan", en: "The Finder", de: "Der Findende"),
+        EsmaName(number: 66, name: "El-Mâcid", arabic: "الماجد", tr: "Şanı ve kadri büyük", en: "The Noble", de: "Der Edle"),
+        EsmaName(number: 67, name: "El-Vâhid", arabic: "الواحد", tr: "Tek, eşi ve benzeri olmayan", en: "The One", de: "Der Eine"),
+        EsmaName(number: 68, name: "Es-Samed", arabic: "الصمد", tr: "Hiçbir şeye muhtaç olmayan, her şeyin ona muhtaç olduğu", en: "The Eternal Refuge", de: "Der Unabhängige, an den sich alle wenden"),
+        EsmaName(number: 69, name: "El-Kâdir", arabic: "القادر", tr: "Her şeye gücü yeten", en: "The All-Able", de: "Der Fähige"),
+        EsmaName(number: 70, name: "El-Muktedir", arabic: "المقتدر", tr: "Kudretini dilediği gibi kullanan", en: "The All-Powerful", de: "Der Machtvolle"),
+        EsmaName(number: 71, name: "El-Mukaddim", arabic: "المقدم", tr: "Dilediğini öne alan", en: "The Expediter", de: "Der Voranstellende"),
+        EsmaName(number: 72, name: "El-Muahhir", arabic: "المؤخر", tr: "Dilediğini geriye bırakan", en: "The Delayer", de: "Der Zurückstellende"),
+        EsmaName(number: 73, name: "El-Evvel", arabic: "الأول", tr: "Başlangıcı olmayan", en: "The First", de: "Der Erste"),
+        EsmaName(number: 74, name: "El-Âhir", arabic: "الآخر", tr: "Sonu olmayan", en: "The Last", de: "Der Letzte"),
+        EsmaName(number: 75, name: "Ez-Zâhir", arabic: "الظاهر", tr: "Varlığı apaçık", en: "The Manifest", de: "Der Offenbare"),
+        EsmaName(number: 76, name: "El-Bâtın", arabic: "الباطن", tr: "Zatının hakikati gizli", en: "The Hidden", de: "Der Verborgene"),
+        EsmaName(number: 77, name: "El-Vâlî", arabic: "الوالي", tr: "Bütün kâinatı yöneten", en: "The Governor of all", de: "Der Lenker"),
+        EsmaName(number: 78, name: "El-Müteâlî", arabic: "المتعالي", tr: "Her şeyden yüce", en: "The Most Exalted", de: "Der Erhabene"),
+        EsmaName(number: 79, name: "El-Berr", arabic: "البر", tr: "İyiliği ve ihsanı bol", en: "The Source of Goodness", de: "Der Gütige"),
+        EsmaName(number: 80, name: "Et-Tevvâb", arabic: "التواب", tr: "Tövbeleri kabul eden", en: "The Accepter of Repentance", de: "Der die Reue Annehmende"),
+        EsmaName(number: 81, name: "El-Müntekim", arabic: "المنتقم", tr: "Zalimleri cezalandıran", en: "The Avenger of wrongdoing", de: "Der Vergelter"),
+        EsmaName(number: 82, name: "El-Afüvv", arabic: "العفو", tr: "Affı çok olan", en: "The Pardoner", de: "Der Tilgende, der verzeiht"),
+        EsmaName(number: 83, name: "Er-Raûf", arabic: "الرؤوف", tr: "Çok şefkatli", en: "The Most Kind", de: "Der Gnädige"),
+        EsmaName(number: 84, name: "Mâlikü'l-Mülk", arabic: "مالك الملك", tr: "Mülkün ebedî sahibi", en: "Owner of All Sovereignty", de: "Besitzer aller Herrschaft"),
+        EsmaName(number: 85, name: "Zü'l-Celâli ve'l-İkrâm", arabic: "ذو الجلال والإكرام", tr: "Celal ve ikram sahibi", en: "Lord of Majesty and Generosity", de: "Herr der Majestät und Ehre"),
+        EsmaName(number: 86, name: "El-Muksit", arabic: "المقسط", tr: "Her işi adaletle yapan", en: "The Equitable", de: "Der gerecht Handelnde"),
+        EsmaName(number: 87, name: "El-Câmi'", arabic: "الجامع", tr: "Dilediğini bir araya getiren", en: "The Gatherer", de: "Der Versammelnde"),
+        EsmaName(number: 88, name: "El-Ganiyy", arabic: "الغني", tr: "Hiçbir şeye muhtaç olmayan", en: "The Self-Sufficient", de: "Der Unbedürftige"),
+        EsmaName(number: 89, name: "El-Muğnî", arabic: "المغني", tr: "Dilediğini zengin eden", en: "The Enricher", de: "Der reich Machende"),
+        EsmaName(number: 90, name: "El-Mâni'", arabic: "المانع", tr: "Dilemediği şeye engel olan", en: "The Preventer", de: "Der Verhindernde"),
+        EsmaName(number: 91, name: "Ed-Dârr", arabic: "الضار", tr: "Zarar verecek şeyleri de yaratan", en: "The Creator of harm", de: "Der auch Schaden erschafft"),
+        EsmaName(number: 92, name: "En-Nâfi'", arabic: "النافع", tr: "Fayda veren", en: "The Benefactor", de: "Der Nutzen Bringende"),
+        EsmaName(number: 93, name: "En-Nûr", arabic: "النور", tr: "Âlemleri nurlandıran", en: "The Light", de: "Das Licht"),
+        EsmaName(number: 94, name: "El-Hâdî", arabic: "الهادي", tr: "Hidayet veren", en: "The Guide", de: "Der Rechtleitende"),
+        EsmaName(number: 95, name: "El-Bedî'", arabic: "البديع", tr: "Eşsiz ve örneksiz yaratan", en: "The Incomparable Originator", de: "Der unvergleichliche Schöpfer"),
+        EsmaName(number: 96, name: "El-Bâkî", arabic: "الباقي", tr: "Varlığının sonu olmayan", en: "The Everlasting", de: "Der Ewige"),
+        EsmaName(number: 97, name: "El-Vâris", arabic: "الوارث", tr: "Her şeyin asıl sahibi", en: "The Inheritor of all", de: "Der Erbe von allem"),
+        EsmaName(number: 98, name: "Er-Reşîd", arabic: "الرشيد", tr: "Doğru yolu gösteren", en: "The Guide to the Right Path", de: "Der zum rechten Weg Führende"),
+        EsmaName(number: 99, name: "Es-Sabûr", arabic: "الصبور", tr: "Çok sabırlı", en: "The Patient", de: "Der Geduldige")
     ]
 
-    static let girls: [BabyName] = [
-        BabyName(name: "Fatma", tr: "Hz. Fâtıma'nın adı; sütten kesilmiş", en: "Name of Fatimah; weaned", de: "Name von Fatima; entwöhnt"),
-        BabyName(name: "Ayşe", tr: "Yaşayan, hayat dolu", en: "Living, full of life", de: "Lebendig, voller Leben"),
-        BabyName(name: "Hatice", tr: "Hz. Hatice'nin adı; erken doğan", en: "Name of Khadijah; born early", de: "Name von Khadidscha; früh geboren"),
-        BabyName(name: "Zeynep", tr: "Güzel kokulu bir ağaç; babasının süsü", en: "A fragrant tree; her father's adornment", de: "Ein duftender Baum; Zierde ihres Vaters"),
-        BabyName(name: "Meryem", tr: "Hz. Meryem'in adı; Allah'a adanmış", en: "Name of Mary; devoted to God", de: "Name von Maria; Gott geweiht"),
-        BabyName(name: "Rukiye", tr: "Yükselen, ilerleyen", en: "Rising, ascending", de: "Aufsteigend"),
-        BabyName(name: "Esma", tr: "Yüce isimler", en: "Exalted names", de: "Erhabene Namen"),
-        BabyName(name: "Elif", tr: "Arap alfabesinin ilk harfi; dosdoğru", en: "First letter of the Arabic alphabet; upright", de: "Erster Buchstabe des arabischen Alphabets; aufrecht"),
-        BabyName(name: "Emine", tr: "Güvenilir; Peygamberimizin annesinin adı", en: "Trustworthy; name of the Prophet's mother", de: "Vertrauenswürdig; Name der Mutter des Propheten"),
-        BabyName(name: "Zehra", tr: "Parlak, aydınlık; Hz. Fâtıma'nın lakabı", en: "Radiant; a title of Fatimah", de: "Strahlend; ein Beiname Fatimas"),
-        BabyName(name: "Rabia", tr: "Dördüncü; ilk kadın velilerden Rabia", en: "The fourth; Rabia, the early woman saint", de: "Die Vierte; Rabia, die frühe Heilige"),
-        BabyName(name: "Hafsa", tr: "Hz. Hafsa'nın adı; aslan yavrusu", en: "Name of Hafsa; lion cub", de: "Name von Hafsa; Löwenjunges"),
-        BabyName(name: "Sümeyye", tr: "İslam'ın ilk şehidi Hz. Sümeyye", en: "Sumayya, the first martyr of Islam", de: "Sumayya, die erste Märtyrerin des Islam"),
-        BabyName(name: "Safiye", tr: "Saf, temiz, içten", en: "Pure, sincere", de: "Rein, aufrichtig"),
-        BabyName(name: "Ravza", tr: "Bahçe; cennet bahçesi", en: "Garden; a garden of Paradise", de: "Garten; ein Garten des Paradieses"),
-        BabyName(name: "Betül", tr: "Kendini Allah'a adamış; Hz. Fâtıma'nın lakabı", en: "Devoted to God; a title of Fatimah", de: "Gott ergeben; ein Beiname Fatimas"),
-        BabyName(name: "Büşra", tr: "Müjde, sevinçli haber", en: "Good news", de: "Frohe Botschaft"),
-        BabyName(name: "Kevser", tr: "Bolluk; cennette bir havuz; Kur'an'da bir sure", en: "Abundance; a pool in Paradise; a chapter of the Quran", de: "Fülle; ein Becken im Paradies; eine Sure des Korans"),
-        BabyName(name: "Selma", tr: "Sağlam, esen, kusursuz", en: "Safe, sound, flawless", de: "Heil, unversehrt"),
-        BabyName(name: "Zübeyde", tr: "Öz, seçkin, değerli", en: "Essence, select, precious", de: "Kern, auserlesen, kostbar"),
-        BabyName(name: "Nur", tr: "Işık, aydınlık", en: "Light", de: "Licht"),
-        BabyName(name: "Feyza", tr: "Bolluk, bereket", en: "Abundance, blessing", de: "Fülle, Segen"),
-        BabyName(name: "Hilal", tr: "Yeni ay", en: "Crescent moon", de: "Mondsichel"),
-        BabyName(name: "Esra", tr: "Gece yolculuğu; Kur'an'da bir sure", en: "Night journey; a chapter of the Quran", de: "Nachtreise; eine Sure des Korans"),
-        BabyName(name: "Merve", tr: "Kâbe yakınındaki Merve tepesi", en: "The hill of Marwa near the Kaaba", de: "Der Hügel Marwa bei der Kaaba"),
-        BabyName(name: "Hira", tr: "Peygamberimize ilk vahyin geldiği mağara", en: "The cave where the first revelation came", de: "Die Höhle der ersten Offenbarung"),
-        BabyName(name: "Tuba", tr: "Cennette bir ağaç; ne mutlu", en: "A tree in Paradise; blessedness", de: "Ein Baum im Paradies; Glückseligkeit"),
-        BabyName(name: "Saliha", tr: "İyi, dürüst, erdemli", en: "Righteous, virtuous", de: "Rechtschaffen, tugendhaft"),
-        BabyName(name: "Rumeysa", tr: "Hz. Rumeysa'nın adı; sahabe", en: "Name of Rumaysa, a Companion", de: "Name von Rumaysa, einer Gefährtin"),
-        BabyName(name: "Sıddıka", tr: "Çok doğru sözlü; Hz. Ayşe'nin lakabı", en: "Most truthful; a title of Aisha", de: "Die Wahrhaftige; ein Beiname Aischas"),
-        BabyName(name: "Hamide", tr: "Övülen, övgüye layık", en: "Praised", de: "Gepriesen"),
-        BabyName(name: "Beyza", tr: "Beyaz, ak, temiz", en: "White, pure", de: "Weiß, rein"),
-        BabyName(name: "Firdevs", tr: "Cennetin en yüksek katı", en: "The highest level of Paradise", de: "Die höchste Stufe des Paradieses"),
-        BabyName(name: "Melek", tr: "Melek", en: "Angel", de: "Engel"),
-        BabyName(name: "Sevde", tr: "Hz. Sevde'nin adı; Peygamberimizin eşi", en: "Name of Sawda, wife of the Prophet", de: "Name von Sauda, Frau des Propheten"),
-        BabyName(name: "Hacer", tr: "Hz. Hacer'in adı; Hz. İsmail'in annesi", en: "Name of Hagar, mother of Ishmael", de: "Name von Hagar, Mutter Ismaels"),
-        BabyName(name: "Nisa", tr: "Kadınlar; Kur'an'da bir sure", en: "Women; a chapter of the Quran", de: "Frauen; eine Sure des Korans"),
-        BabyName(name: "Medine", tr: "Peygamberimizin şehri", en: "The Prophet's city", de: "Die Stadt des Propheten"),
-        BabyName(name: "Amine", tr: "Güvenilir, emin", en: "Trustworthy", de: "Vertrauenswürdig"),
-        BabyName(name: "Şifa", tr: "İyileşme, şifa", en: "Healing", de: "Heilung"),
-        BabyName(name: "Huriye", tr: "Cennet kızı, huri gibi", en: "Like a maiden of Paradise", de: "Wie eine Paradiesjungfrau"),
-        BabyName(name: "Ümmügülsüm", tr: "Peygamberimizin kızı Hz. Ümmü Gülsüm", en: "Umm Kulthum, the Prophet's daughter", de: "Umm Kulthum, Tochter des Propheten")
-    ]
-
-    /// Same pair all day, a different pair every day; boys and girls rotate independently.
-    static func ofDay(_ date: Date, calendar: Calendar) -> (boy: BabyName, girl: BabyName) {
+    /// Two names a day, in order; all 99 come round in about seven weeks, then it starts again.
+    static func ofDay(_ date: Date, calendar: Calendar) -> (EsmaName, EsmaName) {
         let n = calendar.ordinality(of: .day, in: .era, for: date) ?? 0
-        return (boys[n % boys.count], girls[(n * 7 + 3) % girls.count])
+        let i = (n * 2) % all.count
+        return (all[i], all[(i + 1) % all.count])
     }
 }
 
-struct NamesOfDayCard: View {
+struct EsmaOfDayCard: View {
     let date: Date
     let calendar: Calendar
 
     var body: some View {
-        let pair = BabyNames.ofDay(date, calendar: calendar)
+        let pair = EsmaulHusna.ofDay(date, calendar: calendar)
         VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(key: "GÜNÜN İSİMLERİ")
-            HStack(spacing: 12) {
-                tile(pair.boy, label: Loc.s("Erkek"), symbol: "moon.stars.fill")
-                tile(pair.girl, label: Loc.s("Kız"), symbol: "sparkle")
+            SectionTitle(key: "GÜNÜN ESMASI")
+            HStack(alignment: .top, spacing: 12) {
+                tile(pair.0)
+                tile(pair.1)
             }
-            Text(Loc.s("Yeni doğan çocuklar için İslami geleneğimizden güzel anlamlı isimler. Her gün yeni bir çift."))
-                .font(.caption).foregroundStyle(Theme.muted)
         }
     }
 
-    private func tile(_ n: BabyName, label: String, symbol: String) -> some View {
+    private func tile(_ e: EsmaName) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Label(label, systemImage: symbol).font(.caption.weight(.semibold)).foregroundStyle(Theme.goldInk)
-            Text(verbatim: n.name).font(.system(.title2, design: .rounded).bold()).foregroundStyle(Theme.text)
-                .lineLimit(1).minimumScaleFactor(0.7)
-            Text(verbatim: n.meaning).font(.footnote).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Text(verbatim: "\(e.number)").font(.caption2.weight(.bold)).foregroundStyle(Theme.goldInk)
+                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .background(Theme.softGold, in: Capsule())
+                Spacer()
+            }
+            Text(verbatim: e.arabic).font(.system(size: 28, weight: .semibold)).foregroundStyle(Theme.accent)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .lineLimit(1).minimumScaleFactor(0.5)
+                .environment(\.layoutDirection, .rightToLeft)
+            Text(verbatim: e.name).font(.headline).foregroundStyle(Theme.text)
+                .lineLimit(2).minimumScaleFactor(0.8)
+            Text(verbatim: e.meaning).font(.footnote).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
         .padding(14)
-        .frame(maxWidth: .infinity, minHeight: 130, alignment: .topLeading)
+        .frame(maxWidth: .infinity, minHeight: 170, alignment: .topLeading)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .accessibilityElement(children: .combine)
     }

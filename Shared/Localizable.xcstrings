@@ -10536,94 +10536,25 @@
         }
       }
     },
-    "GÜNÜN İSİMLERİ": {
+    "GÜNÜN ESMASI": {
       "extractionState": "manual",
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "GÜNÜN İSİMLERİ"
+            "value": "GÜNÜN ESMASI"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "NAMES OF THE DAY"
+            "value": "NAMES OF ALLAH FOR TODAY"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "NAMEN DES TAGES"
-          }
-        }
-      }
-    },
-    "Erkek": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erkek"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Boy"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Junge"
-          }
-        }
-      }
-    },
-    "Kız": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kız"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Girl"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mädchen"
-          }
-        }
-      }
-    },
-    "Yeni doğan çocuklar için İslami geleneğimizden güzel anlamlı isimler. Her gün yeni bir çift.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yeni doğan çocuklar için İslami geleneğimizden güzel anlamlı isimler. Her gün yeni bir çift."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meaningful names from our Islamic tradition for newborns. A new pair every day."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bedeutungsvolle Namen aus unserer islamischen Tradition für Neugeborene. Jeden Tag ein neues Paar."
+            "value": "NAMEN ALLAHS FÜR HEUTE"
           }
         }
       }
