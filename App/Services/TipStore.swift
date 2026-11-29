@@ -13,8 +13,8 @@ final class TipStore: ObservableObject {
 
     static let tips: [Tip] = [
         Tip(id: "com.kadiratilgan.namazvakti.tip.coffee", titleKey: "Kahve ısmarla", symbol: "cup.and.saucer.fill", fallbackPrice: "4,99 €"),
-        Tip(id: "com.kadiratilgan.namazvakti.tip.meal", titleKey: "Yemek ısmarla", symbol: "fork.knife", fallbackPrice: "19,99 €"),
-        Tip(id: "com.kadiratilgan.namazvakti.tip.develop", titleKey: "Gelişime destek", symbol: "sparkles", fallbackPrice: "14,19 €")
+        Tip(id: "com.kadiratilgan.namazvakti.tip.meal", titleKey: "Yemek ısmarla", symbol: "fork.knife", fallbackPrice: "9,99 €"),
+        Tip(id: "com.kadiratilgan.namazvakti.tip.develop", titleKey: "Gelişime destek", symbol: "sparkles", fallbackPrice: "19,99 €")
     ]
 
     @Published private(set) var products: [String: Product] = [:]
