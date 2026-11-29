@@ -9,9 +9,7 @@
 /* Begin PBXBuildFile section */
 		05A5DC4A132771B89C0A56C4 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FD1B38DAF318BAE3C5D236 /* SharedStore.swift */; };
 		067FCD4765E7E1A9D1ED4404 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DCD93CCDA44C846BC782A93 /* WidgetKit.framework */; };
-		06A4559C24DE95C68F5BD932 /* DailyContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A2815E05D7DA58908462022 /* DailyContent.swift */; };
 		07C94DC607196EABE83EDF10 /* PrayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 576B093DDA9E2E8A25867C24 /* PrayerEngine.swift */; };
-		08178C785EAEDC1B0A09DFC3 /* DailyContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A2815E05D7DA58908462022 /* DailyContent.swift */; };
 		0CE3477C49BD46F3C97DF96B /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3DED1073E23E9BF19B0DB015 /* Localizable.xcstrings */; };
 		127F66D788C6ED87AE301B0F /* RamazanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88E9FEBC3DDC2228E63D13D6 /* RamazanView.swift */; };
 		12EDED4709647EC6C45C5D2D /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74F0898CD4ED2D7A917DAB58 /* Theme.swift */; };
@@ -38,7 +36,6 @@
 		59C46D490DAE739D33033CA1 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F921C7F44E0AE4C3C0D27781 /* InfoPlist.xcstrings */; };
 		644E7DC325E7F2FC7BF7BA3C /* LiveActivityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AB992E199E990B456236907 /* LiveActivityService.swift */; };
 		655E62B49C40B3E0912CFCB1 /* KibleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 855D3175125FC3BAC4ADA916 /* KibleView.swift */; };
-		68CF7DF9213B26D33DA4FEDD /* DailyContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A2815E05D7DA58908462022 /* DailyContent.swift */; };
 		763C1041E166B0E2DE7D3C08 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CEE9C8F9EDAA884170F03FFE /* Assets.xcassets */; };
 		76BD650CF5F1E5DD87712DD2 /* PrayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 576B093DDA9E2E8A25867C24 /* PrayerEngine.swift */; };
 		7A4CD7654C448DAA940DD463 /* VakitlerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634B29A6B1D04EBFC3897044 /* VakitlerView.swift */; };
@@ -74,11 +71,9 @@
 		DE870D616E6C96EDE7959F68 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E33B1C48EC6CB781A4D5B69A /* NotificationService.swift */; };
 		DF1F66AE5FAF6D9D93E51D01 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9F04D4212EC158FDA0802695 /* PrivacyInfo.xcprivacy */; };
 		E47249C81675E048F4885ABD /* WidgetTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D7A37E5F7EB8196B3AA50CA /* WidgetTimeline.swift */; };
-		E849A95EF1F41BBAAF58E01C /* DailyContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A2815E05D7DA58908462022 /* DailyContent.swift */; };
 		E9239D3F9538BC0811FB8B9E /* AyarlarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60E7EF74253EEEC8885EF59 /* AyarlarView.swift */; };
 		EC9D73570987E96F86942FD7 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4F7E90545769C219FF9815 /* Components.swift */; };
 		EEC9D14730277D25F53225F9 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3DED1073E23E9BF19B0DB015 /* Localizable.xcstrings */; };
-		FAC930517111074BAE1E7B25 /* GununIcerigiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B6678B3D45AF4425CA8257A /* GununIcerigiView.swift */; };
 		FEEE179E6244584F2085AB03 /* NamazVaktiWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = E619C2DFAD56336DE43DFD26 /* NamazVaktiWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -183,8 +178,6 @@
 		708659EB13726BDD7EA2750E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		74553A7DBEB75D6E6600020C /* SiriView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriView.swift; sourceTree = "<group>"; };
 		74F0898CD4ED2D7A917DAB58 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
-		7A2815E05D7DA58908462022 /* DailyContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyContent.swift; sourceTree = "<group>"; };
-		7B6678B3D45AF4425CA8257A /* GununIcerigiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GununIcerigiView.swift; sourceTree = "<group>"; };
 		84BDCA09A6257015C3A2EF6E /* NamazVaktiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NamazVaktiApp.swift; sourceTree = "<group>"; };
 		855D3175125FC3BAC4ADA916 /* KibleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KibleView.swift; sourceTree = "<group>"; };
 		88E9FEBC3DDC2228E63D13D6 /* RamazanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RamazanView.swift; sourceTree = "<group>"; };
@@ -263,7 +256,6 @@
 				C89B67971172651A0938E91A /* BildirimlerView.swift */,
 				A4583B57145AA7EBC50A43A9 /* CamilerView.swift */,
 				DD4F7E90545769C219FF9815 /* Components.swift */,
-				7B6678B3D45AF4425CA8257A /* GununIcerigiView.swift */,
 				048F863422C340C699D44F0C /* KesfetView.swift */,
 				855D3175125FC3BAC4ADA916 /* KibleView.swift */,
 				88E9FEBC3DDC2228E63D13D6 /* RamazanView.swift */,
@@ -335,7 +327,6 @@
 		5F5ACCC30AE68A20857FB190 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				7A2815E05D7DA58908462022 /* DailyContent.swift */,
 				3DED1073E23E9BF19B0DB015 /* Localizable.xcstrings */,
 				B4399E605C37E498544F13CC /* PrayerActivity.swift */,
 				576B093DDA9E2E8A25867C24 /* PrayerEngine.swift */,
@@ -547,7 +538,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					51EED641D30DA55751C4CF41 = {
 						DevelopmentTeam = "";
@@ -654,7 +645,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				06A4559C24DE95C68F5BD932 /* DailyContent.swift in Sources */,
 				52BEA6060E3118FAECC7E6E9 /* NamazVaktiWidgets.swift in Sources */,
 				15221A97D0612E336789D0DE /* PrayerActivity.swift in Sources */,
 				DB92DF008BC96AAE54399BF6 /* PrayerEngine.swift in Sources */,
@@ -668,7 +658,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				08178C785EAEDC1B0A09DFC3 /* DailyContent.swift in Sources */,
 				9E91C151E0986DCFEE561ED6 /* PrayerActivity.swift in Sources */,
 				211054EDEA81F3570490C080 /* PrayerEngine.swift in Sources */,
 				A8EB05F89EAAF3BFEA781704 /* SharedStore.swift in Sources */,
@@ -690,7 +679,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				68CF7DF9213B26D33DA4FEDD /* DailyContent.swift in Sources */,
 				7D26FD6874EB8E10EC16F976 /* NamazVaktiWatchApp.swift in Sources */,
 				8DB8340A7FD150A06CE1ED71 /* PrayerActivity.swift in Sources */,
 				07C94DC607196EABE83EDF10 /* PrayerEngine.swift in Sources */,
@@ -709,8 +697,6 @@
 				B22E08173002783B5A6E90FD /* BildirimlerView.swift in Sources */,
 				D7AE1C320DF71E6CA458338B /* CamilerView.swift in Sources */,
 				EC9D73570987E96F86942FD7 /* Components.swift in Sources */,
-				E849A95EF1F41BBAAF58E01C /* DailyContent.swift in Sources */,
-				FAC930517111074BAE1E7B25 /* GununIcerigiView.swift in Sources */,
 				3F14C0FBE0474078C7472A01 /* KesfetView.swift in Sources */,
 				655E62B49C40B3E0912CFCB1 /* KibleView.swift in Sources */,
 				644E7DC325E7F2FC7BF7BA3C /* LiveActivityService.swift in Sources */,
