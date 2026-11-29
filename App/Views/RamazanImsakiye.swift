@@ -1,10 +1,10 @@
 import SwiftUI
-import UniformTypeIdentifiers
 
 /// Ramadan imsakiye shown in the calendar tab: the current Ramadan, or the next one.
 struct RamazanImsakiye: View {
     @Environment(\.colorScheme) private var scheme
     @EnvironmentObject private var state: AppState
+    @State private var shareFile: SharedFile?
 
     private var days: [Date] {
         let cal = Calendar.current
@@ -45,7 +45,10 @@ struct RamazanImsakiye: View {
                 .padding(18).frame(maxWidth: .infinity, alignment: .leading)
                 .background { HeroBackground(cornerRadius: 22) }
 
-                ShareLink(item: pdf(list), preview: SharePreview(Loc.s("Ramazan İmsakiyesi"), image: Image(systemName: "doc.richtext"))) {
+                Button {
+                    // Build the file first, on the main thread, then open the share sheet with a ready URL.
+                    if let url = try? pdf(list).write() { shareFile = SharedFile(url: url) }
+                } label: {
                     Label(Loc.s("PDF olarak indir / paylaş"), systemImage: "square.and.arrow.up")
                         .font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity).frame(height: 44)
@@ -72,6 +75,9 @@ struct RamazanImsakiye: View {
             }
             Text(Loc.s("Ramazan tarihleri Ümmü'l-Kurâ takvimine göre hesaplanır; Diyanet'in ilan ettiği tarihlerden bir gün farklı olabilir."))
                 .font(.caption).foregroundStyle(Theme.muted)
+        }
+        .sheet(item: $shareFile) { file in
+            ActivityView(items: [file.url]).ignoresSafeArea()
         }
     }
 
@@ -125,7 +131,21 @@ struct RamazanImsakiye: View {
 
 
 /// A printable A4 imsakiye that can be shared as a PDF file.
-struct ImsakiyePDF: Transferable {
+struct SharedFile: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
+/// UIKit share sheet; more reliable than ShareLink for a file generated on demand.
+struct ActivityView: UIViewControllerRepresentable {
+    let items: [Any]
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+struct ImsakiyePDF {
     let title: String
     let subtitle: String
     let header: [String]
@@ -133,13 +153,6 @@ struct ImsakiyePDF: Transferable {
     let notes: [String]
     let footer: String
     let fileName: String
-
-    static var transferRepresentation: some TransferRepresentation {
-        FileRepresentation(exportedContentType: .pdf) { item in
-            SentTransferredFile(try await item.write())
-        }
-        .suggestedFileName { $0.fileName }
-    }
 
     @MainActor
     func write() throws -> URL {
