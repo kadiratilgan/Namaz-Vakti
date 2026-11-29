@@ -7,24 +7,10 @@ struct KesfetView: View {
         NavigationStack {
             ScreenScroll {
                 ScreenTitle(title: Loc.s("Keşfet"), subtitle: Loc.s("Namaz Vakti'nin tüm özellikleri"))
-                NavigationLink(destination: GununIcerigiView()) {
-                    let h = DailyContent.item(.hadis)
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(Loc.s("GÜNÜN HADİSİ")).font(.caption.weight(.bold)).tracking(0.8).foregroundStyle(Theme.gold)
-                        Text(verbatim: "“\(h.localizedText)”").font(.system(.headline, design: .serif)).multilineTextAlignment(.leading)
-                        Text(h.localizedSource).font(.caption).foregroundStyle(Theme.goldText)
-                    }
-                    .foregroundStyle(Theme.cream)
-                    .padding(18).frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Theme.heroGradient, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-                }
-                .buttonStyle(.plain)
-
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     tile("Namaz takibi", trackingSubtitle, "checkmark.circle") { TakipView() }
                     tile("Ramazan", "İmsakiye, sahur ve iftar, oruç takibi", "moon.stars") { RamazanView() }
                     tile("Zikirmatik", "Tesbih sayacı ve tesbihat", "circle.dotted") { ZikirmatikView() }
-                    tile("Günün içeriği", "Ayet, hadis ve dua her gün yenilenir", "book") { GununIcerigiView() }
                     tile("Yakındaki camiler", "Harita ve yol tarifi", "mappin.and.ellipse") { CamilerView() }
                     tile("Seyahat modu", state.travelMode ? "Açık · şehir değişince vakitler güncellenir" : "Kapalı", "airplane") { SeyahatView() }
                     tile("Apple Watch", "Saat ekranında sıradaki vakit", "applewatch") { WatchInfoView() }

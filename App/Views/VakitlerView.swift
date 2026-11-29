@@ -36,9 +36,6 @@ struct VakitlerView: View {
                 }
             }
             NavigationLink(destination: TakipView()) { StreakCard() }.buttonStyle(.plain)
-            if state.contentOnHome {
-                NavigationLink(destination: GununIcerigiView()) { VerseCard() }.buttonStyle(.plain)
-            }
         }
     }
 
@@ -72,7 +69,7 @@ private struct Hero: View {
                     Text(PrayerEngine.hijriString(now)).font(.footnote).foregroundStyle(Theme.goldText)
                 }
                 Spacer()
-                Text(verbatim: "DIYANET").font(.caption.weight(.semibold)).tracking(1)
+                Text(verbatim: state.calcMethod.badge).font(.caption.weight(.semibold)).tracking(1)
                     .padding(.horizontal, 10).padding(.vertical, 5)
                     .background(Theme.cream.opacity(0.14), in: RoundedRectangle(cornerRadius: 10))
             }
@@ -268,21 +265,3 @@ struct StreakCard: View {
     }
 }
 
-struct VerseCard: View {
-    var body: some View {
-        let item = DailyContent.item(.ayet)
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text(Loc.s("GÜNÜN AYETİ")).font(.caption.weight(.bold)).tracking(0.8).foregroundStyle(Theme.goldInk)
-                Spacer()
-                Text(Loc.s("Hadis ve dua ›")).font(.caption).foregroundStyle(Theme.muted)
-            }
-            Text(verbatim: "“\(item.localizedText)”").font(.system(.title3, design: .serif)).foregroundStyle(Theme.text)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(item.localizedSource).font(.footnote).foregroundStyle(Theme.muted)
-        }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-    }
-}

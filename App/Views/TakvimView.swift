@@ -17,7 +17,7 @@ struct TakvimView: View {
         NavigationStack {
             ScreenScroll {
                 HStack(alignment: .bottom) {
-                    ScreenTitle(title: Loc.s("Takvim"), subtitle: "\(state.place.city) · " + Loc.s("Diyanet hesaplaması"))
+                    ScreenTitle(title: Loc.s("Takvim"), subtitle: "\(state.place.city) · \(state.calcMethod.name)")
                     Button(Loc.s("Bugün")) { selected = Date(); monthAnchor = Date() }
                         .font(.subheadline.weight(.semibold))
                 }

@@ -34,14 +34,13 @@
 **Anahtar kelimeler (TR):** ezan,namaz,vakit,kıble,imsakiye,ramazan,zikirmatik,tesbih,diyanet,cami,iftar,sahur
 
 **Açıklama (TR):**
-Namaz Vakti, bulunduğun yere göre Diyanet yöntemiyle hesaplanan namaz vakitlerini sade ve şık bir tasarımla sunar.
+Namaz Vakti, bulunduğun yere göre hesaplanan namaz vakitlerini sade ve şık bir tasarımla sunar. Diyanet, Müslüman Dünya Birliği, ISNA, Ümmü'l-Kurâ ve diğer yaygın hesaplama yöntemlerinden birini seçebilirsin.
 • Sıradaki vakte canlı geri sayım, kilit ekranında ve Dynamic Island'da
 • Ana ekran ve kilit ekranı widget'ları, Apple Watch komplikasyonları
 • Her vakit için ayrı bildirim, hatırlatma ve "vakit çıkmadan" uyarısı
 • Namaz takibi, seri ve kaza sayacı
 • Ramazan modu: imsakiye, sahur ve iftar geri sayımı, oruç takibi
 • Kıble pusulası, yakındaki camiler, zikirmatik ve tesbihat rehberi
-• Günün ayeti, hadisi ve duası
 • Türkçe, İngilizce ve Almanca; açık ve koyu tema
 Konumun cihazından çıkmaz, reklam ve takip yoktur.
 
@@ -53,11 +52,11 @@ Konumun cihazından çıkmaz, reklam ve takip yoktur.
 - [ ] Sürüm sayfasında derlemeyi seç → **İncelemeye Gönder**.
 
 **İnceleme notu (App Review Information › Notes) için öneri:**
-> The app calculates prayer times on-device (Diyanet method, Adhan library). Location is used only on device for prayer times, Qibla and travel mode; no data is collected or sent to a server. "Always" location permission is optional and only requested if the user enables background travel mode. Live Activity shows the countdown to the next prayer. No login required.
+> The app calculates prayer times on-device (Adhan library; Diyanet by default, other common methods selectable). Location is used only on device for prayer times, Qibla and travel mode; no data is collected or sent to a server. "Always" location permission is optional and only requested if the user enables background travel mode. Live Activity shows the countdown to the next prayer. No login required.
 
 ## 6. Bilinen sınırlar (sonraki sürümler için)
 
 - Ramazan ve kandil tarihleri Ümmü'l-Kurâ takvimiyle hesaplanır; Diyanet'in ilan ettiği tarihlerden bir gün farklı olabilir.
 - Canlı etkinlik, uygulama açıldığında ve arka plan yenilemesinde güncellenir (sunucu tabanlı push bildirimi yok).
 - Apple Watch kendi konumunu ve kayıtlarını kullanır; iPhone ile kayıt eşitlemesi sonraki sürüme bırakıldı.
-- Günün içeriği şimdilik 7 ayet, 7 hadis ve 7 dua ile döner; yayından önce metinleri bir din görevlisine kontrol ettir ve listeyi genişlet.
+- Apple Watch, hesaplama yöntemi olarak şimdilik varsayılan Diyanet yöntemini kullanır; iPhone'daki seçim saate aktarılmaz.

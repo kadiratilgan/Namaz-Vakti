@@ -47,12 +47,8 @@ struct AyarlarView: View {
                         linkRow(Loc.s("Manuel konum"), value: state.place.city,
                                 subtitle: Loc.s(state.autoLocation ? "Otomatik konum kapalıyken kullanılır" : "Şu an bu konum kullanılıyor")) { KonumView() }
                         RowDivider()
-                        HStack {
-                            Text(Loc.s("Hesaplama yöntemi")).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
-                            Spacer()
-                            Text(verbatim: "Diyanet").foregroundStyle(Theme.muted)
-                        }
-                        .frame(minHeight: 52)
+                        linkRow(Loc.s("Hesaplama yöntemi"), value: nil,
+                                subtitle: state.calcMethod.name + " · " + Loc.s(state.asrMethod.nameKey)) { HesaplamaView() }
                         RowDivider()
                         linkRow(Loc.s("Seyahat modu"), value: nil,
                                 subtitle: Loc.s(state.travelMode ? "Açık · şehir değişince vakitler güncellenir" : "Kapalı")) { SeyahatView() }
@@ -165,6 +161,59 @@ struct AyarlarView: View {
             .frame(minHeight: 56).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+}
+
+// MARK: - Calculation method
+
+struct HesaplamaView: View {
+    @EnvironmentObject private var state: AppState
+
+    var body: some View {
+        List {
+            Section {
+                ForEach(CalcMethod.allCases) { m in
+                    Button { state.calcMethod = m } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(verbatim: m.name).foregroundStyle(Theme.text)
+                                Text(verbatim: Loc.s(m.regionKey)).font(.caption).foregroundStyle(Theme.muted)
+                            }
+                            Spacer()
+                            if state.calcMethod == m { Image(systemName: "checkmark").foregroundStyle(Theme.accent).fontWeight(.bold) }
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(state.calcMethod == m ? .isSelected : [])
+                }
+            } header: {
+                Text(Loc.s("Hesaplama yöntemi"))
+            } footer: {
+                Text(Loc.s("Bulunduğun ülkede ya da gittiğin camide kullanılan yöntemi seç. Yöntemler arasında imsak ve yatsı vakitleri birkaç dakikadan yarım saate kadar farklı olabilir."))
+            }
+            Section {
+                ForEach(AsrMethod.allCases) { a in
+                    Button { state.asrMethod = a } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(Loc.s(a.nameKey)).foregroundStyle(Theme.text)
+                                Text(Loc.s(a.detailKey)).font(.caption).foregroundStyle(Theme.muted)
+                            }
+                            Spacer()
+                            if state.asrMethod == a { Image(systemName: "checkmark").foregroundStyle(Theme.accent).fontWeight(.bold) }
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(state.asrMethod == a ? .isSelected : [])
+                }
+            } header: {
+                Text(Loc.s("İkindi vakti"))
+            }
+        }
+        .navigationTitle(Loc.s("Hesaplama yöntemi"))
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

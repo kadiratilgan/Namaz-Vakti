@@ -46,14 +46,13 @@ enum SharedStore {
         static let travelDistance = "travelDistance"
         static let travelSafar = "travelSafar"
         static let recentCities = "recentCities"
-        static let savedContent = "savedContent"
-        static let contentOnHome = "contentOnHome"
-        static let contentMorning = "contentMorning"
         static let ramadanAuto = "ramadanAuto"
         static let zikir = "zikirState"
         static let zikirHaptics = "zikirHaptics"
         static let onboarded = "onboarded"
         static let siriSuggestions = "siriSuggestions"
+        static let calcMethod = "calcMethod"
+        static let asrMethod = "asrMethod"
     }
 
     // MARK: Generic Codable helpers

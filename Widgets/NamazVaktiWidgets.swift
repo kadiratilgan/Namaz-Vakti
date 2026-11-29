@@ -7,7 +7,6 @@ struct NamazVaktiWidgetBundle: WidgetBundle {
     var body: some Widget {
         NextPrayerWidget()
         SixTimesWidget()
-        DailyContentWidget()
         RamadanWidget()
         TrackingWidget()
         PrayerLiveActivity()
@@ -189,27 +188,6 @@ struct SixTimesView: View {
                 }
             }
         }
-    }
-}
-
-// MARK: - Verse / hadith of the day
-
-struct DailyContentWidget: Widget {
-    var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "DailyContent", provider: PrayerProvider()) { entry in
-            VStack(alignment: .leading, spacing: 6) {
-                Text(Loc.s("GÜNÜN AYETİ")).font(.caption2.bold()).tracking(0.8).foregroundStyle(Theme.goldInk)
-                Text(verbatim: "“\(entry.content.localizedText)”").font(.system(.subheadline, design: .serif))
-                    .foregroundStyle(Theme.text).minimumScaleFactor(0.8)
-                Spacer(minLength: 0)
-                Text(entry.content.localizedSource).font(.caption2).foregroundStyle(Theme.muted)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .cardBackground()
-        }
-        .configurationDisplayName(Loc.s("Günün ayeti"))
-        .description(Loc.s("Her gün yeni bir ayet"))
-        .supportedFamilies([.systemMedium])
     }
 }
 

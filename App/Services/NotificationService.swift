@@ -40,7 +40,7 @@ enum NotificationService {
         let alwaysAllowed: Bool   // ignores quiet hours (fajr)
     }
 
-    static func reschedule(place: Place, settings: NotifSettings, special: SpecialReminders, morningContent: Bool) async {
+    static func reschedule(place: Place, settings: NotifSettings, special: SpecialReminders) async {
         center.removeAllPendingNotificationRequests()
         registerCategories()
         guard settings.master else { return }
@@ -111,12 +111,6 @@ enum NotificationService {
                                      body: Loc.s("Güneş doğduktan sonraki yaklaşık 45 dakika"), category: nil, sound: "bildirim", info: [:], alwaysAllowed: false))
                 items.append(Pending(id: "nv.\(key).makruh2", date: t.time(.maghrib).addingTimeInterval(-45 * 60), title: Loc.s("Kerahat vakti"),
                                      body: Loc.s("Akşam vaktine kadar namaz kılınması mekruhtur"), category: nil, sound: "bildirim", info: [:], alwaysAllowed: false))
-            }
-            // Daily content
-            if morningContent, let at = cal.date(bySettingHour: 8, minute: 0, second: 0, of: day) {
-                let item = DailyContent.item(.ayet, for: day)
-                items.append(Pending(id: "nv.\(key).content", date: at, title: Loc.s("GÜNÜN AYETİ"),
-                                     body: item.localizedText, category: nil, sound: "bildirim", info: [:], alwaysAllowed: false))
             }
         }
 

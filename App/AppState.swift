@@ -20,10 +20,10 @@ final class AppState: ObservableObject {
     @Published var travelDistance: Int { didSet { d.set(travelDistance, forKey: K.travelDistance) } }
     @Published var travelSafar: Bool { didSet { d.set(travelSafar, forKey: K.travelSafar) } }
     @Published var ramadanAuto: Bool { didSet { d.set(ramadanAuto, forKey: K.ramadanAuto); SharedStore.reloadWidgets() } }
-    @Published var contentOnHome: Bool { didSet { d.set(contentOnHome, forKey: K.contentOnHome) } }
-    @Published var contentMorning: Bool { didSet { d.set(contentMorning, forKey: K.contentMorning); reschedule() } }
     @Published var siriSuggestions: Bool { didSet { d.set(siriSuggestions, forKey: K.siriSuggestions) } }
     @Published var onboarded: Bool { didSet { d.set(onboarded, forKey: K.onboarded) } }
+    @Published var calcMethod: CalcMethod { didSet { d.set(calcMethod.rawValue, forKey: K.calcMethod); afterChange() } }
+    @Published var asrMethod: AsrMethod { didSet { d.set(asrMethod.rawValue, forKey: K.asrMethod); afterChange() } }
 
     /// Bumped whenever tracking data changes so views re-read the store.
     @Published var revision = 0
@@ -51,10 +51,10 @@ final class AppState: ObservableObject {
         travelDistance = d.object(forKey: K.travelDistance) as? Int ?? 25
         travelSafar = SharedStore.bool(K.travelSafar, default: true)
         ramadanAuto = SharedStore.bool(K.ramadanAuto, default: true)
-        contentOnHome = SharedStore.bool(K.contentOnHome, default: true)
-        contentMorning = SharedStore.bool(K.contentMorning, default: true)
         siriSuggestions = SharedStore.bool(K.siriSuggestions, default: true)
         onboarded = d.bool(forKey: K.onboarded)
+        calcMethod = CalcMethod.stored
+        asrMethod = AsrMethod.stored
 
         // UI tests: skip onboarding, use a fixed city and the requested language/theme.
         let args = ProcessInfo.processInfo.arguments
@@ -177,8 +177,8 @@ final class AppState: ObservableObject {
     }
 
     func reschedule() {
-        let p = place, n = notif, s = special, morning = contentMorning
-        Task { await NotificationService.reschedule(place: p, settings: n, special: s, morningContent: morning) }
+        let p = place, n = notif, s = special
+        Task { await NotificationService.reschedule(place: p, settings: n, special: s) }
     }
 
     func syncLiveActivity() {

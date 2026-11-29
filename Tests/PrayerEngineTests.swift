@@ -26,6 +26,32 @@ final class PrayerEngineTests: XCTestCase {
         }
     }
 
+    func testEveryMethodGivesOrderedTimes() {
+        defer { SharedStore.defaults.removeObject(forKey: SharedStore.Key.calcMethod) }
+        for method in CalcMethod.allCases {
+            SharedStore.defaults.set(method.rawValue, forKey: SharedStore.Key.calcMethod)
+            for place in cities {
+                for month in [1, 6] {
+                    guard let t = PrayerEngine.times(for: date(2026, month, 21), place: place) else {
+                        XCTFail("\(method) \(place.city) \(month)"); continue
+                    }
+                    let list = PrayerKind.allCases.map { t.time($0) }
+                    XCTAssertEqual(list, list.sorted(), "\(method) \(place.city) month \(month)")
+                }
+            }
+        }
+    }
+
+    func testHanafiAsrIsLater() {
+        defer { SharedStore.defaults.removeObject(forKey: SharedStore.Key.asrMethod) }
+        let d = date(2026, 6, 21)
+        SharedStore.defaults.set("standard", forKey: SharedStore.Key.asrMethod)
+        let standard = PrayerEngine.times(for: d, place: cities[0])!.time(.asr)
+        SharedStore.defaults.set("hanafi", forKey: SharedStore.Key.asrMethod)
+        let hanafi = PrayerEngine.times(for: d, place: cities[0])!.time(.asr)
+        XCTAssertGreaterThan(hanafi, standard)
+    }
+
     func testMomentAlwaysHasFutureNext() {
         let place = cities[2]
         var now = date(2026, 11, 26)

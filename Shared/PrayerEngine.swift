@@ -47,6 +47,103 @@ enum PrayerKind: String, CaseIterable, Codable, Identifiable, Hashable {
     }
 }
 
+/// The most widely used calculation methods (the ones the Adhan library implements and most prayer apps offer).
+enum CalcMethod: String, CaseIterable, Identifiable {
+    case turkey, muslimWorldLeague, northAmerica, egyptian, ummAlQura, karachi
+    case moonsightingCommittee, dubai, kuwait, qatar, singapore, tehran
+
+    var id: String { rawValue }
+
+    var adhan: CalculationMethod {
+        switch self {
+        case .turkey: return .turkey
+        case .muslimWorldLeague: return .muslimWorldLeague
+        case .northAmerica: return .northAmerica
+        case .egyptian: return .egyptian
+        case .ummAlQura: return .ummAlQura
+        case .karachi: return .karachi
+        case .moonsightingCommittee: return .moonsightingCommittee
+        case .dubai: return .dubai
+        case .kuwait: return .kuwait
+        case .qatar: return .qatar
+        case .singapore: return .singapore
+        case .tehran: return .tehran
+        }
+    }
+
+    /// Turkish source string (translated through the catalog).
+    var nameKey: String {
+        switch self {
+        case .turkey: return "Diyanet (Türkiye)"
+        case .muslimWorldLeague: return "Müslüman Dünya Birliği (MWL)"
+        case .northAmerica: return "ISNA (Kuzey Amerika)"
+        case .egyptian: return "Mısır Genel Araştırma Kurumu"
+        case .ummAlQura: return "Ümmü'l-Kurâ (Mekke)"
+        case .karachi: return "Karaçi İslami İlimler Üniversitesi"
+        case .moonsightingCommittee: return "Moonsighting Committee"
+        case .dubai: return "Dubai"
+        case .kuwait: return "Kuveyt"
+        case .qatar: return "Katar"
+        case .singapore: return "Singapur (MUIS)"
+        case .tehran: return "Tahran Jeofizik Enstitüsü"
+        }
+    }
+
+    /// Where the method is commonly used.
+    var regionKey: String {
+        switch self {
+        case .turkey: return "Türkiye ve Avrupa'daki Türk camileri"
+        case .muslimWorldLeague: return "Avrupa, Uzak Doğu, Amerika'nın bir kısmı"
+        case .northAmerica: return "ABD ve Kanada"
+        case .egyptian: return "Afrika, Suriye, Lübnan, Malezya"
+        case .ummAlQura: return "Suudi Arabistan ve Arap Yarımadası"
+        case .karachi: return "Pakistan, Hindistan, Bangladeş, Afganistan"
+        case .moonsightingCommittee: return "İngiltere ve Kuzey Amerika'daki bazı camiler"
+        case .dubai: return "Birleşik Arap Emirlikleri"
+        case .kuwait: return "Kuveyt"
+        case .qatar: return "Katar"
+        case .singapore: return "Singapur, Malezya, Endonezya"
+        case .tehran: return "İran ve bazı Şii toplulukları"
+        }
+    }
+
+    /// Short label shown on the home screen.
+    var badge: String {
+        switch self {
+        case .turkey: return "DIYANET"
+        case .muslimWorldLeague: return "MWL"
+        case .northAmerica: return "ISNA"
+        case .egyptian: return "EGYPT"
+        case .ummAlQura: return "UMM AL-QURA"
+        case .karachi: return "KARACHI"
+        case .moonsightingCommittee: return "MOONSIGHTING"
+        case .dubai: return "DUBAI"
+        case .kuwait: return "KUWAIT"
+        case .qatar: return "QATAR"
+        case .singapore: return "MUIS"
+        case .tehran: return "TEHRAN"
+        }
+    }
+
+    var name: String { Loc.s(nameKey) }
+
+    static var stored: CalcMethod {
+        CalcMethod(rawValue: SharedStore.defaults.string(forKey: SharedStore.Key.calcMethod) ?? "") ?? .turkey
+    }
+}
+
+/// Asr (ikindi) time: first shadow length (Shafi'i, Maliki, Hanbali — also used by Diyanet) or double (Hanafi).
+enum AsrMethod: String, CaseIterable, Identifiable {
+    case standard, hanafi
+    var id: String { rawValue }
+    var nameKey: String { self == .standard ? "Standart (asr-ı evvel)" : "Hanefi (asr-ı sânî)" }
+    var detailKey: String { self == .standard ? "Şafii, Maliki, Hanbeli; Diyanet de bunu kullanır" : "Gölge boyunun iki katı; ikindi daha geç başlar" }
+
+    static var stored: AsrMethod {
+        AsrMethod(rawValue: SharedStore.defaults.string(forKey: SharedStore.Key.asrMethod) ?? "") ?? .standard
+    }
+}
+
 struct DayTimes: Hashable {
     let day: Date
     let times: [PrayerKind: Date]
@@ -70,10 +167,14 @@ struct PrayerMoment: Hashable {
 }
 
 enum PrayerEngine {
-    /// Diyanet (Turkey) parameters. Diyanet uses the first shadow length (asr-ı evvel) for ikindi.
-    static var parameters: CalculationParameters {
-        var params = CalculationMethod.turkey.params
-        params.madhab = .shafi
+    static func parameters(for place: Place) -> CalculationParameters {
+        let method = CalcMethod.stored
+        var params = method.adhan.params
+        params.madhab = AsrMethod.stored == .hanafi ? .hanafi : .shafi
+        // Far north/south the sun barely sets in summer; Diyanet already accounts for this in its own way.
+        if method != .turkey && abs(place.lat) > 48 {
+            params.highLatitudeRule = .seventhOfTheNight
+        }
         return params
     }
 
@@ -81,7 +182,7 @@ enum PrayerEngine {
         let calendar = calendar ?? place.calendar
         let comps = calendar.dateComponents([.year, .month, .day], from: day)
         let coords = Coordinates(latitude: place.lat, longitude: place.lon)
-        guard let p = PrayerTimes(coordinates: coords, date: comps, calculationParameters: parameters) else { return nil }
+        guard let p = PrayerTimes(coordinates: coords, date: comps, calculationParameters: parameters(for: place)) else { return nil }
         let start = calendar.startOfDay(for: day)
         return DayTimes(day: start, times: [
             .fajr: p.fajr, .sunrise: p.sunrise, .dhuhr: p.dhuhr,

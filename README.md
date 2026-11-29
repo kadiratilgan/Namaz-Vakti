@@ -1,7 +1,7 @@
 # Namaz Vakti
 
 iPhone, ana ekran ve kilit ekranı widget'ları, canlı etkinlik (Dynamic Island) ve Apple Watch için namaz vakti uygulaması.
-Vakitler cihazda, Diyanet (Türkiye) yöntemiyle hesaplanır ([Adhan](https://github.com/batoulapps/adhan-swift) kütüphanesi). Uygulama Türkçe, İngilizce ve Almanca destekler.
+Vakitler cihazda hesaplanır; Diyanet (varsayılan), MWL, ISNA, Ümmü'l-Kurâ, Mısır, Karaçi ve diğer yaygın yöntemler ile Hanefi/standart ikindi seçilebilir ([Adhan](https://github.com/batoulapps/adhan-swift) kütüphanesi). Uygulama Türkçe, İngilizce ve Almanca destekler.
 
 ## Projeyi Mac'te açmak
 
@@ -31,7 +31,7 @@ Yayın öncesi kontrol listesi `YAYIN.md` dosyasında.
 
 | Klasör | İçerik |
 | --- | --- |
-| `Shared/` | Vakit hesaplama, ortak depolama, dil, tema, günün içeriği, widget zaman çizelgesi, çeviri kataloğu |
+| `Shared/` | Vakit hesaplama ve yöntemler, ortak depolama, dil, tema, widget zaman çizelgesi, çeviri kataloğu |
 | `App/` | iPhone uygulaması: ekranlar, bildirimler, konum, canlı etkinlik, Siri kısayolları |
 | `Widgets/` | Ana ekran ve kilit ekranı widget'ları, canlı etkinlik görünümü |
 | `Watch/`, `WatchWidgets/` | Apple Watch uygulaması ve saat yüzü komplikasyonları |

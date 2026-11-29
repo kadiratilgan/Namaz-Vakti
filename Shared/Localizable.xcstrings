@@ -2670,75 +2670,6 @@
         }
       }
     },
-    "GÜNÜN HADİSİ": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GÜNÜN HADİSİ"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HADITH OF THE DAY"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HADITH DES TAGES"
-          }
-        }
-      }
-    },
-    "GÜNÜN DUASI": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GÜNÜN DUASI"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "DUA OF THE DAY"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "BITTGEBET DES TAGES"
-          }
-        }
-      }
-    },
-    "GÜNÜN AYETİ": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GÜNÜN AYETİ"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VERSE OF THE DAY"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VERS DES TAGES"
-          }
-        }
-      }
-    },
     "Namaz takibi": {
       "extractionState": "manual",
       "localizations": {
@@ -2781,29 +2712,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dhikr-Zähler"
-          }
-        }
-      }
-    },
-    "Günün içeriği": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günün içeriği"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daily content"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inhalt des Tages"
           }
         }
       }
@@ -4510,121 +4418,6 @@
         }
       }
     },
-    "Her gün yenilenen ayet, hadis ve dua": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her gün yenilenen ayet, hadis ve dua"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A new verse, hadith and dua every day"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jeden Tag ein neuer Vers, Hadith und Bittgebet"
-          }
-        }
-      }
-    },
-    "‹ Dün": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‹ Dün"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‹ Yesterday"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‹ Gestern"
-          }
-        }
-      }
-    },
-    "Yarın ›": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yarın ›"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tomorrow ›"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Morgen ›"
-          }
-        }
-      }
-    },
-    "Paylaş": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paylaş"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teilen"
-          }
-        }
-      }
-    },
-    "Kaydet": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaydet"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Merken"
-          }
-        }
-      }
-    },
     "Kaydedildi": {
       "extractionState": "manual",
       "localizations": {
@@ -4644,29 +4437,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gemerkt"
-          }
-        }
-      }
-    },
-    "Ana ekranda göster": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ana ekranda göster"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show on Prayers screen"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auf dem Gebete-Bildschirm zeigen"
           }
         }
       }
@@ -4694,52 +4464,6 @@
         }
       }
     },
-    "Sabah bildirimi": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sabah bildirimi"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Morning notification"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Morgen-Mitteilung"
-          }
-        }
-      }
-    },
-    "Her gün %@'de günün içeriği": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her gün %@'de günün içeriği"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daily content every day at %@"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Täglich um %@ der Inhalt des Tages"
-          }
-        }
-      }
-    },
     "Widget olarak ekle": {
       "extractionState": "manual",
       "localizations": {
@@ -4759,98 +4483,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Als Widget hinzufügen"
-          }
-        }
-      }
-    },
-    "İçerik her gün yenilenir. Kaydettiklerin Keşfet › Günün içeriği › Kaydedilenler'de durur.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İçerik her gün yenilenir. Kaydettiklerin Keşfet › Günün içeriği › Kaydedilenler'de durur."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Content refreshes every day. Your saved items are in Discover › Daily content › Saved."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Inhalte erneuern sich täglich. Gemerktes findest du unter Entdecken › Inhalt des Tages › Gemerkt."
-          }
-        }
-      }
-    },
-    "“Ameller ancak niyetlere göredir. Herkese ancak niyet ettiği şey vardır.”": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Ameller ancak niyetlere göredir. Herkese ancak niyet ettiği şey vardır.”"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Actions are only by intentions, and every person will have only what they intended.”"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "„Die Taten sind nur gemäß den Absichten, und jedem steht nur das zu, was er beabsichtigt hat.“"
-          }
-        }
-      }
-    },
-    "“Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.”": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.”"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.”"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "„Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes und bewahre uns vor der Strafe des Feuers.“"
-          }
-        }
-      }
-    },
-    "Bakara Suresi, 201": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bakara Suresi, 201"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Surah Al-Baqarah 2:201"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sure al-Baqara 2:201"
           }
         }
       }
@@ -5890,29 +5522,6 @@
         }
       }
     },
-    "Hadis ve dua ›": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hadis ve dua ›"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hadith & dua ›"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hadith & Bittgebet ›"
-          }
-        }
-      }
-    },
     "“Kıldım” işaretlediysen gelmez": {
       "extractionState": "manual",
       "localizations": {
@@ -5955,52 +5564,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "An · Gebetszeiten passen sich bei Ortswechsel an"
-          }
-        }
-      }
-    },
-    "“Şüphesiz zorlukla beraber bir kolaylık vardır. Gerçekten zorlukla beraber bir kolaylık vardır.”": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Şüphesiz zorlukla beraber bir kolaylık vardır. Gerçekten zorlukla beraber bir kolaylık vardır.”"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“So surely with hardship comes ease. Surely with hardship comes ease.”"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "„Wahrlich, mit der Erschwernis kommt Erleichterung. Wahrlich, mit der Erschwernis kommt Erleichterung.“"
-          }
-        }
-      }
-    },
-    "İnşirah Suresi, 5–6": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İnşirah Suresi, 5–6"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Surah Ash-Sharh 94:5–6"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sure asch-Scharh 94:5–6"
           }
         }
       }
@@ -7105,52 +6668,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alle gebetet"
-          }
-        }
-      }
-    },
-    "Her gün yeni bir ayet": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her gün yeni bir ayet"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A new verse every day"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jeden Tag ein neuer Vers"
-          }
-        }
-      }
-    },
-    "KAYDEDİLENLER": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "KAYDEDİLENLER"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SAVED"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GEMERKT"
           }
         }
       }
@@ -8305,29 +7822,6 @@
         }
       }
     },
-    "İçerik her gün yenilenir. Widget olarak eklemek için ana ekranda boş bir yere basılı tut ve Namaz Vakti widget'larını seç.": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İçerik her gün yenilenir. Widget olarak eklemek için ana ekranda boş bir yere basılı tut ve Namaz Vakti widget'larını seç."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Content refreshes every day. To add it as a widget, touch and hold an empty area on your Home Screen and choose the Namaz Vakti widgets."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Inhalte erneuern sich täglich. Um sie als Widget hinzuzufügen, halte eine freie Stelle auf dem Home-Bildschirm gedrückt und wähle die Namaz-Vakti-Widgets."
-          }
-        }
-      }
-    },
     "Şehir ara": {
       "extractionState": "manual",
       "localizations": {
@@ -8531,6 +8025,650 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ramadan %1$@ · Tag %2$lld"
+          }
+        }
+      }
+    },
+    "Diyanet (Türkiye)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diyanet (Türkiye)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diyanet (Turkey)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diyanet (Türkei)"
+          }
+        }
+      }
+    },
+    "Müslüman Dünya Birliği (MWL)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Müslüman Dünya Birliği (MWL)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muslim World League (MWL)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Islamische Weltliga (MWL)"
+          }
+        }
+      }
+    },
+    "ISNA (Kuzey Amerika)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ISNA (Kuzey Amerika)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ISNA (North America)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ISNA (Nordamerika)"
+          }
+        }
+      }
+    },
+    "Mısır Genel Araştırma Kurumu": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mısır Genel Araştırma Kurumu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egyptian General Authority of Survey"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ägyptische Generalbehörde für Vermessung"
+          }
+        }
+      }
+    },
+    "Ümmü'l-Kurâ (Mekke)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ümmü'l-Kurâ (Mekke)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umm al-Qura (Makkah)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umm al-Qura (Mekka)"
+          }
+        }
+      }
+    },
+    "Karaçi İslami İlimler Üniversitesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karaçi İslami İlimler Üniversitesi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "University of Islamic Sciences, Karachi"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Universität für Islamische Wissenschaften, Karatschi"
+          }
+        }
+      }
+    },
+    "Moonsighting Committee": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moonsighting Committee"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moonsighting Committee"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moonsighting Committee"
+          }
+        }
+      }
+    },
+    "Dubai": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dubai"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dubai"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dubai"
+          }
+        }
+      }
+    },
+    "Kuveyt": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuveyt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuwait"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuwait"
+          }
+        }
+      }
+    },
+    "Katar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qatar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katar"
+          }
+        }
+      }
+    },
+    "Singapur (MUIS)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Singapur (MUIS)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Singapore (MUIS)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Singapur (MUIS)"
+          }
+        }
+      }
+    },
+    "Tahran Jeofizik Enstitüsü": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahran Jeofizik Enstitüsü"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Institute of Geophysics, Tehran"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geophysikalisches Institut Teheran"
+          }
+        }
+      }
+    },
+    "Türkiye ve Avrupa'daki Türk camileri": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Türkiye ve Avrupa'daki Türk camileri"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turkey and Turkish mosques in Europe"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Türkei und türkische Moscheen in Europa"
+          }
+        }
+      }
+    },
+    "Avrupa, Uzak Doğu, Amerika'nın bir kısmı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avrupa, Uzak Doğu, Amerika'nın bir kısmı"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Europe, the Far East, parts of the Americas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Europa, Ferner Osten, Teile Amerikas"
+          }
+        }
+      }
+    },
+    "ABD ve Kanada": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ABD ve Kanada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USA and Canada"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "USA und Kanada"
+          }
+        }
+      }
+    },
+    "Afrika, Suriye, Lübnan, Malezya": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afrika, Suriye, Lübnan, Malezya"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Africa, Syria, Lebanon, Malaysia"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afrika, Syrien, Libanon, Malaysia"
+          }
+        }
+      }
+    },
+    "Suudi Arabistan ve Arap Yarımadası": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suudi Arabistan ve Arap Yarımadası"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saudi Arabia and the Arabian Peninsula"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saudi-Arabien und die Arabische Halbinsel"
+          }
+        }
+      }
+    },
+    "Pakistan, Hindistan, Bangladeş, Afganistan": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakistan, Hindistan, Bangladeş, Afganistan"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakistan, India, Bangladesh, Afghanistan"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakistan, Indien, Bangladesch, Afghanistan"
+          }
+        }
+      }
+    },
+    "İngiltere ve Kuzey Amerika'daki bazı camiler": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İngiltere ve Kuzey Amerika'daki bazı camiler"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some mosques in the UK and North America"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Moscheen in Großbritannien und Nordamerika"
+          }
+        }
+      }
+    },
+    "Birleşik Arap Emirlikleri": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birleşik Arap Emirlikleri"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "United Arab Emirates"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vereinigte Arabische Emirate"
+          }
+        }
+      }
+    },
+    "Singapur, Malezya, Endonezya": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Singapur, Malezya, Endonezya"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Singapore, Malaysia, Indonesia"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Singapur, Malaysia, Indonesien"
+          }
+        }
+      }
+    },
+    "İran ve bazı Şii toplulukları": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İran ve bazı Şii toplulukları"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iran and some Shia communities"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iran und einige schiitische Gemeinden"
+          }
+        }
+      }
+    },
+    "Standart (asr-ı evvel)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standart (asr-ı evvel)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard (first shadow)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard (einfache Schattenlänge)"
+          }
+        }
+      }
+    },
+    "Hanefi (asr-ı sânî)": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanefi (asr-ı sânî)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanafi (double shadow)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanafitisch (doppelte Schattenlänge)"
+          }
+        }
+      }
+    },
+    "Şafii, Maliki, Hanbeli; Diyanet de bunu kullanır": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şafii, Maliki, Hanbeli; Diyanet de bunu kullanır"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shafi'i, Maliki, Hanbali; also used by Diyanet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schafiitisch, malikitisch, hanbalitisch; auch von der Diyanet verwendet"
+          }
+        }
+      }
+    },
+    "Gölge boyunun iki katı; ikindi daha geç başlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gölge boyunun iki katı; ikindi daha geç başlar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shadow twice the object's length; Asr starts later"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schatten doppelt so lang wie der Gegenstand; Asr beginnt später"
+          }
+        }
+      }
+    },
+    "İkindi vakti": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İkindi vakti"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr time"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asr-Zeit"
+          }
+        }
+      }
+    },
+    "Bulunduğun ülkede ya da gittiğin camide kullanılan yöntemi seç. Yöntemler arasında imsak ve yatsı vakitleri birkaç dakikadan yarım saate kadar farklı olabilir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulunduğun ülkede ya da gittiğin camide kullanılan yöntemi seç. Yöntemler arasında imsak ve yatsı vakitleri birkaç dakikadan yarım saate kadar farklı olabilir."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the method used in your country or at your mosque. Fajr and Isha can differ between methods by a few minutes up to half an hour."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle die Methode, die in deinem Land oder deiner Moschee verwendet wird. Fadschr und Ischa können sich je nach Methode um einige Minuten bis zu einer halben Stunde unterscheiden."
           }
         }
       }

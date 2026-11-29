@@ -13,7 +13,6 @@ struct PrayerEntry: TimelineEntry {
     let ramadanDay: Int?
     let iftar: Date?
     let nextImsak: Date?
-    let content: ContentItem
 
     static func make(at date: Date) -> PrayerEntry {
         let place = SharedStore.place
@@ -28,8 +27,7 @@ struct PrayerEntry: TimelineEntry {
             isRamadan: ramadanOn,
             ramadanDay: PrayerEngine.ramadanDay(date),
             iftar: times?.time(.maghrib),
-            nextImsak: PrayerEngine.times(for: tomorrow, place: place)?.time(.fajr),
-            content: DailyContent.item(.ayet, for: date))
+            nextImsak: PrayerEngine.times(for: tomorrow, place: place)?.time(.fajr))
     }
 }
 
