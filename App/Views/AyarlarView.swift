@@ -100,15 +100,6 @@ struct AyarlarView: View {
                     .padding(.horizontal, 14)
                 }
 
-                SectionTitle(key: "WİDGET'LAR")
-                Card {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(Loc.s("Ana ekrana widget ekle")).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
-                        Text(Loc.s("Ana ekranda boş bir yere basılı tut, sol üstteki Düzenle › Widget Ekle'ye dokun ve “Namaz Vakti”ni seç. Küçük, orta, büyük ve kilit ekranı boyutları var."))
-                            .font(.footnote).foregroundStyle(Theme.muted)
-                    }
-                }
-
                 SectionTitle(key: "HAKKINDA")
                 Card(padding: 0) {
                     VStack(spacing: 0) {
