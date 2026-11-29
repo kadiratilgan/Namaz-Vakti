@@ -145,17 +145,6 @@ private struct NearbyMosques: View {
             } else if mosques.isEmpty {
                 Card { Text(Loc.s("Yakında cami bulunamadı.")).foregroundStyle(Theme.muted) }
             } else {
-                Map(initialPosition: .region(region)) {
-                    UserAnnotation()
-                    ForEach(mosques) { m in
-                        Marker(m.name, systemImage: "building.columns.fill", coordinate: m.item.placemark.coordinate)
-                            .tint(Theme.bordo)
-                    }
-                }
-                .id(place)
-                .frame(height: 190)
-                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-
                 Card(padding: 0) {
                     VStack(spacing: 0) {
                         ForEach(Array(mosques.enumerated()), id: \.element.id) { i, m in
@@ -168,12 +157,6 @@ private struct NearbyMosques: View {
             }
         }
         .task(id: place) { await search() }
-    }
-
-    private var region: MKCoordinateRegion {
-        let far = max(1.5, (mosques.map(\.distance).max() ?? 3) * 1.25)
-        return MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: place.lat, longitude: place.lon),
-                                  latitudinalMeters: far * 2000, longitudinalMeters: far * 2000)
     }
 
     private func row(_ m: Mosque) -> some View {
