@@ -10535,29 +10535,6 @@
           }
         }
       }
-    },
-    "GÜNÜN ESMASI": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GÜNÜN ESMASI"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NAMES OF ALLAH FOR TODAY"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NAMEN ALLAHS FÜR HEUTE"
-          }
-        }
-      }
     }
   }
 }
