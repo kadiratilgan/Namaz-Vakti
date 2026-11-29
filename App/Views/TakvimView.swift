@@ -31,7 +31,9 @@ struct TakvimView: View {
                 .accessibilityLabel(Loc.s("Takvim görünümü"))
 
                 switch mode {
-                case 0: week
+                case 0:
+                    week
+                    UpcomingDaysCard(place: state.place)
                 case 1: month
                 case 2: year
                 default: RamazanImsakiye()
@@ -201,3 +203,170 @@ struct TakvimView: View {
     }
 }
 
+// MARK: - Upcoming important days
+
+/// A religious day or a public holiday, with its name in the three app languages.
+struct ImportantDay: Identifiable {
+    enum Kind { case kandil, bayram, holiday }
+    let date: Date
+    let kind: Kind
+    let tr: String, en: String, de: String
+    var id: String { "\(date.timeIntervalSince1970)-\(tr)" }
+    var name: String {
+        switch Loc.activeLanguage {
+        case "en": return en
+        case "de": return de
+        default: return tr
+        }
+    }
+    var symbol: String {
+        switch kind {
+        case .kandil: return "moon.stars.fill"
+        case .bayram: return "sparkles"
+        case .holiday: return "flag.fill"
+        }
+    }
+}
+
+enum ImportantDays {
+    /// Religious days from the hijri calendar (with the user's hijri correction). Holy nights are listed on the
+    /// evening they begin, as in the Diyanet calendar.
+    private static func religious(on day: Date, calendar cal: Calendar) -> [ImportantDay] {
+        let h = PrayerEngine.hijriCalendar
+        let today = h.dateComponents([.month, .day], from: PrayerEngine.hijriDate(day))
+        guard let next = cal.date(byAdding: .day, value: 1, to: day) else { return [] }
+        let tomorrow = h.dateComponents([.month, .day], from: PrayerEngine.hijriDate(next))
+        var out: [ImportantDay] = []
+        func add(_ k: ImportantDay.Kind, _ tr: String, _ en: String, _ de: String) {
+            out.append(ImportantDay(date: day, kind: k, tr: tr, en: en, de: de))
+        }
+        switch (today.month, today.day) {
+        case (1, 1): add(.bayram, "Hicri Yılbaşı", "Islamic New Year", "Islamisches Neujahr")
+        case (1, 10): add(.bayram, "Aşure Günü", "Day of Ashura", "Aschura-Tag")
+        case (7, 1): add(.bayram, "Üç Aylar başlıyor", "The three holy months begin", "Die drei heiligen Monate beginnen")
+        case (9, 1): add(.bayram, "Ramazan başlıyor", "Ramadan begins", "Ramadan beginnt")
+        case (10, 1): add(.bayram, "Ramazan Bayramı", "Eid al-Fitr", "Ramadanfest")
+        case (12, 9): add(.bayram, "Arefe", "Day of Arafah", "Arafat-Tag")
+        case (12, 10): add(.bayram, "Kurban Bayramı", "Eid al-Adha", "Opferfest")
+        default: break
+        }
+        switch (tomorrow.month, tomorrow.day) {
+        case (3, 12): add(.kandil, "Mevlid Kandili", "Mawlid night", "Mawlid-Nacht")
+        case (7, 27): add(.kandil, "Miraç Kandili", "Night of Ascension", "Nacht der Himmelfahrt")
+        case (8, 15): add(.kandil, "Berat Kandili", "Night of Barat", "Nacht der Vergebung")
+        case (9, 27): add(.kandil, "Kadir Gecesi", "Night of Power", "Nacht der Bestimmung")
+        default: break
+        }
+        // Regaib: the night before the first Friday of Rajab.
+        if tomorrow.month == 7, (tomorrow.day ?? 99) <= 7, cal.component(.weekday, from: next) == 6 {
+            add(.kandil, "Regaib Kandili", "Night of Raghaib", "Raghaib-Nacht")
+        }
+        return out
+    }
+
+    /// Easter Sunday (Gregorian), needed for most public holidays in Europe.
+    private static func easter(_ y: Int, _ cal: Calendar) -> Date? {
+        let a = y % 19, b = y / 100, c = y % 100, d = b / 4, e = b % 4
+        let f = (b + 8) / 25, g = (b - f + 1) / 3, h = (19 * a + b - d - g + 15) % 30
+        let i = c / 4, k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7
+        let m = (a + 11 * h + 22 * l) / 451
+        let month = (h + l - 7 * m + 114) / 31, day = (h + l - 7 * m + 114) % 31 + 1
+        return cal.date(from: DateComponents(year: y, month: month, day: day))
+    }
+
+    /// Nationwide public holidays for the country of the chosen place (guessed from its time zone).
+    private static func holidays(year y: Int, timeZone: String, calendar cal: Calendar) -> [ImportantDay] {
+        func d(_ m: Int, _ day: Int) -> Date? { cal.date(from: DateComponents(year: y, month: m, day: day)) }
+        func e(_ offset: Int) -> Date? { easter(y, cal).flatMap { cal.date(byAdding: .day, value: offset, to: $0) } }
+        typealias H = (Date?, String, String, String)
+        let newYear: H = (d(1, 1), "Yılbaşı", "New Year's Day", "Neujahr")
+        let labour: H = (d(5, 1), "Emek ve Dayanışma Günü", "Labour Day", "Tag der Arbeit")
+        let easterMonday: H = (e(1), "Paskalya Pazartesi", "Easter Monday", "Ostermontag")
+        let ascension: H = (e(39), "Göğe Yükseliş Günü", "Ascension Day", "Christi Himmelfahrt")
+        let whitMonday: H = (e(50), "Pentekost Pazartesi", "Whit Monday", "Pfingstmontag")
+        let xmas: H = (d(12, 25), "Noel", "Christmas Day", "1. Weihnachtstag")
+        let boxing: H = (d(12, 26), "Noel'in 2. günü", "Boxing Day", "2. Weihnachtstag")
+        let assumption: H = (d(8, 15), "Meryem Ana Günü", "Assumption Day", "Mariä Himmelfahrt")
+        let allSaints: H = (d(11, 1), "Azizler Günü", "All Saints' Day", "Allerheiligen")
+        let list: [H]
+        switch timeZone {
+        case "Europe/Istanbul":
+            list = [newYear,
+                    (d(4, 23), "Ulusal Egemenlik ve Çocuk Bayramı", "National Sovereignty and Children's Day", "Tag der nationalen Souveränität und des Kindes"),
+                    labour,
+                    (d(5, 19), "Atatürk'ü Anma, Gençlik ve Spor Bayramı", "Youth and Sports Day", "Tag der Jugend und des Sports"),
+                    (d(7, 15), "Demokrasi ve Millî Birlik Günü", "Democracy and National Unity Day", "Tag der Demokratie und nationalen Einheit"),
+                    (d(8, 30), "Zafer Bayramı", "Victory Day", "Tag des Sieges"),
+                    (d(10, 29), "Cumhuriyet Bayramı", "Republic Day", "Tag der Republik")]
+        case "Europe/Berlin", "Europe/Busingen":
+            list = [newYear, (e(-2), "Kutsal Cuma", "Good Friday", "Karfreitag"), easterMonday, labour, ascension, whitMonday,
+                    (d(10, 3), "Alman Birliği Günü", "German Unity Day", "Tag der Deutschen Einheit"), xmas, boxing]
+        case "Europe/Vienna":
+            list = [newYear, (d(1, 6), "Epifani", "Epiphany", "Heilige Drei Könige"), easterMonday, labour, ascension, whitMonday,
+                    (e(60), "Kutsal Beden Bayramı", "Corpus Christi", "Fronleichnam"), assumption,
+                    (d(10, 26), "Avusturya Ulusal Günü", "Austrian National Day", "Nationalfeiertag"), allSaints,
+                    (d(12, 8), "Lekesiz Gebelik Bayramı", "Immaculate Conception", "Mariä Empfängnis"), xmas, boxing]
+        case "Europe/Amsterdam":
+            let kingsDay = d(4, 27).map { cal.component(.weekday, from: $0) == 1 ? cal.date(byAdding: .day, value: -1, to: $0) : $0 } ?? nil
+            list = [newYear, easterMonday, (kingsDay, "Kral Günü", "King's Day", "Königstag"), ascension, whitMonday, xmas, boxing]
+        case "Europe/Brussels":
+            list = [newYear, easterMonday, labour, ascension, whitMonday,
+                    (d(7, 21), "Belçika Ulusal Günü", "Belgian National Day", "Belgischer Nationalfeiertag"),
+                    assumption, allSaints, (d(11, 11), "Ateşkes Günü", "Armistice Day", "Waffenstillstandstag"), xmas]
+        case "Europe/Paris":
+            list = [newYear, easterMonday, labour, (d(5, 8), "Zafer Günü", "Victory in Europe Day", "Tag des Sieges"), ascension, whitMonday,
+                    (d(7, 14), "Fransa Ulusal Günü", "Bastille Day", "Französischer Nationalfeiertag"),
+                    assumption, allSaints, (d(11, 11), "Ateşkes Günü", "Armistice Day", "Waffenstillstandstag"), xmas]
+        default:
+            list = []
+        }
+        return list.compactMap { h in h.0.map { ImportantDay(date: $0, kind: .holiday, tr: h.1, en: h.2, de: h.3) } }
+    }
+
+    /// The next few important days from today on (today included).
+    static func upcoming(place: Place, count: Int = 3) -> [ImportantDay] {
+        let cal = place.calendar
+        let start = cal.startOfDay(for: Date())
+        var out: [ImportantDay] = []
+        for offset in 0..<400 where out.count < count + 6 {
+            guard let day = cal.date(byAdding: .day, value: offset, to: start) else { break }
+            out += religious(on: day, calendar: cal)
+        }
+        let y = cal.component(.year, from: start)
+        let tz = place.tz ?? TimeZone.current.identifier
+        out += (holidays(year: y, timeZone: tz, calendar: cal) + holidays(year: y + 1, timeZone: tz, calendar: cal))
+            .filter { $0.date >= start }
+        return Array(out.sorted { $0.date < $1.date }.prefix(count))
+    }
+}
+
+/// One row with the next three important days.
+struct UpcomingDaysCard: View {
+    let place: Place
+
+    var body: some View {
+        let cal = place.calendar
+        let today = cal.startOfDay(for: Date())
+        VStack(alignment: .leading, spacing: 8) {
+            SectionTitle(key: "YAKLAŞAN ÖNEMLİ GÜNLER")
+            HStack(spacing: 8) {
+                ForEach(ImportantDays.upcoming(place: place)) { d in
+                    let n = cal.dateComponents([.day], from: today, to: d.date).day ?? 0
+                    VStack(alignment: .leading, spacing: 3) {
+                        Image(systemName: d.symbol).font(.caption).foregroundStyle(d.kind == .holiday ? Theme.muted : Theme.goldInk)
+                        Text(verbatim: d.name).font(.caption.weight(.bold)).foregroundStyle(Theme.text)
+                            .lineLimit(2).minimumScaleFactor(0.8).fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                        Text(n == 0 ? Loc.s("Bugün") : n == 1 ? Loc.s("Yarın") : Loc.f("%lld gün sonra", n))
+                            .font(.caption2.weight(.semibold)).foregroundStyle(Theme.accent)
+                        Text(Fmt.shortDate(d.date)).font(.caption2).foregroundStyle(Theme.muted)
+                    }
+                    .padding(10)
+                    .frame(maxWidth: .infinity, minHeight: 104, alignment: .topLeading)
+                    .background(Theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .accessibilityElement(children: .combine)
+                }
+            }
+        }
+    }
+}
