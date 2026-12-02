@@ -119,7 +119,7 @@ struct BildirimlerView: View {
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text(Loc.s("Ses")).font(.subheadline.weight(.semibold))
-                        ChipPicker(options: ["ezan", "kisa", "bildirim", "titresim"].map { ($0, Loc.s(soundKey($0))) }, selection: b.sound)
+                        ChipPicker(options: ["bildirim", "titresim"].map { ($0, Loc.s(soundKey($0))) }, selection: b.sound)
                     }
                 }
                 .foregroundStyle(Theme.text)

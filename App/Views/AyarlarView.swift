@@ -124,7 +124,9 @@ struct AyarlarView: View {
                     .padding(.horizontal, 14)
                 }
 
-                SupportCard().padding(.top, 8)
+                if SupportCard.isEnabled {
+                    SupportCard().padding(.top, 8)
+                }
             }
             .toolbar(.hidden, for: .navigationBar)
         }

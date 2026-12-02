@@ -64,8 +64,11 @@ final class TipStore: ObservableObject {
     }
 }
 
-/// Card at the top of Settings.
+/// Card at the bottom of Settings.
 struct SupportCard: View {
+    /// Off until the tip products are live in App Store Connect.
+    static let isEnabled = false
+
     @StateObject private var store = TipStore()
 
     var body: some View {

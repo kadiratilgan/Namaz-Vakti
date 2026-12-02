@@ -33,7 +33,6 @@ targets:
     dependencies:
       - package: Adhan
       - target: NamazVaktiWidgets
-      - target: NamazVaktiWatch
     entitlements:
       path: App/NamazVakti.entitlements
       properties:
@@ -55,6 +54,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSSupportsLiveActivities: true
         NSLocationWhenInUseUsageDescription: "Namaz vakitlerini ve kıble yönünü bulunduğun yere göre hesaplamak için konumunu kullanırız. Konumun cihazından çıkmaz."
+        ITSAppUsesNonExemptEncryption: false
         NSCalendarsFullAccessUsageDescription: "Namaz vakitlerini, istediğin zaman ayrı bir “Namaz Vakti” takvimine eklemek ve güncel tutmak için."
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [com.kadiratilgan.namazvakti.refresh]

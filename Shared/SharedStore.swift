@@ -96,18 +96,18 @@ struct PrayerNotifSetting: Codable, Equatable {
     var on: Bool
     var before: Int      // minutes before the time starts, 0 = off
     var beforeEnd: Int   // minutes before the time ends, 0 = off
-    var sound: String    // "ezan", "kisa", "bildirim", "titresim"
+    var sound: String    // "bildirim" or "titresim" (older values "ezan"/"kisa" play the default sound)
 }
 
 struct NotifSettings: Codable, Equatable {
     var master: Bool = true
     var perPrayer: [String: PrayerNotifSetting] = [
-        PrayerKind.fajr.rawValue: .init(on: true, before: 30, beforeEnd: 0, sound: "kisa"),
+        PrayerKind.fajr.rawValue: .init(on: true, before: 30, beforeEnd: 0, sound: "bildirim"),
         PrayerKind.sunrise.rawValue: .init(on: false, before: 0, beforeEnd: 0, sound: "bildirim"),
-        PrayerKind.dhuhr.rawValue: .init(on: true, before: 15, beforeEnd: 30, sound: "ezan"),
-        PrayerKind.asr.rawValue: .init(on: true, before: 15, beforeEnd: 30, sound: "ezan"),
-        PrayerKind.maghrib.rawValue: .init(on: true, before: 10, beforeEnd: 15, sound: "ezan"),
-        PrayerKind.isha.rawValue: .init(on: true, before: 15, beforeEnd: 45, sound: "kisa")
+        PrayerKind.dhuhr.rawValue: .init(on: true, before: 15, beforeEnd: 30, sound: "bildirim"),
+        PrayerKind.asr.rawValue: .init(on: true, before: 15, beforeEnd: 30, sound: "bildirim"),
+        PrayerKind.maghrib.rawValue: .init(on: true, before: 10, beforeEnd: 15, sound: "bildirim"),
+        PrayerKind.isha.rawValue: .init(on: true, before: 15, beforeEnd: 45, sound: "bildirim")
     ]
     var quietHours: Bool = true
     var showRemaining: Bool = true
