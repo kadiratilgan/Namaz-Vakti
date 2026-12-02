@@ -88,5 +88,5 @@ jobs:
           git add -f NamazVakti.xcodeproj
           if ! git diff --cached --quiet; then
             git commit -m "Xcode projesini güncelle [skip ci]"
-            git push
+            for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
           fi
