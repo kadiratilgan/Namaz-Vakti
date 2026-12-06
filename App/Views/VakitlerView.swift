@@ -3,6 +3,7 @@ import SwiftUI
 /// Home: the current prayer time with the time left until it ends, then today's times.
 struct VakitlerView: View {
     @EnvironmentObject private var state: AppState
+    @AppStorage("heroStyle") private var heroStyle = 2
 
     var body: some View {
         NavigationStack {
@@ -18,7 +19,15 @@ struct VakitlerView: View {
         ScreenScroll {
             header
             if let m = state.moment(at: now), let t = state.times(for: now) {
-                HeroTimeline(now: now, moment: m, times: t)
+                Group {
+                    switch heroStyle {
+                    case 0: Hero(now: now, moment: m)
+                    case 1: HeroTimeline(now: now, moment: m, times: t)
+                    default: HeroArc(now: now, moment: m)
+                    }
+                }
+                .contentShape(Rectangle())
+                .onTapGesture { withAnimation(.snappy) { heroStyle = (heroStyle + 1) % 3 } }
                 Text(Loc.s("Bugünün vakitleri")).font(.headline).foregroundStyle(Theme.text).padding(.horizontal, 4)
                 TimesList(now: now, times: t, moment: m)
             }
@@ -218,6 +227,79 @@ private struct HeroTimeline: View {
                 }
             }
         }
+    }
+}
+
+/// Third style: a half-circle gauge from the current time to the next one, countdown in the middle.
+private struct HeroArc: View {
+    @EnvironmentObject private var state: AppState
+    @Environment(\.colorScheme) private var scheme
+    let now: Date
+    let moment: PrayerMoment
+
+    private var light: Bool { scheme == .light }
+    private var ink: Color { light ? Theme.deep : Theme.cream }
+    private var label: Color { light ? Theme.bordo.opacity(0.75) : Theme.goldText }
+    private var strong: Color { light ? Theme.bordo : Theme.gold }
+    private var track: Color { light ? Theme.bordo.opacity(0.12) : Theme.cream.opacity(0.16) }
+
+    var body: some View {
+        let p = moment.progress(at: now)
+        VStack(spacing: 6) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(Fmt.longDate(now)).font(.subheadline.weight(.semibold))
+                Spacer()
+                Text(PrayerEngine.hijriString(now)).font(.caption).foregroundStyle(light ? Theme.goldInk : Theme.goldText)
+            }
+            ZStack {
+                ArcShape().stroke(track, style: StrokeStyle(lineWidth: 14, lineCap: .round))
+                ArcShape().trim(from: 0, to: max(0.01, p))
+                    .stroke(LinearGradient(colors: light ? [Theme.bordo, Color(hex: 0xB5475F), Theme.gold] : [Theme.gold.opacity(0.6), Theme.gold],
+                                           startPoint: .leading, endPoint: .trailing),
+                            style: StrokeStyle(lineWidth: 14, lineCap: .round))
+                VStack(spacing: 0) {
+                    Spacer(minLength: 0)
+                    Text(Loc.s(moment.next.untilKey)).font(.footnote.weight(.semibold)).foregroundStyle(label)
+                    Text(Fmt.countdown(moment.nextDate.timeIntervalSince(now)))
+                        .font(.system(size: 46, weight: .bold, design: .rounded)).monospacedDigit()
+                        .foregroundStyle(light ? AnyShapeStyle(LinearGradient(colors: [Theme.bordo, Color(hex: 0xB5475F)], startPoint: .leading, endPoint: .trailing)) : AnyShapeStyle(Theme.gold))
+                        .contentTransition(.numericText())
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                }
+                .padding(.bottom, 2)
+            }
+            .frame(height: 150)
+            .padding(.horizontal, 10)
+            HStack(alignment: .top) {
+                end(kind: moment.current, time: moment.currentStart, align: .leading, caption: Loc.s("Şu anki vakit"))
+                Spacer()
+                end(kind: moment.next, time: moment.nextDate, align: .trailing, caption: Loc.s("Sıradaki vakit"))
+            }
+        }
+        .foregroundStyle(ink)
+        .padding(20)
+        .background { HeroBackground() }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func end(kind: PrayerKind, time: Date, align: HorizontalAlignment, caption: String) -> some View {
+        VStack(alignment: align, spacing: 1) {
+            Text(caption).font(.caption2.weight(.medium)).foregroundStyle(label)
+            Label(kind.name, systemImage: kind.symbol).font(.headline.weight(.bold))
+                .labelStyle(.titleAndIcon).foregroundStyle(ink)
+            Text(Fmt.time(time)).font(.system(size: 13, weight: .semibold, design: .rounded)).monospacedDigit().foregroundStyle(label)
+        }
+    }
+}
+
+/// Upper half of a circle, drawn left to right.
+private struct ArcShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let r = min(rect.width / 2, rect.height) - 8
+        let c = CGPoint(x: rect.midX, y: rect.maxY - 4)
+        var p = Path()
+        p.addArc(center: c, radius: r, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
+        return p
     }
 }
 
