@@ -73,15 +73,15 @@ struct SupportCard: View {
 
     var body: some View {
         Card {
-          VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
+          VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
                 Image(systemName: "heart.fill").foregroundStyle(Theme.accent)
                 Text(Loc.s("Geliştiriciye destek olmak ister misiniz?"))
-                    .font(.body.weight(.bold)).foregroundStyle(Theme.text)
+                    .font(.subheadline.weight(.bold)).foregroundStyle(Theme.text)
             }
             Text(Loc.s("Uygulamadaki her şey ücretsizdir. Destek tamamen isteğe bağlıdır ve hiçbir özelliği açmaz."))
-                .font(.footnote).foregroundStyle(Theme.muted)
-            HStack(spacing: 10) {
+                .font(.caption).foregroundStyle(Theme.muted)
+            HStack(spacing: 8) {
                 ForEach(TipStore.tips) { tip in
                     Button { Task { await store.buy(tip) } } label: { tile(tip) }
                         .buttonStyle(.plain)
@@ -104,20 +104,20 @@ struct SupportCard: View {
     }
 
     private func tile(_ tip: TipStore.Tip) -> some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 3) {
             ZStack {
-                Circle().fill(Theme.accent.opacity(0.12)).frame(width: 44, height: 44)
+                Circle().fill(Theme.accent.opacity(0.12)).frame(width: 32, height: 32)
                 if store.purchasing == tip.id {
                     ProgressView()
                 } else {
-                    Image(systemName: tip.symbol).font(.title3).foregroundStyle(Theme.accent)
+                    Image(systemName: tip.symbol).font(.subheadline).foregroundStyle(Theme.accent)
                 }
             }
-            Text(Loc.s(tip.titleKey)).font(.caption.weight(.semibold)).foregroundStyle(Theme.text)
-                .multilineTextAlignment(.center).lineLimit(2, reservesSpace: true).minimumScaleFactor(0.8)
-            Text(verbatim: store.price(tip)).font(.subheadline.weight(.bold)).foregroundStyle(Theme.goldInk).monospacedDigit()
+            Text(Loc.s(tip.titleKey)).font(.caption2.weight(.semibold)).foregroundStyle(Theme.text)
+                .multilineTextAlignment(.center).lineLimit(1).minimumScaleFactor(0.7)
+            Text(verbatim: store.price(tip)).font(.footnote.weight(.bold)).foregroundStyle(Theme.goldInk).monospacedDigit()
         }
-        .padding(.vertical, 12).padding(.horizontal, 4)
+        .padding(.vertical, 8).padding(.horizontal, 4)
         .frame(maxWidth: .infinity)
         .background(Theme.background, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .accessibilityElement(children: .combine)
