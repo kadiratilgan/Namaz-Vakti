@@ -37,7 +37,7 @@ private struct WidgetBackground: View {
         if scheme == .light {
             Theme.heroGradient
         } else {
-            LinearGradient(colors: [Color(hex: 0x1B1013), Color(hex: 0x070405)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            LinearGradient(colors: [Color(hex: 0x2A2A2A), Color(hex: 0x0E0E0E)], startPoint: .top, endPoint: .bottom)
         }
     }
 }
