@@ -24,6 +24,10 @@ DSA trader belgeleri gönderildi (incelemede).
 - Apple Ads: 31 ülke (Avrupa + Türkiye), 5 €/gün, 30 gün, CPT ≤ 0,60 €, 20 anahtar kelime (TR/DE/EN)
 - Fikir: Instagram videosu, cami afişi (QR), Ramazan 2027 kampanyası
 
+## Sürüm numaraları
+- Bundan sonra iki haneli: 1.2, 1.3, … (1.2.0 gibi üç haneli değil). project.yml'de MARKETING_VERSION "1.2" hazır.
+- Uygulama içinde sürüm kısa gösteriliyor ("1.2", build numarası yok) — 1.2 ile gelecek.
+
 ## Notlar
 - Mac'teki proje: watch uygulaması "Embed Watch Content" aşamasından çıkarıldı; project.yml'de de watch bağımlılığı yok.
 - Apple Watch: şimdilik plan dışı.
