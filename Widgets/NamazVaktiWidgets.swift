@@ -112,29 +112,68 @@ struct NextPrayerView: View {
     }
 
     private var medium: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 12) {
             if let m = entry.moment {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(verbatim: "\(Loc.s("Şu an")) · \(entry.place.city)").font(.caption).foregroundStyle(p.sub)
-                    Text(m.current.name).font(.title3.bold())
-                    Spacer(minLength: 0)
-                    Text(Loc.s(m.next.untilKey)).font(.caption).foregroundStyle(p.sub)
-                    Countdown(to: m.nextDate).font(.system(size: 26, weight: .bold, design: .rounded)).foregroundStyle(p.gold)
-                }
-                .frame(width: 118, alignment: .leading)
-            }
-            if let t = entry.times {
-                Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 6) {
-                    ForEach(0..<3, id: \.self) { row in
-                        GridRow {
-                            timeCell(PrayerKind.allCases[row], t)
-                            timeCell(PrayerKind.allCases[row + 3], t)
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "location.fill").font(.system(size: 9, weight: .bold))
+                        Text(verbatim: entry.place.city).font(.system(size: 11, weight: .semibold)).lineLimit(1)
+                    }
+                    .foregroundStyle(p.sub)
+                    Spacer(minLength: 4)
+                    Label {
+                        Text(m.current.name).font(.system(size: 20, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                    } icon: {
+                        Image(systemName: m.current.symbol).font(.system(size: 15, weight: .semibold)).foregroundStyle(p.gold)
+                    }
+                    Spacer(minLength: 4)
+                    Text(Loc.s(m.next.untilKey)).font(.system(size: 11, weight: .medium)).foregroundStyle(p.sub).lineLimit(1)
+                    Countdown(to: m.nextDate).font(.system(size: 30, weight: .bold, design: .rounded)).foregroundStyle(p.gold)
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                    GeometryReader { g in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(p.ink.opacity(0.15))
+                            Capsule().fill(p.gold).frame(width: max(5, g.size.width * m.progress(at: entry.date)))
                         }
                     }
+                    .frame(height: 4).padding(.top, 4)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            if let t = shownTimes {
+                VStack(spacing: 2) {
+                    ForEach(PrayerKind.allCases) { k in listRow(k, t) }
+                }
+                .padding(6)
+                .background(p.ink.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .frame(width: 148)
             }
         }
         .foregroundStyle(p.ink)
+    }
+
+    /// After Isha the list switches to tomorrow, so the highlighted Imsak matches the countdown.
+    private var shownTimes: DayTimes? {
+        guard let m = entry.moment, let t = entry.times else { return entry.times }
+        if m.nextDate > t.time(.isha), let tomorrow = PrayerEngine.times(for: m.nextDate, place: entry.place) { return tomorrow }
+        return t
+    }
+
+    private func listRow(_ k: PrayerKind, _ t: DayTimes) -> some View {
+        let isNext = k == entry.moment?.next
+        let isToday = Calendar.current.isDate(t.day, inSameDayAs: entry.date) || t.day <= entry.date
+        let passed = isToday && t.time(k) < entry.date && k != entry.moment?.current
+        return HStack(spacing: 6) {
+            Image(systemName: k.symbol).font(.system(size: 10, weight: .semibold)).frame(width: 14)
+                .foregroundStyle(isNext ? p.gold : p.sub)
+            Text(k.name).font(.system(size: 12, weight: isNext ? .bold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
+            Spacer(minLength: 2)
+            Text(Fmt.time(t.time(k))).font(.system(size: 12, weight: .bold, design: .rounded)).monospacedDigit()
+                .foregroundStyle(isNext ? p.gold : p.ink)
+        }
+        .opacity(passed ? 0.45 : 1)
+        .padding(.horizontal, 6).frame(height: 19)
+        .background { if isNext { RoundedRectangle(cornerRadius: 6, style: .continuous).fill(p.gold.opacity(0.18)) } }
     }
 
     private var large: some View {
