@@ -13,8 +13,8 @@ final class TipStore: ObservableObject {
 
     static let tips: [Tip] = [
         Tip(id: "com.kadiratilgan.namazvakti.tip.coffee", titleKey: "Kahve ısmarla", symbol: "cup.and.saucer.fill", fallbackPrice: "4,99 €"),
-        Tip(id: "com.kadiratilgan.namazvakti.tip.meal", titleKey: "Yemek ısmarla", symbol: "fork.knife", fallbackPrice: "9,99 €"),
-        Tip(id: "com.kadiratilgan.namazvakti.tip.develop", titleKey: "Gelişime destek", symbol: "sparkles", fallbackPrice: "19,99 €")
+        Tip(id: "com.kadiratilgan.namazvakti.tip.meal", titleKey: "Pizza ısmarla", symbol: "fork.knife", fallbackPrice: "13,99 €"),
+        Tip(id: "com.kadiratilgan.namazvakti.tip.develop", titleKey: "Uygulamayı geliştir", symbol: "sparkles", fallbackPrice: "29,99 €")
     ]
 
     @Published private(set) var products: [String: Product] = [:]
@@ -72,7 +72,8 @@ struct SupportCard: View {
     @StateObject private var store = TipStore()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        Card {
+          VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 10) {
                 Image(systemName: "heart.fill").foregroundStyle(Theme.accent)
                 Text(Loc.s("Geliştiriciye destek olmak ister misiniz?"))
@@ -87,10 +88,8 @@ struct SupportCard: View {
                         .disabled(store.purchasing != nil)
                 }
             }
+          }
         }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background { HeroBackground(cornerRadius: 22) }
         .task { await store.load() }
         .alert(Loc.s("Çok teşekkürler!"), isPresented: $store.thanked) {
             Button(Loc.s("Tamam"), role: .cancel) {}
@@ -120,8 +119,7 @@ struct SupportCard: View {
         }
         .padding(.vertical, 12).padding(.horizontal, 4)
         .frame(maxWidth: .infinity)
-        .background(Theme.card.opacity(0.85), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 1))
+        .background(Theme.background, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
     }

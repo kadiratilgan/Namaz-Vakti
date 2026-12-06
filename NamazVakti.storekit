@@ -28,53 +28,53 @@
       "type": "Consumable"
     },
     {
-      "displayPrice": "9.99",
+      "displayPrice": "13.99",
       "familyShareable": false,
       "internalID": "1604242841",
       "localizations": [
         {
           "description": "Uygulamanın geliştirilmesine isteğe bağlı destek",
-          "displayName": "Yemek ısmarla",
+          "displayName": "Pizza ısmarla",
           "locale": "tr"
         },
         {
           "description": "Optional support for the app's development",
-          "displayName": "Buy me a meal",
+          "displayName": "Buy me a pizza",
           "locale": "en_US"
         },
         {
           "description": "Freiwillige Unterstützung der App-Entwicklung",
-          "displayName": "Ein Essen spendieren",
+          "displayName": "Eine Pizza spendieren",
           "locale": "de"
         }
       ],
       "productID": "com.kadiratilgan.namazvakti.tip.meal",
-      "referenceName": "Yemek ısmarla",
+      "referenceName": "Pizza ısmarla",
       "type": "Consumable"
     },
     {
-      "displayPrice": "19.99",
+      "displayPrice": "29.99",
       "familyShareable": false,
       "internalID": "1764432184",
       "localizations": [
         {
           "description": "Uygulamanın geliştirilmesine isteğe bağlı destek",
-          "displayName": "Gelişime destek",
+          "displayName": "Uygulamayı geliştir",
           "locale": "tr"
         },
         {
           "description": "Optional support for the app's development",
-          "displayName": "Support development",
+          "displayName": "Improve the app",
           "locale": "en_US"
         },
         {
           "description": "Freiwillige Unterstützung der App-Entwicklung",
-          "displayName": "Die Weiterentwicklung unterstützen",
+          "displayName": "App weiterentwickeln",
           "locale": "de"
         }
       ],
       "productID": "com.kadiratilgan.namazvakti.tip.develop",
-      "referenceName": "Gelişime destek",
+      "referenceName": "Uygulamayı geliştir",
       "type": "Consumable"
     }
   ],

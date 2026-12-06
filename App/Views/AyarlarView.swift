@@ -125,7 +125,8 @@ struct AyarlarView: View {
                 }
 
                 if SupportCard.isEnabled {
-                    SupportCard().padding(.top, 8)
+                    SectionTitle(key: "DESTEK")
+                    SupportCard()
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
