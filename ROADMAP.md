@@ -9,10 +9,15 @@ App Store id 6842069547, build 1.0.0 (3). Apple Watch uygulaması 1.0'a dahil de
    - DSA durumu "trader" olarak güncellenecek
    - `SupportCard.isEnabled = true` (App/Services/TipStore.swift)
    - Ürünler build ile birlikte incelemeye gönderilecek
-2. **İngilizce ve Almanca mağaza ekran görüntüleri** (4 sekme, 1206×2622)
-3. **iPhone Duo uyumu**
-   - Duo simülatöründe iç (7,6") ve dış ekranı test et
-   - Gerekirse yatay mod ve geniş ekran düzeni (ör. Vakitler + Takvim yan yana)
+2. **Tasarlanmış mağaza görselleri** (TR/DE/EN): marka renkli arka plan, başlık, iPhone çerçevesi; 4–5 görsel, 1206×2622
+## Sonraki sürümler
+- **iPhone Duo uyumu**
+  - Duo simülatöründe iç (7,6") ve dış ekranı test et
+  - Gerekirse yatay mod ve geniş ekran düzeni (ör. Vakitler + Takvim yan yana)
+
+## Reklam
+- Apple Ads: 31 ülke (Avrupa + Türkiye), 5 €/gün, 30 gün, CPT ≤ 0,60 €, 20 anahtar kelime (TR/DE/EN)
+- Fikir: Instagram videosu, cami afişi (QR), Ramazan 2027 kampanyası
 
 ## Notlar
 - Mac'teki proje: watch uygulaması "Embed Watch Content" aşamasından çıkarıldı; project.yml'de de watch bağımlılığı yok.
