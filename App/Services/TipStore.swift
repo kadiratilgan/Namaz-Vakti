@@ -114,7 +114,7 @@ struct SupportCard: View {
                 }
             }
             Text(Loc.s(tip.titleKey)).font(.caption.weight(.semibold)).foregroundStyle(Theme.text)
-                .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8)
+                .multilineTextAlignment(.center).lineLimit(2, reservesSpace: true).minimumScaleFactor(0.8)
             Text(verbatim: store.price(tip)).font(.subheadline.weight(.bold)).foregroundStyle(Theme.goldInk).monospacedDigit()
         }
         .padding(.vertical, 12).padding(.horizontal, 4)
