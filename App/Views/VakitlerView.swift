@@ -18,7 +18,7 @@ struct VakitlerView: View {
         ScreenScroll {
             header
             if let m = state.moment(at: now), let t = state.times(for: now) {
-                Hero(now: now, moment: m)
+                HeroTimeline(now: now, moment: m, times: t)
                 Text(Loc.s("Bugünün vakitleri")).font(.headline).foregroundStyle(Theme.text).padding(.horizontal, 4)
                 TimesList(now: now, times: t, moment: m)
             }
@@ -123,6 +123,100 @@ private struct Hero: View {
             }
             Text(Fmt.time(time)).font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit()
                 .foregroundStyle(label)
+        }
+    }
+}
+
+/// Alternative hero: big centered countdown and a timeline of the day's six times.
+private struct HeroTimeline: View {
+    @EnvironmentObject private var state: AppState
+    @Environment(\.colorScheme) private var scheme
+    let now: Date
+    let moment: PrayerMoment
+    let times: DayTimes
+
+    private var light: Bool { scheme == .light }
+    private var ink: Color { light ? Theme.deep : Theme.cream }
+    private var label: Color { light ? Theme.bordo.opacity(0.75) : Theme.goldText }
+    private var strong: Color { light ? Theme.bordo : Theme.gold }
+    private var track: Color { light ? Theme.bordo.opacity(0.12) : Theme.cream.opacity(0.16) }
+
+    var body: some View {
+        VStack(spacing: 18) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(Fmt.longDate(now)).font(.subheadline.weight(.semibold))
+                    Text(PrayerEngine.hijriString(now)).font(.caption).foregroundStyle(light ? Theme.goldInk : Theme.goldText)
+                }
+                Spacer()
+                HStack(spacing: 5) {
+                    Image(systemName: moment.current.symbol)
+                    Text(moment.current.name)
+                }
+                .font(.caption.weight(.bold))
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .background(light ? AnyShapeStyle(.white.opacity(0.55)) : AnyShapeStyle(Theme.cream.opacity(0.14)), in: Capsule())
+            }
+
+            VStack(spacing: 2) {
+                Text(Loc.s(moment.next.untilKey)).font(.footnote.weight(.semibold)).foregroundStyle(label)
+                Text(Fmt.countdown(moment.nextDate.timeIntervalSince(now)))
+                    .font(.system(size: 54, weight: .bold, design: .rounded)).monospacedDigit()
+                    .foregroundStyle(light ? AnyShapeStyle(LinearGradient(colors: [Theme.bordo, Color(hex: 0xB5475F)], startPoint: .leading, endPoint: .trailing)) : AnyShapeStyle(Theme.gold))
+                    .contentTransition(.numericText())
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                Text(verbatim: "\(moment.next.name) · \(Fmt.time(moment.nextDate))")
+                    .font(.subheadline.weight(.semibold)).monospacedDigit()
+            }
+            .frame(maxWidth: .infinity)
+
+            timeline
+        }
+        .foregroundStyle(ink)
+        .padding(20)
+        .background { HeroBackground() }
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Six evenly spaced stops; the line fills up to now, the next stop is highlighted.
+    private var timeline: some View {
+        let kinds = PrayerKind.allCases
+        let idx = kinds.firstIndex(of: moment.current) ?? 0
+        let isNight = moment.current == .isha && moment.next == .fajr
+        // Fraction of the line that is filled: passed stops plus progress inside the current slot.
+        let filled: Double = isNight && now < times.time(.fajr) ? 0 : (Double(idx) + moment.progress(at: now)) / Double(kinds.count - 1)
+        return VStack(spacing: 6) {
+            GeometryReader { g in
+                let w = g.size.width
+                let step = w / CGFloat(kinds.count)
+                let span = w - step
+                ZStack(alignment: .topLeading) {
+                    Capsule().fill(track).frame(width: span, height: 4).offset(x: step / 2, y: 6)
+                    Capsule().fill(LinearGradient(colors: light ? [Theme.bordo, Theme.gold] : [Theme.gold.opacity(0.7), Theme.gold], startPoint: .leading, endPoint: .trailing))
+                        .frame(width: max(4, span * min(1, filled)), height: 4).offset(x: step / 2, y: 6)
+                    ForEach(Array(kinds.enumerated()), id: \.offset) { i, k in
+                        let passed = Double(i) <= filled * Double(kinds.count - 1) + 0.0001
+                        let next = k == moment.next
+                        Circle()
+                            .fill(passed ? strong : (light ? Color.white : Color(hex: 0x2A1519)))
+                            .overlay(Circle().stroke(next ? Theme.gold : (passed ? strong : track), lineWidth: next ? 3 : 2))
+                            .frame(width: next ? 16 : 11, height: next ? 16 : 11)
+                            .position(x: step / 2 + CGFloat(i) * step, y: 8)
+                    }
+                }
+            }
+            .frame(height: 16)
+
+            HStack(spacing: 0) {
+                ForEach(kinds) { k in
+                    VStack(spacing: 1) {
+                        Text(k.name).font(.system(size: 10, weight: k == moment.next ? .bold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(Fmt.time(times.time(k))).font(.system(size: 11, weight: .bold, design: .rounded)).monospacedDigit()
+                    }
+                    .foregroundStyle(k == moment.next ? strong : ink.opacity(0.8))
+                    .frame(maxWidth: .infinity)
+                }
+            }
         }
     }
 }
