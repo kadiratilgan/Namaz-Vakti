@@ -57,45 +57,27 @@ private struct Hero: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 3) {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(Fmt.longDate(now)).font(.subheadline.weight(.semibold))
-                    Text(PrayerEngine.hijriString(now)).font(.footnote).foregroundStyle(light ? Theme.goldInk : Theme.goldText)
+                    Text(PrayerEngine.hijriString(now)).font(.caption).foregroundStyle(light ? Theme.goldInk : Theme.goldText)
                 }
                 Spacer()
-                Text(verbatim: state.calcMethod.badge).font(.caption.weight(.semibold)).tracking(1)
-                    .padding(.horizontal, 10).padding(.vertical, 5)
-                    .background(light ? AnyShapeStyle(.white.opacity(0.55)) : AnyShapeStyle(Theme.cream.opacity(0.14)),
-                                in: Capsule())
-                    .overlay(Capsule().stroke(light ? Theme.bordo.opacity(0.12) : .clear, lineWidth: 1))
+                Text(verbatim: state.calcMethod.badge).font(.caption2.weight(.bold)).tracking(1)
+                    .padding(.horizontal, 9).padding(.vertical, 4)
+                    .background(light ? AnyShapeStyle(.white.opacity(0.55)) : AnyShapeStyle(Theme.cream.opacity(0.14)), in: Capsule())
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(Loc.s("Şu anki vakit")).font(.caption.weight(.medium)).foregroundStyle(label)
-                Text(moment.current.name).font(.system(size: 44, weight: .bold, design: .rounded))
-            }
-            Rectangle().fill(light ? Theme.bordo.opacity(0.1) : Theme.cream.opacity(0.18)).frame(height: 1)
-            HStack(alignment: .bottom) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(Loc.s("Vaktin çıkmasına kalan")).font(.caption.weight(.medium)).foregroundStyle(label)
-                    Text(Fmt.countdown(moment.nextDate.timeIntervalSince(now)))
-                        .font(.system(size: 36, weight: .bold, design: .rounded)).monospacedDigit()
-                        .foregroundStyle(countdownStyle)
-                        .contentTransition(.numericText())
+
+            HStack(spacing: 18) {
+                ring
+                VStack(alignment: .leading, spacing: 10) {
+                    infoBlock(title: Loc.s("Şu anki vakit"), kind: moment.current, time: moment.currentStart, emphasized: true)
+                    Rectangle().fill(light ? Theme.bordo.opacity(0.12) : Theme.cream.opacity(0.18)).frame(height: 1)
+                    infoBlock(title: Loc.s("Sıradaki vakit"), kind: moment.next, time: moment.nextDate, emphasized: false)
                 }
-                Spacer()
-                VStack(alignment: .trailing, spacing: 4) {
-                    Text(Loc.s("Saat")).font(.caption.weight(.medium)).foregroundStyle(label)
-                    Text(Fmt.time(now)).font(.system(size: 22, weight: .semibold, design: .rounded)).monospacedDigit()
-                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            progressBar
-            HStack {
-                Text(verbatim: "\(moment.current.name) \(Fmt.time(moment.currentStart))")
-                Spacer()
-                Text(verbatim: "\(moment.next.name) \(Fmt.time(moment.nextDate))")
-            }
-            .font(.caption).foregroundStyle(label).monospacedDigit()
         }
         .foregroundStyle(ink)
         .padding(20)
@@ -103,19 +85,46 @@ private struct Hero: View {
         .accessibilityElement(children: .combine)
     }
 
-    private var progressBar: some View {
-        GeometryReader { g in
-            ZStack(alignment: .leading) {
-                Capsule().fill(light ? Theme.bordo.opacity(0.1) : Theme.cream.opacity(0.18))
-                Capsule()
-                    .fill(light ? LinearGradient(colors: [Theme.bordo, Theme.gold], startPoint: .leading, endPoint: .trailing)
-                                : LinearGradient(colors: [Theme.gold, Theme.gold], startPoint: .leading, endPoint: .trailing))
-                    .frame(width: max(8, g.size.width * moment.progress(at: now)))
+    /// Ring that fills from the start of the current time to the next one, with the countdown inside.
+    private var ring: some View {
+        let progress = moment.progress(at: now)
+        let track = light ? Theme.bordo.opacity(0.10) : Theme.cream.opacity(0.14)
+        let fill = light ? AngularGradient(colors: [Theme.bordo, Color(hex: 0xB5475F), Theme.gold], center: .center, startAngle: .degrees(0), endAngle: .degrees(360 * max(progress, 0.01)))
+                         : AngularGradient(colors: [Theme.gold.opacity(0.7), Theme.gold], center: .center, startAngle: .degrees(0), endAngle: .degrees(360 * max(progress, 0.01)))
+        return ZStack {
+            Circle().stroke(track, lineWidth: 10)
+            Circle().trim(from: 0, to: max(progress, 0.01))
+                .stroke(fill, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            VStack(spacing: 1) {
+                Image(systemName: moment.next.symbol).font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(light ? Theme.bordo : Theme.gold)
+                Text(Fmt.countdown(moment.nextDate.timeIntervalSince(now)))
+                    .font(.system(size: 26, weight: .bold, design: .rounded)).monospacedDigit()
+                    .foregroundStyle(countdownStyle)
+                    .contentTransition(.numericText())
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                Text(Loc.s(moment.next.untilKey)).font(.system(size: 10, weight: .semibold)).foregroundStyle(label)
+                    .lineLimit(1).minimumScaleFactor(0.7)
             }
+            .padding(.horizontal, 14)
         }
-        .frame(height: 6)
+        .frame(width: 138, height: 138)
     }
 
+    private func infoBlock(title: String, kind: PrayerKind, time: Date, emphasized: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title).font(.caption.weight(.medium)).foregroundStyle(label)
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Image(systemName: kind.symbol).font(.system(size: emphasized ? 17 : 14, weight: .semibold))
+                    .foregroundStyle(light ? Theme.bordo : Theme.gold)
+                Text(kind.name).font(.system(size: emphasized ? 28 : 19, weight: .bold, design: .rounded))
+                    .lineLimit(1).minimumScaleFactor(0.7)
+            }
+            Text(Fmt.time(time)).font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit()
+                .foregroundStyle(label)
+        }
+    }
 }
 
 private struct TimesList: View {
