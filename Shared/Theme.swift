@@ -65,11 +65,12 @@ extension UIColor {
 
 /// The mosque mark from the app icon, drawn as a SwiftUI shape so it stays crisp at any size.
 struct MosqueMark: View {
+    var bodyColor: Color = Theme.cream
     var body: some View {
         Canvas { ctx, size in
             let s = min(size.width, size.height) / 100
             func r(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> CGRect { CGRect(x: x * s, y: y * s, width: w * s, height: h * s) }
-            let cream = GraphicsContext.Shading.color(Theme.cream)
+            let cream = GraphicsContext.Shading.color(bodyColor)
             let gold = GraphicsContext.Shading.color(Theme.gold)
             var body = Path()
             body.addRoundedRect(in: r(15.5, 34, 7, 42), cornerSize: CGSize(width: s, height: s))
@@ -104,12 +105,19 @@ struct MosqueMark: View {
     }
 }
 
+/// Same look as the app icon: bordo with a cream mosque in light mode, dark grey with a bordo mosque in dark mode.
 struct AppBadge: View {
+    @Environment(\.colorScheme) private var scheme
     var size: CGFloat = 36
     var body: some View {
+        let dark = scheme == .dark
         RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-            .fill(Theme.heroGradient)
+            .fill(dark ? AnyShapeStyle(LinearGradient(colors: [Color(hex: 0x1E1E1E), Color(hex: 0x070707)], startPoint: .top, endPoint: .bottom))
+                       : AnyShapeStyle(Theme.heroGradient))
             .frame(width: size, height: size)
-            .overlay(MosqueMark().padding(size * 0.08))
+            .overlay(MosqueMark(bodyColor: dark ? Color(hex: 0x8E2C45) : Theme.cream).padding(size * 0.08))
+            .overlay {
+                if dark { RoundedRectangle(cornerRadius: size * 0.28, style: .continuous).stroke(.white.opacity(0.08), lineWidth: 0.5) }
+            }
     }
 }
