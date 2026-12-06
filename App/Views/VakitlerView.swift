@@ -48,7 +48,8 @@ private struct Hero: View {
     let now: Date
     let moment: PrayerMoment
 
-    private var light: Bool { scheme == .light }
+    /// The card is always dark (bordo or dark grey), so it uses the on-dark colors in both modes.
+    private var light: Bool { false }
     private var ink: Color { light ? Theme.deep : Theme.cream }
     private var label: Color { light ? Theme.bordo.opacity(0.75) : Theme.goldText }
     private var countdownStyle: AnyShapeStyle {
@@ -95,7 +96,7 @@ private struct Hero: View {
         }
         .foregroundStyle(ink)
         .padding(20)
-        .background { HeroBackground() }
+        .background { HeroBackground(brand: true) }
         .accessibilityElement(children: .contain)
     }
 

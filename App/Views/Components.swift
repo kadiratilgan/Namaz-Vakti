@@ -136,10 +136,24 @@ struct CheckCircle: View {
 struct HeroBackground: View {
     @Environment(\.colorScheme) private var scheme
     var cornerRadius: CGFloat = 28
+    /// Matches the app icon: bordo in light mode, dark grey in dark mode.
+    var brand = false
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        if scheme == .light {
+        if brand {
+            ZStack {
+                if scheme == .light {
+                    shape.fill(Theme.heroGradient)
+                } else {
+                    shape.fill(LinearGradient(colors: [Color(hex: 0x1E1E1E), Color(hex: 0x0A0A0A)], startPoint: .top, endPoint: .bottom))
+                }
+                Circle().fill(Theme.gold.opacity(scheme == .light ? 0.18 : 0.10)).frame(width: 220).blur(radius: 70).offset(x: 130, y: -70)
+            }
+            .clipShape(shape)
+            .overlay(shape.stroke(.white.opacity(scheme == .light ? 0.10 : 0.07), lineWidth: 1))
+            .shadow(color: .black.opacity(0.18), radius: 18, y: 10)
+        } else if scheme == .light {
             ZStack {
                 Circle().fill(Theme.bordo.opacity(0.35)).frame(width: 220).blur(radius: 60).offset(x: -110, y: -60)
                 Circle().fill(Theme.gold.opacity(0.45)).frame(width: 200).blur(radius: 60).offset(x: 120, y: 60)
