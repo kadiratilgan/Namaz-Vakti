@@ -64,9 +64,23 @@ private struct Hero: View {
                     Text(PrayerEngine.hijriString(now)).font(.caption).foregroundStyle(light ? Theme.goldInk : Theme.goldText)
                 }
                 Spacer()
-                Text(verbatim: state.calcMethod.badge).font(.caption2.weight(.bold)).tracking(1)
+                Menu {
+                    Picker(Loc.s("Hesaplama yöntemi"), selection: $state.calcMethod) {
+                        ForEach(CalcMethod.allCases) { m in
+                            Text(m.name).tag(m)
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 3) {
+                        Text(verbatim: state.calcMethod.badge).tracking(1)
+                        Image(systemName: "chevron.down").font(.system(size: 8, weight: .bold))
+                    }
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(ink)
                     .padding(.horizontal, 9).padding(.vertical, 4)
                     .background(light ? AnyShapeStyle(.white.opacity(0.55)) : AnyShapeStyle(Theme.cream.opacity(0.14)), in: Capsule())
+                }
+                .accessibilityLabel(Loc.s("Hesaplama yöntemi"))
             }
 
             HStack(spacing: 18) {
@@ -82,7 +96,7 @@ private struct Hero: View {
         .foregroundStyle(ink)
         .padding(20)
         .background { HeroBackground() }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
     }
 
     /// Ring that fills from the start of the current time to the next one, with the countdown inside.
