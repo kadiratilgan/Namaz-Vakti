@@ -7,6 +7,9 @@ struct NamazVaktiWidgetBundle: WidgetBundle {
     var body: some Widget {
         NextPrayerWidget()
         SixTimesWidget()
+        LockTimesWidget()
+        LockRingWidget()
+        LockHijriWidget()
         PrayerLiveActivity()
     }
 }
@@ -17,23 +20,24 @@ private extension View {
     }
 }
 
-/// Follows the system appearance like the app icon: white with bordo in light mode, bordo with cream in dark mode.
+/// Follows the system appearance like the app icon: bordo with cream and gold in light mode,
+/// near-black with bordo and gold in dark mode.
 struct WidgetPalette {
     let light: Bool
     init(_ scheme: ColorScheme) { light = scheme == .light }
-    var ink: Color { light ? Theme.deep : Theme.cream }
-    var sub: Color { light ? Theme.bordo.opacity(0.7) : Theme.goldText }
-    var gold: Color { light ? Color(hex: 0xC98A2E) : Theme.gold }
-    var accent: Color { light ? Theme.bordo : Theme.gold }
+    var ink: Color { Theme.cream }
+    var sub: Color { light ? Theme.goldText : Color(hex: 0xC9677F) }
+    var gold: Color { Theme.gold }
+    var accent: Color { light ? Theme.gold : Color(hex: 0xD9718A) }
 }
 
 private struct WidgetBackground: View {
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         if scheme == .light {
-            LinearGradient(colors: [.white, Color(hex: 0xFBF3F0)], startPoint: .top, endPoint: .bottom)
-        } else {
             Theme.heroGradient
+        } else {
+            LinearGradient(colors: [Color(hex: 0x1B1013), Color(hex: 0x070405)], startPoint: .topLeading, endPoint: .bottomTrailing)
         }
     }
 }
@@ -59,9 +63,9 @@ struct NextPrayerView: View {
 
     var body: some View {
         switch family {
-        case .accessoryCircular: AccessoryCircularView(entry: entry).containerBackground(for: .widget) { Color.clear }
-        case .accessoryRectangular: AccessoryRectangularView(entry: entry).containerBackground(for: .widget) { Color.clear }
-        case .accessoryInline: AccessoryInlineView(entry: entry).containerBackground(for: .widget) { Color.clear }
+        case .accessoryCircular: LockNextCircular(entry: entry).containerBackground(for: .widget) { Color.clear }
+        case .accessoryRectangular: LockNextRectangular(entry: entry).containerBackground(for: .widget) { Color.clear }
+        case .accessoryInline: LockNextInline(entry: entry).containerBackground(for: .widget) { Color.clear }
         case .systemMedium: medium.brandBackground()
         case .systemLarge: large.brandBackground()
         default: small.brandBackground()
@@ -103,7 +107,7 @@ struct NextPrayerView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background(alignment: .topTrailing) {
-            MosqueMark().frame(width: 64, height: 64).colorMultiply(p.light ? Theme.bordo : .white).opacity(p.light ? 0.10 : 0.12).offset(x: 14, y: -10)
+            MosqueMark().frame(width: 64, height: 64).colorMultiply(p.light ? .white : Theme.bordo).opacity(p.light ? 0.12 : 0.35).offset(x: 14, y: -10)
         }
     }
 
@@ -260,6 +264,183 @@ struct SixTimesView: View {
             }
         }
         .widgetAccentable(isNext)
+    }
+}
+
+// MARK: - Lock Screen
+
+/// Next prayer: symbol on top, time below, a ring that fills up until the prayer.
+struct LockNextCircular: View {
+    let entry: PrayerEntry
+    var body: some View {
+        if let m = entry.moment {
+            Gauge(value: m.progress(at: entry.date)) {
+                Image(systemName: m.next.symbol)
+            } currentValueLabel: {
+                VStack(spacing: -1) {
+                    Image(systemName: m.next.symbol).font(.system(size: 11, weight: .semibold)).widgetAccentable()
+                    Text(Fmt.time(m.nextDate)).font(.system(size: 13, weight: .bold, design: .rounded)).monospacedDigit()
+                        .minimumScaleFactor(0.6)
+                }
+            }
+            .gaugeStyle(.accessoryCircularCapacity)
+        }
+    }
+}
+
+/// Next prayer with its time, a live countdown and a thin progress bar.
+struct LockNextRectangular: View {
+    let entry: PrayerEntry
+    var body: some View {
+        if let m = entry.moment {
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 5) {
+                    Image(systemName: m.next.symbol).font(.system(size: 13, weight: .semibold)).widgetAccentable()
+                    Text(m.next.name).font(.system(size: 15, weight: .bold)).lineLimit(1)
+                    Spacer(minLength: 2)
+                    Text(Fmt.time(m.nextDate)).font(.system(size: 15, weight: .bold, design: .rounded)).monospacedDigit()
+                }
+                Countdown(to: m.nextDate).font(.system(size: 22, weight: .semibold, design: .rounded))
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                GeometryReader { g in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(.primary.opacity(0.25))
+                        Capsule().fill(.primary).frame(width: max(4, g.size.width * m.progress(at: entry.date))).widgetAccentable()
+                    }
+                }
+                .frame(height: 4)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+struct LockNextInline: View {
+    let entry: PrayerEntry
+    var body: some View {
+        if let m = entry.moment {
+            Label {
+                Text(verbatim: "\(m.next.name) \(Fmt.time(m.nextDate)) · \(Fmt.inRelative(m.nextDate.timeIntervalSince(entry.date)))")
+            } icon: {
+                Image(systemName: m.next.symbol)
+            }
+        }
+    }
+}
+
+/// Six times in a compact grid; the next one stands out.
+struct LockTimesWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "LockTimes", provider: PrayerProvider()) { entry in
+            LockTimesView(entry: entry).containerBackground(for: .widget) { Color.clear }
+        }
+        .configurationDisplayName(Loc.s("Günün vakitleri"))
+        .description(Loc.s("Altı vakit kilit ekranında"))
+        .supportedFamilies([.accessoryRectangular])
+    }
+}
+
+struct LockTimesView: View {
+    let entry: PrayerEntry
+    private var shown: DayTimes? {
+        guard let m = entry.moment, let t = entry.times else { return entry.times }
+        if m.nextDate > t.time(.isha), let tomorrow = PrayerEngine.times(for: m.nextDate, place: entry.place) { return tomorrow }
+        return t
+    }
+    var body: some View {
+        if let t = shown {
+            Grid(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 1) {
+                ForEach(0..<3, id: \.self) { row in
+                    GridRow {
+                        cell(PrayerKind.allCases[row], t)
+                        cell(PrayerKind.allCases[row + 3], t)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+    private func cell(_ k: PrayerKind, _ t: DayTimes) -> some View {
+        let next = k == entry.moment?.next
+        return HStack(spacing: 3) {
+            Text(k.name).font(.system(size: 12, weight: next ? .heavy : .medium)).lineLimit(1).minimumScaleFactor(0.7)
+            Spacer(minLength: 2)
+            Text(Fmt.time(t.time(k))).font(.system(size: 12, weight: next ? .heavy : .semibold, design: .rounded)).monospacedDigit()
+        }
+        .padding(.horizontal, next ? 3 : 0)
+        .background { if next { RoundedRectangle(cornerRadius: 4).stroke(.primary, lineWidth: 1) } }
+        .opacity(next || entry.moment == nil ? 1 : 0.8)
+        .widgetAccentable(next)
+    }
+}
+
+/// Countdown ring: minutes left to the next prayer.
+struct LockRingWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "LockRing", provider: PrayerProvider()) { entry in
+            AccessoryCircularView(entry: entry).containerBackground(for: .widget) { Color.clear }
+        }
+        .configurationDisplayName(Loc.s("Geri sayım"))
+        .description(Loc.s("Sıradaki vakte kalan dakika"))
+        .supportedFamilies([.accessoryCircular])
+    }
+}
+
+/// Hijri date; during Ramadan the day of fasting and iftar time.
+struct LockHijriWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "LockHijri", provider: PrayerProvider()) { entry in
+            LockHijriView(entry: entry).containerBackground(for: .widget) { Color.clear }
+        }
+        .configurationDisplayName(Loc.s("Hicri takvim"))
+        .description(Loc.s("Hicri tarih, Ramazan'da iftar vakti"))
+        .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline])
+    }
+}
+
+struct LockHijriView: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: PrayerEntry
+    private var cal: Calendar { PrayerEngine.hijriCalendar }
+    private var hDate: Date { PrayerEngine.hijriDate(entry.date) }
+    private var day: Int { cal.component(.day, from: hDate) }
+    private var month: String {
+        let f = DateFormatter(); f.calendar = cal; f.locale = Loc.locale; f.dateFormat = "MMM"
+        return f.string(from: hDate)
+    }
+    var body: some View {
+        switch family {
+        case .accessoryCircular:
+            ZStack {
+                AccessoryWidgetBackground()
+                VStack(spacing: -2) {
+                    Image(systemName: "moon.stars.fill").font(.system(size: 10)).widgetAccentable()
+                    Text(verbatim: "\(day)").font(.system(size: 22, weight: .bold, design: .rounded))
+                    Text(verbatim: month).font(.system(size: 9, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6)
+                }
+            }
+        case .accessoryInline:
+            Label(PrayerEngine.hijriString(entry.date), systemImage: "moon.stars")
+        default:
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 4) {
+                    Image(systemName: "moon.stars.fill").font(.system(size: 12)).widgetAccentable()
+                    Text(PrayerEngine.hijriString(entry.date)).font(.system(size: 14, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                }
+                if let rd = PrayerEngine.ramadanDay(entry.date), let t = entry.times {
+                    Text(Loc.f("Ramazan'ın %d. günü", rd)).font(.system(size: 12, weight: .medium))
+                    Text(verbatim: "\(PrayerKind.fajr.name) \(Fmt.time(t.time(.fajr))) · \(Loc.s("İftar")) \(Fmt.time(t.time(.maghrib)))")
+                        .font(.system(size: 12, weight: .semibold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
+                } else {
+                    Text(Fmt.longDate(entry.date)).font(.system(size: 12, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7)
+                    if let m = entry.moment {
+                        Text(verbatim: "\(m.next.name) \(Fmt.time(m.nextDate))").font(.system(size: 12, weight: .semibold, design: .rounded))
+                            .monospacedDigit()
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 }
 
