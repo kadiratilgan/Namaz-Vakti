@@ -5,9 +5,10 @@ struct AyarlarView: View {
     @EnvironmentObject private var state: AppState
 
     private var version: String {
-        let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
-        let b = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
-        return "\(v) (\(b))"
+        var v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        // "1.1.0" → "1.1": the trailing ".0" adds nothing for users.
+        while v.hasSuffix(".0") && v.filter({ $0 == "." }).count > 1 { v.removeLast(2) }
+        return v
     }
 
     var body: some View {
