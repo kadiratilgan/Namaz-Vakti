@@ -144,9 +144,7 @@ struct NextPrayerView: View {
                 VStack(spacing: 2) {
                     ForEach(PrayerKind.allCases) { k in listRow(k, t) }
                 }
-                .padding(6)
-                .background(p.ink.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .frame(width: 148)
+                .frame(width: 146)
             }
         }
         .foregroundStyle(p.ink)
@@ -172,8 +170,7 @@ struct NextPrayerView: View {
                 .foregroundStyle(isNext ? p.gold : p.ink)
         }
         .opacity(passed ? 0.45 : 1)
-        .padding(.horizontal, 6).frame(height: 19)
-        .background { if isNext { RoundedRectangle(cornerRadius: 6, style: .continuous).fill(p.gold.opacity(0.18)) } }
+        .frame(height: 20)
     }
 
     private var large: some View {
