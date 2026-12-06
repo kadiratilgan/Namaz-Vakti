@@ -99,31 +99,54 @@ private struct Hero: View {
         .accessibilityElement(children: .contain)
     }
 
-    /// Ring that fills from the start of the current time to the next one, with the countdown inside.
+    /// Clock-face dial: 60 ticks that light up from the start of the current time to the next one,
+    /// a knob that moves like a clock hand's tip, and the countdown in the middle.
     private var ring: some View {
         let progress = moment.progress(at: now)
-        let track = light ? Theme.bordo.opacity(0.10) : Theme.cream.opacity(0.14)
-        let fill = light ? AngularGradient(colors: [Theme.bordo, Color(hex: 0xB5475F), Theme.gold], center: .center, startAngle: .degrees(0), endAngle: .degrees(360 * max(progress, 0.01)))
-                         : AngularGradient(colors: [Theme.gold.opacity(0.7), Theme.gold], center: .center, startAngle: .degrees(0), endAngle: .degrees(360 * max(progress, 0.01)))
-        return ZStack {
-            Circle().stroke(track, lineWidth: 10)
-            Circle().trim(from: 0, to: max(progress, 0.01))
-                .stroke(fill, style: StrokeStyle(lineWidth: 10, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            VStack(spacing: 1) {
-                Image(systemName: moment.next.symbol).font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(light ? Theme.bordo : Theme.gold)
-                Text(Fmt.countdown(moment.nextDate.timeIntervalSince(now)))
-                    .font(.system(size: 26, weight: .bold, design: .rounded)).monospacedDigit()
-                    .foregroundStyle(countdownStyle)
-                    .contentTransition(.numericText())
-                    .lineLimit(1).minimumScaleFactor(0.6)
-                Text(Loc.s(moment.next.untilKey)).font(.system(size: 10, weight: .semibold)).foregroundStyle(label)
-                    .lineLimit(1).minimumScaleFactor(0.7)
+        let lit = light ? Theme.bordo : Theme.gold
+        let dim = light ? Theme.bordo.opacity(0.14) : Theme.cream.opacity(0.18)
+        return GeometryReader { g in
+            let size = min(g.size.width, g.size.height)
+            let r = size / 2
+            ZStack {
+                ForEach(0..<60, id: \.self) { i in
+                    let major = i % 5 == 0
+                    let on = Double(i) / 60 <= progress
+                    Capsule()
+                        .fill(on ? lit.opacity(major ? 1 : 0.75) : dim)
+                        .frame(width: major ? 3 : 1.6, height: major ? 10 : 6)
+                        .offset(y: -(r - (major ? 5 : 3)))
+                        .rotationEffect(.degrees(Double(i) * 6))
+                }
+                Circle().trim(from: 0, to: max(progress, 0.002))
+                    .stroke(LinearGradient(colors: light ? [Theme.bordo, Theme.gold] : [Theme.gold.opacity(0.6), Theme.gold], startPoint: .top, endPoint: .bottom),
+                            style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .padding(16)
+                Circle().stroke(dim, lineWidth: 1).padding(16).opacity(0.6)
+                // The moving tip, like the end of a clock hand.
+                Circle().fill(Theme.gold)
+                    .frame(width: 11, height: 11)
+                    .overlay(Circle().stroke(light ? Color.white : Color.black.opacity(0.6), lineWidth: 2))
+                    .shadow(color: Theme.gold.opacity(0.6), radius: 4)
+                    .offset(y: -(r - 16))
+                    .rotationEffect(.degrees(360 * progress))
+                VStack(spacing: 1) {
+                    Image(systemName: moment.next.symbol).font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(lit)
+                    Text(Fmt.countdown(moment.nextDate.timeIntervalSince(now)))
+                        .font(.system(size: 24, weight: .bold, design: .rounded)).monospacedDigit()
+                        .foregroundStyle(countdownStyle)
+                        .contentTransition(.numericText())
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                    Text(Loc.s(moment.next.untilKey)).font(.system(size: 9.5, weight: .semibold)).foregroundStyle(label)
+                        .lineLimit(1).minimumScaleFactor(0.7)
+                }
+                .padding(.horizontal, 26)
             }
-            .padding(.horizontal, 14)
+            .frame(width: size, height: size)
         }
-        .frame(width: 138, height: 138)
+        .frame(width: 146, height: 146)
     }
 
     private func infoBlock(title: String, kind: PrayerKind, time: Date, emphasized: Bool) -> some View {
