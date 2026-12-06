@@ -283,6 +283,20 @@ struct KonumView: View {
                 Text(Loc.s("Ev, iş ya da memleket gibi yerleri kaydet, tek dokunuşla geç."))
             }
             Section(Loc.s("Şehir ara")) {
+                HStack(spacing: 8) {
+                    Image(systemName: "magnifyingglass").foregroundStyle(Theme.muted)
+                    TextField(Loc.s("Şehir veya ülke yaz"), text: $query)
+                        .textInputAutocapitalization(.words)
+                        .autocorrectionDisabled()
+                        .submitLabel(.search)
+                    if !query.isEmpty {
+                        Button { query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.muted) }
+                            .buttonStyle(.plain)
+                    }
+                }
+                if query.count >= 2 && results.isEmpty {
+                    Text(Loc.s("Sonuç bulunamadı")).font(.footnote).foregroundStyle(Theme.muted)
+                }
                 ForEach(results, id: \.self) { item in
                     Button {
                         let c = item.placemark.coordinate
@@ -298,14 +312,15 @@ struct KonumView: View {
                 }
             }
         }
-        .searchable(text: $query, prompt: Loc.s("Şehir ara"))
         .task(id: query) {
             guard query.count >= 2 else { results = []; return }
             try? await Task.sleep(nanoseconds: 300_000_000)
             let request = MKLocalSearch.Request()
             request.naturalLanguageQuery = query
-            request.resultTypes = .address
-            results = (try? await MKLocalSearch(request: request).start().mapItems) ?? []
+            request.resultTypes = [.address, .pointOfInterest]
+            let items = (try? await MKLocalSearch(request: request).start().mapItems) ?? []
+            guard !Task.isCancelled else { return }
+            results = items
         }
         .navigationTitle(Loc.s("Manuel konum"))
         .alert(Loc.s("Konuma bir ad ver"), isPresented: $naming) {
