@@ -3,7 +3,7 @@ import SwiftUI
 /// Home: the current prayer time with the time left until it ends, then today's times.
 struct VakitlerView: View {
     @EnvironmentObject private var state: AppState
-    @AppStorage("heroStyle") private var heroStyle = 2
+    @AppStorage("heroStyle2") private var heroStyle = 3
 
     var body: some View {
         NavigationStack {
@@ -23,11 +23,12 @@ struct VakitlerView: View {
                     switch heroStyle {
                     case 0: Hero(now: now, moment: m)
                     case 1: HeroTimeline(now: now, moment: m, times: t)
-                    default: HeroArc(now: now, moment: m)
+                    case 2: HeroArc(now: now, moment: m)
+                    default: HeroSegments(now: now, moment: m, times: t)
                     }
                 }
                 .contentShape(Rectangle())
-                .onTapGesture { withAnimation(.snappy) { heroStyle = (heroStyle + 1) % 3 } }
+                .onTapGesture { withAnimation(.snappy) { heroStyle = (heroStyle + 1) % 4 } }
                 Text(Loc.s("Bugünün vakitleri")).font(.headline).foregroundStyle(Theme.text).padding(.horizontal, 4)
                 TimesList(now: now, times: t, moment: m)
             }
@@ -300,6 +301,96 @@ private struct ArcShape: Shape {
         var p = Path()
         p.addArc(center: c, radius: r, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
         return p
+    }
+}
+
+/// Fourth style: big countdown on the left and a day bar whose segments are as long as each time really is.
+private struct HeroSegments: View {
+    @EnvironmentObject private var state: AppState
+    @Environment(\.colorScheme) private var scheme
+    let now: Date
+    let moment: PrayerMoment
+    let times: DayTimes
+
+    private var light: Bool { scheme == .light }
+    private var ink: Color { light ? Theme.deep : Theme.cream }
+    private var label: Color { light ? Theme.bordo.opacity(0.75) : Theme.goldText }
+    private var strong: Color { light ? Theme.bordo : Theme.gold }
+    private var track: Color { light ? Theme.bordo.opacity(0.12) : Theme.cream.opacity(0.16) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 8) {
+                HStack(spacing: 5) {
+                    Circle().fill(strong).frame(width: 7, height: 7)
+                    Text(Loc.f("%@ vakti", moment.current.name)).font(.caption.weight(.bold))
+                }
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .background(light ? AnyShapeStyle(.white.opacity(0.55)) : AnyShapeStyle(Theme.cream.opacity(0.14)), in: Capsule())
+                Spacer()
+                Text(PrayerEngine.hijriString(now)).font(.caption).foregroundStyle(light ? Theme.goldInk : Theme.goldText)
+            }
+
+            HStack(alignment: .lastTextBaseline) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(Loc.s(moment.next.untilKey)).font(.footnote.weight(.semibold)).foregroundStyle(label)
+                    Text(Fmt.countdown(moment.nextDate.timeIntervalSince(now)))
+                        .font(.system(size: 50, weight: .bold, design: .rounded)).monospacedDigit()
+                        .foregroundStyle(light ? AnyShapeStyle(LinearGradient(colors: [Theme.bordo, Color(hex: 0xB5475F)], startPoint: .leading, endPoint: .trailing)) : AnyShapeStyle(Theme.gold))
+                        .contentTransition(.numericText())
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                }
+                Spacer()
+                VStack(alignment: .trailing, spacing: 0) {
+                    Image(systemName: moment.next.symbol).font(.title3.weight(.semibold)).foregroundStyle(strong)
+                    Text(moment.next.name).font(.headline.weight(.bold))
+                    Text(Fmt.time(moment.nextDate)).font(.system(.subheadline, design: .rounded).weight(.semibold)).monospacedDigit()
+                        .foregroundStyle(label)
+                }
+            }
+
+            dayBar
+        }
+        .foregroundStyle(ink)
+        .padding(20)
+        .background { HeroBackground() }
+        .accessibilityElement(children: .combine)
+    }
+
+    /// From today's imsak to tomorrow's imsak; each segment's width is the real length of that time.
+    private var dayBar: some View {
+        let kinds = PrayerKind.allCases
+        let starts = kinds.map { times.time($0) }
+        let end = starts[0].addingTimeInterval(86_400)
+        let bounds = starts + [end]
+        let total = end.timeIntervalSince(starts[0])
+        return VStack(spacing: 5) {
+            GeometryReader { g in
+                HStack(spacing: 3) {
+                    ForEach(kinds.indices, id: \.self) { i in
+                        let a = bounds[i], b = bounds[i + 1]
+                        let frac = now <= a ? 0 : now >= b ? 1 : now.timeIntervalSince(a) / b.timeIntervalSince(a)
+                        let w = max(6, (g.size.width - 15) * b.timeIntervalSince(a) / total)
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(track)
+                            Capsule().fill(strong).frame(width: w * frac)
+                        }
+                        .frame(width: w, height: 8)
+                    }
+                }
+            }
+            .frame(height: 8)
+            HStack(spacing: 0) {
+                ForEach(kinds) { k in
+                    VStack(spacing: 1) {
+                        Image(systemName: k.symbol).font(.system(size: 10, weight: .semibold))
+                        Text(Fmt.time(times.time(k))).font(.system(size: 10, weight: .bold, design: .rounded)).monospacedDigit()
+                    }
+                    .foregroundStyle(k == moment.next ? strong : ink.opacity(0.7))
+                    .frame(maxWidth: .infinity)
+                }
+            }
+        }
     }
 }
 
