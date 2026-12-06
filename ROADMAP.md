@@ -3,9 +3,14 @@
 ## 1.0 (yayında, 3 Aralık 2026)
 App Store id 6842069547, build 1.0.0 (3). Apple Watch uygulaması 1.0'a dahil değil.
 
-## 1.1 (sıradaki güncelleme)
+## 1.1 (6 Aralık 2026 incelemeye gönderildi, build 1.1.0 (4))
+Yeni ikon (bordo / koyuda gri), ikonla uyumlu widgetlar, 4 kilit ekranı widgetı, halkalı ana ekran kartı,
+rozetten hesaplama yöntemi, şehir arama düzeltmesi, destek bölümü (Kahve 4,99 / Pizza 13,99 / Uygulamayı geliştir 29,99 €).
+DSA trader belgeleri gönderildi (incelemede).
+
+### Plan notları
 1. **Geliştiriciye destek butonu**
-   - App Store Connect'te 3 tüketilebilir ürün: `com.kadiratilgan.namazvakti.tip.coffee` (4,99 €), `.meal` (9,99 €), `.develop` (19,99 €)
+   - App Store Connect'te 3 tüketilebilir ürün: `com.kadiratilgan.namazvakti.tip.coffee` (4,99 €), `.meal` Pizza (13,99 €), `.develop` Uygulamayı geliştir (29,99 €)
    - DSA durumu "trader" olarak güncellenecek
    - `SupportCard.isEnabled = true` (App/Services/TipStore.swift)
    - Ürünler build ile birlikte incelemeye gönderilecek
