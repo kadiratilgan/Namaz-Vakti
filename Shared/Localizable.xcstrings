@@ -10927,29 +10927,6 @@
         }
       }
     },
-    "Büyük Destek": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Büyük Destek"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Big Support"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Große Unterstützung"
-          }
-        }
-      }
-    },
     "Süper Destek": {
       "extractionState": "manual",
       "localizations": {
@@ -10969,6 +10946,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Super-Unterstützung"
+          }
+        }
+      }
+    },
+    "Orta Destek": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orta Destek"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium Support"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittlere Unterstützung"
           }
         }
       }
