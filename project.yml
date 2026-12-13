@@ -10,7 +10,7 @@ options:
 settings:
   base:
     MARKETING_VERSION: "1.2"
-    CURRENT_PROJECT_VERSION: "5"
+    CURRENT_PROJECT_VERSION: "7"
     SWIFT_VERSION: "5.0"
     CODE_SIGN_STYLE: Automatic
     # Apple Developer hesabındaki Team ID'yi buraya yaz (Xcode › Settings › Accounts).
