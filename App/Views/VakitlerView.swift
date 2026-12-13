@@ -57,82 +57,88 @@ private struct Hero: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(Fmt.longDate(now)).font(.subheadline.weight(.semibold))
-                    Text(PrayerEngine.hijriString(now)).font(.caption).foregroundStyle(light ? Theme.goldInk : Theme.goldText)
+        let left = moment.nextDate.timeIntervalSince(now)
+        VStack(alignment: .leading, spacing: 12) {
+            // Status row: the current time as a live chip, calculation method on the right.
+            HStack(spacing: 8) {
+                HStack(spacing: 6) {
+                    Circle().fill(light ? Theme.bordo : Theme.gold).frame(width: 7, height: 7)
+                        .overlay(Circle().stroke((light ? Theme.bordo : Theme.gold).opacity(0.35), lineWidth: 4))
+                    Text(Loc.f("%@ vakti", moment.current.name)).font(.footnote.weight(.bold))
                 }
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .background(chipFill, in: Capsule())
                 Spacer()
                 Menu {
                     Picker(Loc.s("Hesaplama yöntemi"), selection: $state.calcMethod) {
-                        ForEach(CalcMethod.allCases) { m in
-                            Text(m.name).tag(m)
-                        }
+                        ForEach(CalcMethod.allCases) { m in Text(m.name).tag(m) }
                     }
                 } label: {
                     HStack(spacing: 3) {
                         Text(verbatim: state.calcMethod.badge).tracking(1)
                         Image(systemName: "chevron.down").font(.system(size: 8, weight: .bold))
                     }
-                    .font(.caption2.weight(.bold))
-                    .foregroundStyle(ink)
-                    .padding(.horizontal, 9).padding(.vertical, 4)
-                    .background(light ? AnyShapeStyle(.white.opacity(0.55)) : AnyShapeStyle(Theme.cream.opacity(0.14)), in: Capsule())
+                    .font(.caption2.weight(.bold)).foregroundStyle(ink)
+                    .padding(.horizontal, 9).padding(.vertical, 5)
+                    .background(chipFill, in: Capsule())
                 }
                 .accessibilityLabel(Loc.s("Hesaplama yöntemi"))
             }
 
-            // Simple layout: what time it is now, how long is left, and a bar from this time to the next.
-            let left = moment.nextDate.timeIntervalSince(now)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(Loc.s(moment.next.untilKey))
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(label)
+            // Big countdown.
+            VStack(alignment: .leading, spacing: 0) {
+                Text(Loc.s(moment.next.untilKey)).font(.subheadline.weight(.medium)).foregroundStyle(label)
                 Text(Fmt.countdown(left))
-                    .font(.system(size: 40, weight: .bold, design: .rounded)).monospacedDigit()
+                    .font(.system(size: 50, weight: .semibold, design: .rounded)).monospacedDigit()
+                    .tracking(-1)
                     .foregroundStyle(countdownStyle)
                     .contentTransition(.numericText())
                     .lineLimit(1).minimumScaleFactor(0.6)
             }
-            VStack(spacing: 6) {
-                bar
-                HStack {
-                    timeTag(moment.current, moment.currentStart, caption: Loc.s("Şimdi"), strong: true)
-                    Spacer()
-                    timeTag(moment.next, moment.nextDate, caption: Loc.s("Sıradaki"), strong: false)
-                }
-            }
+
+            // Next prayer as a pill that fills up as the time runs out.
+            nextPill
+
+            Text(verbatim: "\(Fmt.longDate(now)) · \(PrayerEngine.hijriString(now))")
+                .font(.caption).foregroundStyle(label).lineLimit(1).minimumScaleFactor(0.8)
         }
         .foregroundStyle(ink)
-        .padding(.horizontal, 18).padding(.vertical, 14)
+        .padding(.horizontal, 18).padding(.vertical, 16)
         .background { HeroBackground() }
         .accessibilityElement(children: .contain)
     }
 
-    private var bar: some View {
-        let p = moment.progress(at: now)
-        return GeometryReader { g in
-            ZStack(alignment: .leading) {
-                Capsule().fill(light ? Theme.bordo.opacity(0.10) : Theme.cream.opacity(0.14))
-                Capsule()
-                    .fill(LinearGradient(colors: light ? [Color(hex: 0xB5475F), Theme.bordo] : [Theme.gold.opacity(0.6), Theme.gold],
-                                         startPoint: .leading, endPoint: .trailing))
-                    .frame(width: max(8, g.size.width * p))
-            }
-        }
-        .frame(height: 8)
+    private var chipFill: AnyShapeStyle {
+        light ? AnyShapeStyle(.white.opacity(0.6)) : AnyShapeStyle(Theme.cream.opacity(0.12))
     }
 
-    private func timeTag(_ kind: PrayerKind, _ time: Date, caption: String, strong: Bool) -> some View {
-        HStack(spacing: 6) {
-            Image(systemName: kind.symbol).font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(light ? Theme.bordo : Theme.gold)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(caption).font(.system(size: 10, weight: .semibold)).foregroundStyle(label)
-                Text(verbatim: "\(kind.name) \(Fmt.time(time))")
-                    .font(.system(size: 14, weight: strong ? .bold : .semibold, design: .rounded)).monospacedDigit()
+    private var nextPill: some View {
+        let p = moment.progress(at: now)
+        let accent = light ? Theme.bordo : Theme.gold
+        return ZStack(alignment: .leading) {
+            Capsule().fill(chipFill)
+            GeometryReader { g in
+                Capsule()
+                    .fill(LinearGradient(colors: [accent.opacity(0.10), accent.opacity(light ? 0.28 : 0.35)], startPoint: .leading, endPoint: .trailing))
+                    .frame(width: max(48, g.size.width * p))
             }
+            HStack(spacing: 10) {
+                Image(systemName: moment.next.symbol).font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(light ? Color.white : Color.black)
+                    .frame(width: 32, height: 32)
+                    .background(Circle().fill(accent))
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(Loc.s("Sıradaki")).font(.system(size: 10, weight: .semibold)).foregroundStyle(label)
+                    Text(moment.next.name).font(.system(size: 16, weight: .bold, design: .rounded))
+                }
+                Spacer()
+                Text(Fmt.time(moment.nextDate)).font(.system(size: 18, weight: .bold, design: .rounded)).monospacedDigit()
+                    .padding(.trailing, 6)
+            }
+            .padding(5)
         }
+        .frame(height: 42)
+        .clipShape(Capsule())
     }
 }
 
