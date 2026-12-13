@@ -198,16 +198,39 @@ enum PrayerEngine {
         return params
     }
 
+    // Day times are cached: the home screen redraws every second and the calendar asks for whole months,
+    // so without a cache the same day was recalculated (and the settings decoded) many times a second.
+    private static let cacheLock = NSLock()
+    nonisolated(unsafe) private static var cache: [String: DayTimes] = [:]
+
+    /// Changes whenever a setting that affects the times changes.
+    private static func settingsFingerprint() -> String {
+        let d = SharedStore.defaults
+        let offsets = d.data(forKey: SharedStore.Key.offsets).map { $0.base64EncodedString() } ?? ""
+        return [d.string(forKey: SharedStore.Key.calcMethod) ?? "", d.string(forKey: SharedStore.Key.asrMethod) ?? "",
+                d.string(forKey: SharedStore.Key.highLat) ?? "", offsets].joined(separator: "|")
+    }
+
     static func times(for day: Date, place: Place, calendar: Calendar? = nil) -> DayTimes? {
         let calendar = calendar ?? place.calendar
         let comps = calendar.dateComponents([.year, .month, .day], from: day)
+        let key = "\(comps.year ?? 0)-\(comps.month ?? 0)-\(comps.day ?? 0)|\(place.lat)|\(place.lon)|\(calendar.timeZone.identifier)|\(settingsFingerprint())"
+        cacheLock.lock()
+        if let hit = cache[key] { cacheLock.unlock(); return hit }
+        cacheLock.unlock()
+
         let coords = Coordinates(latitude: place.lat, longitude: place.lon)
         guard let p = PrayerTimes(coordinates: coords, date: comps, calculationParameters: parameters(for: place)) else { return nil }
         let start = calendar.startOfDay(for: day)
-        return DayTimes(day: start, times: [
+        let result = DayTimes(day: start, times: [
             .fajr: p.fajr, .sunrise: p.sunrise, .dhuhr: p.dhuhr,
             .asr: p.asr, .maghrib: p.maghrib, .isha: p.isha
         ])
+        cacheLock.lock()
+        if cache.count > 800 { cache.removeAll(keepingCapacity: true) }
+        cache[key] = result
+        cacheLock.unlock()
+        return result
     }
 
     static func moment(at now: Date, place: Place, calendar: Calendar? = nil) -> PrayerMoment? {

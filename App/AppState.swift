@@ -130,15 +130,20 @@ final class AppState: ObservableObject {
 
     /// Recomputes everything that depends on the times. Debounced, so tapping a stepper several times
     /// or applying a preset (three settings at once) only reschedules once.
-    func afterChange() {
+    /// Background work after a change. `delay` is longer at launch so the first screen appears instantly.
+    func afterChange(delay: Double = 0.4) {
         pendingChange?.cancel()
         pendingChange = Task { @MainActor [weak self] in
-            try? await Task.sleep(nanoseconds: 400_000_000)
+            try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
             guard let self, !Task.isCancelled else { return }
             self.reschedule()
             self.syncLiveActivity()
             SharedStore.reloadWidgets()
-            if CalendarExport.isSyncing { _ = try? CalendarExport.sync(place: self.place) }
+            if CalendarExport.isSyncing {
+                let p = self.place
+                // Writing 150 calendar events is slow; keep it off the main thread.
+                Task.detached(priority: .utility) { _ = try? CalendarExport.sync(place: p) }
+            }
         }
     }
 
@@ -151,7 +156,7 @@ final class AppState: ObservableObject {
 
     func reschedule() {
         let p = place, n = notif, s = special
-        Task { await NotificationService.reschedule(place: p, settings: n, special: s) }
+        Task.detached(priority: .utility) { await NotificationService.reschedule(place: p, settings: n, special: s) }
     }
 
     func syncLiveActivity() {
@@ -160,6 +165,6 @@ final class AppState: ObservableObject {
 
     func refreshAll() {
         if autoLocation { location.requestOnce() }
-        afterChange()
+        afterChange(delay: 2)
     }
 }
