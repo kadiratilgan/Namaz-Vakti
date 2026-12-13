@@ -3924,7 +3924,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eid Al-Fitr: %@ (Estimated)"
+            "value": "Eid al-Fitr: %@ (Estimated)"
           }
         },
         "de": {
@@ -4930,7 +4930,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "90 Km'yi Aşan Yolculuklarda Bilgi Notu Gösterir"
+            "value": "90 km'yi Aşan Yolculuklarda Bilgi Notu Gösterir"
           }
         },
         "en": {
@@ -5850,13 +5850,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "90 Km'yi Aştın: Seferîlik Hükümleri Geçerli Olabilir."
+            "value": "90 km'yi Aştın: Seferîlik Hükümleri Geçerli Olabilir."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You've Travelled Over 90 Km: Traveller (Safar) Rulings May Apply."
+            "value": "You've Travelled Over 90 km: Traveller (Safar) Rulings May Apply."
           }
         },
         "de": {
@@ -5942,13 +5942,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allâhümme Ente's-selâmü ve Minke's-selâm, Tebârekte Yâ Ze'l-celâli Ve'l-ikrâm"
+            "value": "Allâhümme ente's-selâmü ve minke's-selâm, tebârekte yâ ze'l-celâli ve'l-ikrâm"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allâhümme Ente's-selâmü Ve Minke's-selâm, Tebârekte Yâ Ze'l-celâli Ve'l-ikrâm"
+            "value": "Allâhümme ente's-selâmü ve minke's-selâm, tebârekte yâ ze'l-celâli ve'l-ikrâm"
           }
         },
         "de": {
@@ -5965,13 +5965,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lâ İlâhe İllallâhu Vahdehû Lâ Şerîke Leh, Lehü'l-mülkü ve Lehü'l-hamdü ve Hüve Alâ Külli Şey'in Kadîr"
+            "value": "Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lâ Ilâhe Illallâhu Vahdehû Lâ Şerîke Leh, Lehü'l-mülkü Ve Lehü'l-hamdü Ve Hüve Alâ Külli Şey'in Kadîr"
+            "value": "Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr"
           }
         },
         "de": {
@@ -6247,7 +6247,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eid Al-Fitr"
+            "value": "Eid al-Fitr"
           }
         },
         "de": {
@@ -6270,7 +6270,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eid Al-Adha"
+            "value": "Eid al-Adha"
           }
         },
         "de": {
@@ -7006,7 +7006,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ramadan Dates Are Calculated with the Umm Al-Qura Calendar and May Differ by One Day from the Dates Announced by Diyanet."
+            "value": "Ramadan Dates Are Calculated with the Umm al-Qura Calendar and May Differ by One Day from the Dates Announced by Diyanet."
           }
         },
         "de": {
@@ -8133,7 +8133,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Umm Al-Qura (Makkah)"
+            "value": "Umm al-Qura (Makkah)"
           }
         },
         "de": {

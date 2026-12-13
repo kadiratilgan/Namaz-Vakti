@@ -243,15 +243,15 @@ enum ImportantDays {
         switch (today.month, today.day) {
         case (1, 1): add(.bayram, "Hicri Yılbaşı", "Islamic New Year", "Islamisches Neujahr")
         case (1, 10): add(.bayram, "Aşure Günü", "Day of Ashura", "Aschura-Tag")
-        case (7, 1): add(.bayram, "Üç Aylar başlıyor", "The three holy months begin", "Die drei heiligen Monate beginnen")
-        case (9, 1): add(.bayram, "Ramazan başlıyor", "Ramadan begins", "Ramadan beginnt")
+        case (7, 1): add(.bayram, "Üç Aylar Başlıyor", "The Three Holy Months Begin", "Die drei heiligen Monate beginnen")
+        case (9, 1): add(.bayram, "Ramazan Başlıyor", "Ramadan Begins", "Ramadan beginnt")
         case (10, 1): add(.bayram, "Ramazan Bayramı", "Eid al-Fitr", "Ramadanfest")
         case (12, 9): add(.bayram, "Arefe", "Day of Arafah", "Arafat-Tag")
         case (12, 10): add(.bayram, "Kurban Bayramı", "Eid al-Adha", "Opferfest")
         default: break
         }
         switch (tomorrow.month, tomorrow.day) {
-        case (3, 12): add(.kandil, "Mevlid Kandili", "Mawlid night", "Mawlid-Nacht")
+        case (3, 12): add(.kandil, "Mevlid Kandili", "Mawlid Night", "Mawlid-Nacht")
         case (7, 27): add(.kandil, "Miraç Kandili", "Night of Ascension", "Nacht der Himmelfahrt")
         case (8, 15): add(.kandil, "Berat Kandili", "Night of Barat", "Nacht der Vergebung")
         case (9, 27): add(.kandil, "Kadir Gecesi", "Night of Power", "Nacht der Bestimmung")
@@ -285,7 +285,7 @@ enum ImportantDays {
         let ascension: H = (e(39), "Göğe Yükseliş Günü", "Ascension Day", "Christi Himmelfahrt")
         let whitMonday: H = (e(50), "Pentekost Pazartesi", "Whit Monday", "Pfingstmontag")
         let xmas: H = (d(12, 25), "Noel", "Christmas Day", "1. Weihnachtstag")
-        let boxing: H = (d(12, 26), "Noel'in 2. günü", "Boxing Day", "2. Weihnachtstag")
+        let boxing: H = (d(12, 26), "Noel'in 2. Günü", "Boxing Day", "2. Weihnachtstag")
         let assumption: H = (d(8, 15), "Meryem Ana Günü", "Assumption Day", "Mariä Himmelfahrt")
         let allSaints: H = (d(11, 1), "Azizler Günü", "All Saints' Day", "Allerheiligen")
         let list: [H]
