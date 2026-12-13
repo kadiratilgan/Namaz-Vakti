@@ -70,22 +70,28 @@ private struct KibleContent: View {
 }
 
 private struct Compass: View {
+    @Environment(\.colorScheme) private var scheme
     let heading: Double
     let qibla: Double
 
     var body: some View {
+        let dark = scheme == .dark
         ZStack {
             ZStack {
-                Circle().fill(Theme.heroGradient).overlay(Circle().stroke(Theme.gold.opacity(0.35), lineWidth: 2))
+                if dark {
+                    Circle().fill(Theme.heroGradient).overlay(Circle().stroke(Theme.gold.opacity(0.35), lineWidth: 2))
+                } else {
+                    Circle().fill(Theme.background).overlay(Circle().stroke(Theme.line, lineWidth: 2))
+                }
                 ForEach(0..<72, id: \.self) { i in
-                    Rectangle().fill(i % 18 == 0 ? Theme.gold : Theme.cream.opacity(0.4))
+                    Rectangle().fill(i % 18 == 0 ? (dark ? Theme.gold : Theme.accent) : (dark ? Theme.cream.opacity(0.4) : Theme.muted.opacity(0.5)))
                         .frame(width: i % 18 == 0 ? 3 : 1.5, height: i % 18 == 0 ? 14 : 7)
                         .offset(y: -128)
                         .rotationEffect(.degrees(Double(i) * 5))
                 }
                 ForEach(Array(["K", "D", "G", "B"].enumerated()), id: \.offset) { index, letter in
                     Text(Loc.s(letter)).font(.system(size: 18, weight: .bold, design: .rounded))
-                        .foregroundStyle(index == 0 ? Theme.gold : Theme.cream)
+                        .foregroundStyle(index == 0 ? (dark ? Theme.gold : Theme.accent) : (dark ? Theme.cream : Theme.text))
                         .rotationEffect(.degrees(-Double(index) * 90 + heading))
                         .offset(y: -100)
                         .rotationEffect(.degrees(Double(index) * 90))
@@ -105,7 +111,11 @@ private struct Compass: View {
             .animation(.easeOut(duration: 0.25), value: heading)
 
             Image(systemName: "arrowtriangle.down.fill").font(.system(size: 16)).foregroundStyle(Theme.accent).offset(y: -150)
-            Circle().fill(Color.black.opacity(0.28)).overlay(Circle().stroke(Theme.gold.opacity(0.5), lineWidth: 1.5)).frame(width: 60, height: 60)
+            Group {
+                if dark { Circle().fill(Color.black.opacity(0.28)).overlay(Circle().stroke(Theme.gold.opacity(0.5), lineWidth: 1.5)) }
+                else { Circle().fill(Theme.heroGradient) }
+            }
+            .frame(width: 60, height: 60)
                 .overlay(Text(verbatim: "\(Int(heading.rounded()))°").font(.system(.headline, design: .rounded)).foregroundStyle(Theme.cream))
         }
     }
