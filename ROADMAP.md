@@ -15,7 +15,7 @@ DSA trader belgeleri gönderildi (incelemede).
    - `SupportCard.isEnabled = true` (App/Services/TipStore.swift)
    - Ürünler build ile birlikte incelemeye gönderilecek
 2. **Tasarlanmış mağaza görselleri** (TR/DE/EN): marka renkli arka plan, başlık, iPhone çerçevesi; 4–5 görsel, 1206×2622
-## 1.2 (build 7 yüklendi ve sürüme bağlandı 13 Ara 2026; inceleme notu güncellendi; gönderim kullanıcıda)
+## 1.2 (build 7, 13 Ara 2026 incelemeye gönderildi — Waiting for Review)
 - Destek butonları: Küçük Destek (4,99 €), Orta Destek (13,99 €), Süper Destek (29,99 €) – ürün kimlikleri aynı
 - Tüm arayüz yazılarında kelime başları büyük (Manuel Konum gibi); TR ve EN, Almanca olduğu gibi
 - Ayarlar'da sürüm kısa gösterilir (1.2)
