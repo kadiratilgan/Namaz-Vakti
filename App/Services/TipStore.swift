@@ -12,9 +12,9 @@ final class TipStore: ObservableObject {
     }
 
     static let tips: [Tip] = [
-        Tip(id: "com.kadiratilgan.namazvakti.tip.coffee", titleKey: "Küçük Destek", symbol: "heart", fallbackPrice: "4,99 €"),
-        Tip(id: "com.kadiratilgan.namazvakti.tip.meal", titleKey: "Orta Destek", symbol: "heart.fill", fallbackPrice: "13,99 €"),
-        Tip(id: "com.kadiratilgan.namazvakti.tip.develop", titleKey: "Süper Destek", symbol: "sparkles", fallbackPrice: "29,99 €")
+        Tip(id: "com.kadiratilgan.namazvakti.tip.coffee", titleKey: "Küçük Destek", symbol: "heart.fill", fallbackPrice: "4,99 €"),
+        Tip(id: "com.kadiratilgan.namazvakti.tip.meal", titleKey: "Orta Destek", symbol: "gift.fill", fallbackPrice: "13,99 €"),
+        Tip(id: "com.kadiratilgan.namazvakti.tip.develop", titleKey: "Süper Destek", symbol: "crown.fill", fallbackPrice: "29,99 €")
     ]
 
     @Published private(set) var products: [String: Product] = [:]
@@ -105,14 +105,28 @@ struct SupportCard: View {
 
     private func tile(_ tip: TipStore.Tip) -> some View {
         VStack(spacing: 3) {
+            // The badge gets richer with the amount: soft → filled → gold gradient with a glow.
+            let tier = TipStore.tips.firstIndex { $0.id == tip.id } ?? 0
             ZStack {
-                Circle().fill(Theme.accent.opacity(0.12)).frame(width: 32, height: 32)
+                switch tier {
+                case 0:
+                    Circle().fill(Theme.accent.opacity(0.14))
+                case 1:
+                    Circle().fill(LinearGradient(colors: [Color(hex: 0xB5475F), Theme.bordo], startPoint: .topLeading, endPoint: .bottomTrailing))
+                default:
+                    Circle().fill(LinearGradient(colors: [Color(hex: 0xF3D58A), Theme.gold, Color(hex: 0xB07A1E)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .shadow(color: Theme.gold.opacity(0.55), radius: 6)
+                }
                 if store.purchasing == tip.id {
-                    ProgressView()
+                    ProgressView().tint(tier == 0 ? Theme.accent : .white)
                 } else {
-                    Image(systemName: tip.symbol).font(.subheadline).foregroundStyle(Theme.accent)
+                    Image(systemName: tip.symbol)
+                        .font(.system(size: tier == 2 ? 15 : 14, weight: .semibold))
+                        .foregroundStyle(tier == 0 ? Theme.accent : (tier == 1 ? Color.white : Color(hex: 0x4A2A05)))
+                        .symbolRenderingMode(.hierarchical)
                 }
             }
+            .frame(width: 34, height: 34)
             Text(Loc.s(tip.titleKey)).font(.caption2.weight(.semibold)).foregroundStyle(Theme.text)
                 .multilineTextAlignment(.center).lineLimit(1).minimumScaleFactor(0.7)
             Text(verbatim: store.price(tip)).font(.footnote.weight(.bold)).foregroundStyle(Theme.goldInk).monospacedDigit()
