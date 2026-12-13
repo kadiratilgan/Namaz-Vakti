@@ -57,7 +57,7 @@ private struct Hero: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(Fmt.longDate(now)).font(.subheadline.weight(.semibold))
@@ -83,9 +83,9 @@ private struct Hero: View {
                 .accessibilityLabel(Loc.s("Hesaplama yöntemi"))
             }
 
-            HStack(spacing: 18) {
+            HStack(spacing: 16) {
                 ring
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: 6) {
                     infoBlock(title: Loc.s("Şu anki vakit"), kind: moment.current, time: moment.currentStart, emphasized: true)
                     Rectangle().fill(light ? Theme.bordo.opacity(0.12) : Theme.cream.opacity(0.18)).frame(height: 1)
                     infoBlock(title: Loc.s("Sıradaki vakit"), kind: moment.next, time: moment.nextDate, emphasized: false)
@@ -94,7 +94,7 @@ private struct Hero: View {
             }
         }
         .foregroundStyle(ink)
-        .padding(20)
+        .padding(.horizontal, 18).padding(.vertical, 14)
         .background { HeroBackground() }
         .accessibilityElement(children: .contain)
     }
@@ -107,31 +107,31 @@ private struct Hero: View {
         let track = light ? Theme.bordo.opacity(0.10) : Theme.cream.opacity(0.14)
         let grad = AngularGradient(colors: light ? [Color(hex: 0xB5475F), Theme.bordo] : [Theme.gold.opacity(0.55), Theme.gold],
                                    center: .center, startAngle: .degrees(0), endAngle: .degrees(360 * progress))
-        return VStack(spacing: 6) {
+        return VStack(spacing: 3) {
             GeometryReader { g in
                 let r = min(g.size.width, g.size.height) / 2
                 ZStack {
-                    Circle().stroke(track, lineWidth: 12)
+                    Circle().stroke(track, lineWidth: 9)
                     Circle().trim(from: 0, to: progress)
-                        .stroke(grad, style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                        .stroke(grad, style: StrokeStyle(lineWidth: 9, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                     Circle().fill(light ? Color.white : Theme.cream)
-                        .frame(width: 8, height: 8)
+                        .frame(width: 6, height: 6)
                         .shadow(color: lit.opacity(0.8), radius: 4)
-                        .offset(y: -r + 6)
+                        .offset(y: -r + 4.5)
                         .rotationEffect(.degrees(360 * progress))
                     VStack(spacing: 0) {
                         Text(Fmt.countdown(moment.nextDate.timeIntervalSince(now)))
-                            .font(.system(size: 27, weight: .bold, design: .rounded)).monospacedDigit()
+                            .font(.system(size: 21, weight: .bold, design: .rounded)).monospacedDigit()
                             .foregroundStyle(countdownStyle)
                             .contentTransition(.numericText())
                             .lineLimit(1).minimumScaleFactor(0.6)
-                        Text(Loc.s("kaldı")).font(.system(size: 11, weight: .semibold)).foregroundStyle(label)
+                        Text(Loc.s("kaldı")).font(.system(size: 10, weight: .semibold)).foregroundStyle(label)
                     }
-                    .padding(.horizontal, 18)
+                    .padding(.horizontal, 13)
                 }
             }
-            .frame(width: 132, height: 132)
+            .frame(width: 100, height: 100)
             Text(Loc.f("%%%d geçti", Int((moment.progress(at: now) * 100).rounded())))
                 .font(.caption2.weight(.semibold)).foregroundStyle(label)
         }
@@ -141,12 +141,12 @@ private struct Hero: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.caption.weight(.medium)).foregroundStyle(label)
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Image(systemName: kind.symbol).font(.system(size: emphasized ? 17 : 14, weight: .semibold))
+                Image(systemName: kind.symbol).font(.system(size: emphasized ? 15 : 12, weight: .semibold))
                     .foregroundStyle(light ? Theme.bordo : Theme.gold)
-                Text(kind.name).font(.system(size: emphasized ? 28 : 19, weight: .bold, design: .rounded))
+                Text(kind.name).font(.system(size: emphasized ? 23 : 16, weight: .bold, design: .rounded))
                     .lineLimit(1).minimumScaleFactor(0.7)
             }
-            Text(Fmt.time(time)).font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit()
+            Text(Fmt.time(time)).font(.system(size: 12, weight: .semibold, design: .rounded)).monospacedDigit()
                 .foregroundStyle(label)
         }
     }
