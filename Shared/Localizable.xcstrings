@@ -11248,6 +11248,29 @@
           }
         }
       }
+    },
+    "TAKVİM": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TAKVİM"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CALENDAR"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KALENDER"
+          }
+        }
+      }
     }
   }
 }
