@@ -168,3 +168,14 @@ struct HeroBackground: View {
         }
     }
 }
+
+/// Lists and forms in the app's own colors instead of the system grey/black.
+extension View {
+    func themedList() -> some View {
+        self
+            .scrollContentBackground(.hidden)
+            .background(Theme.background.ignoresSafeArea())
+            .tint(Theme.accent)
+            .toolbarBackground(Theme.background, for: .navigationBar)
+    }
+}

@@ -185,6 +185,7 @@ struct HesaplamaView: View {
 
     var body: some View {
         List {
+            Group {
             Section {
                 ForEach(CalcMethod.allCases) { m in
                     Button { state.calcMethod = m } label: {
@@ -225,7 +226,11 @@ struct HesaplamaView: View {
             } header: {
                 Text(Loc.s("İkindi vakti"))
             }
+                    }
+            .listRowBackground(Theme.card)
+            .foregroundStyle(Theme.text)
         }
+        .themedList()
         .navigationTitle(Loc.s("Hesaplama yöntemi"))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -243,6 +248,7 @@ struct KonumView: View {
 
     var body: some View {
         List {
+            Group {
             Section {
                 Button {
                     state.autoLocation = true
@@ -312,7 +318,11 @@ struct KonumView: View {
                     }
                 }
             }
+                    }
+            .listRowBackground(Theme.card)
+            .foregroundStyle(Theme.text)
         }
+        .themedList()
         .task(id: query) {
             guard query.count >= 2 else { results = []; return }
             try? await Task.sleep(nanoseconds: 300_000_000)

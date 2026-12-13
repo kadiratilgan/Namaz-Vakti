@@ -7,6 +7,7 @@ struct VakitAyarlariView: View {
 
     var body: some View {
         List {
+            Group {
             Section {
                 ForEach(CalcPreset.allCases) { p in
                     let active = state.calcMethod == p.method && state.highLat == p.highLat && state.asrMethod == .standard
@@ -64,7 +65,11 @@ struct VakitAyarlariView: View {
             } footer: {
                 Text(Loc.s("Ramazan ve bayram, yaşadığın ülkede bir gün önce ya da sonra başlıyorsa buradan düzelt. İmsakiye ve kandil hatırlatmaları da buna göre kayar."))
             }
+                    }
+            .listRowBackground(Theme.card)
+            .foregroundStyle(Theme.text)
         }
+        .themedList()
         .navigationTitle(Loc.s("Vakit ayarları"))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -110,6 +115,7 @@ struct CumaView: View {
 
     var body: some View {
         List {
+            Group {
             Section {
                 Toggle(Loc.s("Cuma hatırlatması"), isOn: $state.special.friday)
             }
@@ -132,7 +138,11 @@ struct CumaView: View {
                 }
             }
             .disabled(!state.special.friday)
+                    }
+            .listRowBackground(Theme.card)
+            .foregroundStyle(Theme.text)
         }
+        .themedList()
         .navigationTitle(Loc.s("Cuma namazı"))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -148,6 +158,7 @@ struct TakvimeEkleView: View {
 
     var body: some View {
         List {
+            Group {
             Section {
                 Button {
                     Task { await addToCalendar() }
@@ -180,7 +191,11 @@ struct TakvimeEkleView: View {
             if let message {
                 Section { Text(verbatim: message).foregroundStyle(Theme.muted) }
             }
+                    }
+            .listRowBackground(Theme.card)
+            .foregroundStyle(Theme.text)
         }
+        .themedList()
         .navigationTitle(Loc.s("Takvime ekle"))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $shareFile) { file in
