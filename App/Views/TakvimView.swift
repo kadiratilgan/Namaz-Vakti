@@ -64,7 +64,9 @@ struct TakvimView: View {
                     HStack(spacing: 2) {
                         Text(Loc.s("GÜN")).frame(width: 44, alignment: .leading)
                         ForEach(PrayerKind.allCases) { k in
-                            Text(k.name.uppercased(with: Loc.locale)).lineLimit(1).minimumScaleFactor(0.6).frame(maxWidth: .infinity)
+                            // German "Sonnenaufgang" is too long for the column header.
+                            Text((k == .sunrise && Loc.activeLanguage == "de" ? "Sonne" : k.name).uppercased(with: Loc.locale))
+                                .lineLimit(1).minimumScaleFactor(0.6).frame(maxWidth: .infinity)
                         }
                     }
                     .font(.system(size: 10, weight: .bold)).foregroundStyle(Theme.muted)
