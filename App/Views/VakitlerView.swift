@@ -19,26 +19,25 @@ struct VakitlerView: View {
             header
             if let m = state.moment(at: now), let t = state.times(for: now) {
                 Hero(now: now, moment: m)
-                Text(Loc.s("Bugünün vakitleri")).font(.headline).foregroundStyle(Theme.text).padding(.horizontal, 4)
                 TimesList(now: now, times: t, moment: m)
             }
         }
     }
 
     private var header: some View {
-        HStack {
-            AppBadge(size: 36)
-            Text(Loc.s("Namaz Vakti")).font(.title3.bold()).foregroundStyle(Theme.text)
-            Spacer()
-            NavigationLink(destination: KonumView()) {
-                Label(state.place.city, systemImage: "mappin.and.ellipse")
-                    .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, 14).frame(minHeight: 36)
-                    .background(Theme.card, in: Capsule())
-                    .foregroundStyle(Theme.text)
+        NavigationLink(destination: KonumView()) {
+            HStack(spacing: 10) {
+                Image(systemName: "location.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
+                Text(verbatim: state.place.city).font(.headline).lineLimit(1).minimumScaleFactor(0.8)
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
             }
-            .accessibilityLabel(Loc.f("Konum: %@", state.place.city))
+            .padding(.horizontal, 16).frame(maxWidth: .infinity, minHeight: 44)
+            .background(Theme.card, in: Capsule())
+            .foregroundStyle(Theme.text)
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Loc.f("Konum: %@", state.place.city))
     }
 }
 
@@ -159,11 +158,20 @@ private struct TimesList: View {
     let moment: PrayerMoment
 
     var body: some View {
-        VStack(spacing: 0) {
-            ForEach(PrayerKind.allCases) { kind in row(kind) }
+        VStack(alignment: .leading, spacing: 6) {
+            Text(Loc.s("Bugünün vakitleri")).font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
+                .textCase(.uppercase).padding(.leading, 6)
+            VStack(spacing: 0) {
+                ForEach(Array(PrayerKind.allCases.enumerated()), id: \.offset) { i, kind in
+                    row(kind)
+                    if i < PrayerKind.allCases.count - 1 {
+                        Rectangle().fill(Theme.line.opacity(0.6)).frame(height: 0.5).padding(.leading, 44)
+                    }
+                }
+            }
+            .padding(.vertical, 4).padding(.horizontal, 4)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
-        .padding(6)
-        .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 
     private func row(_ kind: PrayerKind) -> some View {
@@ -172,20 +180,20 @@ private struct TimesList: View {
         let isNext = kind == moment.next
         let passed = start < now && !isNow
         let notifOn = state.notif.setting(kind).on
-        return HStack(spacing: 12) {
-            Image(systemName: kind.symbol).foregroundStyle(isNow ? Theme.accent : Theme.goldInk).frame(width: 26)
-            Text(kind.name).font(.body.weight(isNow || isNext ? .bold : .medium)).foregroundStyle(Theme.text)
+        return HStack(spacing: 10) {
+            Image(systemName: kind.symbol).font(.subheadline).foregroundStyle(isNow ? Theme.accent : Theme.goldInk).frame(width: 24)
+            Text(kind.name).font(.callout.weight(isNow || isNext ? .bold : .medium)).foregroundStyle(Theme.text)
             if isNow {
-                Text(Loc.s("ŞİMDİ")).font(.caption2.weight(.bold)).padding(.horizontal, 7).padding(.vertical, 3)
-                    .background(Theme.bordo, in: RoundedRectangle(cornerRadius: 8)).foregroundStyle(.white)
+                Text(Loc.s("ŞİMDİ")).font(.system(size: 10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2)
+                    .background(Theme.bordo, in: Capsule()).foregroundStyle(.white)
             } else if isNext {
                 let left = moment.nextDate.timeIntervalSince(now)
                 Text(left > 0 ? Fmt.inRelative(left) : Loc.s("vakit girdi"))
-                    .font(.caption2.weight(.semibold)).padding(.horizontal, 7).padding(.vertical, 3)
-                    .background(Theme.softGold, in: RoundedRectangle(cornerRadius: 8)).foregroundStyle(Theme.goldInk)
+                    .font(.system(size: 10, weight: .semibold)).padding(.horizontal, 6).padding(.vertical, 2)
+                    .background(Theme.softGold, in: Capsule()).foregroundStyle(Theme.goldInk)
             }
-            Spacer()
-            Text(Fmt.time(start)).font(.system(.body, design: .rounded).weight(.bold)).monospacedDigit().foregroundStyle(Theme.text)
+            Spacer(minLength: 4)
+            Text(Fmt.time(start)).font(.system(.callout, design: .rounded).weight(.bold)).monospacedDigit().foregroundStyle(Theme.text)
             Button {
                 var n = state.notif
                 var s = n.setting(kind)
@@ -193,15 +201,15 @@ private struct TimesList: View {
                 n.perPrayer[kind.rawValue] = s
                 state.notif = n
             } label: {
-                Image(systemName: notifOn ? "bell.fill" : "bell.slash")
+                Image(systemName: notifOn ? "bell.fill" : "bell.slash").font(.footnote)
                     .foregroundStyle(notifOn ? Theme.accent : Theme.muted)
-                    .frame(width: 36, height: 36)
+                    .frame(width: 32, height: 32)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Loc.f("%@ bildirimi %@", kind.name, Loc.s(notifOn ? "açık" : "kapalı")))
         }
-        .padding(.leading, 8).frame(minHeight: 50)
-        .opacity(passed ? 0.55 : 1)
-        .background(isNow ? Theme.soft : Color.clear, in: RoundedRectangle(cornerRadius: 16))
+        .padding(.leading, 10).frame(height: 40)
+        .opacity(passed ? 0.5 : 1)
+        .background(isNow ? Theme.soft : Color.clear, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
