@@ -14,12 +14,12 @@
         },
         {
           "description": "Optional support for the app's development",
-          "displayName": "Small Support",
+          "displayName": "Small Tip",
           "locale": "en_US"
         },
         {
           "description": "Freiwillige Unterstützung der App-Entwicklung",
-          "displayName": "Kleine Unterstützung",
+          "displayName": "Kleines Trinkgeld",
           "locale": "de"
         }
       ],
@@ -39,12 +39,12 @@
         },
         {
           "description": "Optional support for the app's development",
-          "displayName": "Medium Support",
+          "displayName": "Medium Tip",
           "locale": "en_US"
         },
         {
           "description": "Freiwillige Unterstützung der App-Entwicklung",
-          "displayName": "Mittlere Unterstützung",
+          "displayName": "Mittleres Trinkgeld",
           "locale": "de"
         }
       ],
@@ -64,12 +64,12 @@
         },
         {
           "description": "Optional support for the app's development",
-          "displayName": "Super Support",
+          "displayName": "Super Tip",
           "locale": "en_US"
         },
         {
           "description": "Freiwillige Unterstützung der App-Entwicklung",
-          "displayName": "Super-Unterstützung",
+          "displayName": "Großes Trinkgeld",
           "locale": "de"
         }
       ],

@@ -22,7 +22,7 @@ DSA trader belgeleri gönderildi (incelemede).
 - Ana ekran: logo kaldırıldı, konum tam genişlikte; bugünün vakitleri kompakt liste
 - Namaz Takibi: vakit girince daireye dokunarak işaretleme, bugün X/5, son 7 gün, seri (cihazda saklanır)
 - Kıble kadranı koyu modda bordo; ayar ekranları uygulama renklerinde; açılış hızlandırıldı (vakit önbelleği)
-- Yayın öncesi: App Store Connect'te bağış ürünlerinin adları da güncellenecek
+- Yayın öncesi: App Store Connect'te bağış ürünlerinin adları güncellenecek (TR Küçük/Orta/Süper Destek, EN Small/Medium/Super Tip, DE Kleines/Mittleres/Großes Trinkgeld)
 
 ## Sonraki sürümler
 - **iPhone Duo uyumu**

@@ -10364,7 +10364,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Everything in the app is free. Support is entirely optional and doesn't unlock anything."
+            "value": "Everything in the app is free. Tips are entirely optional and don't unlock anything."
           }
         },
         "de": {
@@ -10778,13 +10778,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "SUPPORT"
+            "value": "SUPPORT THE DEVELOPER"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "UNTERSTÜTZUNG"
+            "value": "ENTWICKLER UNTERSTÜTZEN"
           }
         }
       }
@@ -10916,13 +10916,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Small Support"
+            "value": "Small Tip"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kleine Unterstützung"
+            "value": "Kleines Trinkgeld"
           }
         }
       }
@@ -10939,13 +10939,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Super Support"
+            "value": "Super Tip"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Super-Unterstützung"
+            "value": "Großes Trinkgeld"
           }
         }
       }
@@ -10962,13 +10962,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Medium Support"
+            "value": "Medium Tip"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mittlere Unterstützung"
+            "value": "Mittleres Trinkgeld"
           }
         }
       }
