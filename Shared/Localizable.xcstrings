@@ -261,13 +261,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuma namazı"
+            "value": "Cuma Namazı"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Friday prayer"
+            "value": "Friday Prayer"
           }
         },
         "de": {
@@ -284,13 +284,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuma günü öğleden 45 dk önce"
+            "value": "Cuma Günü Öğleden 45 dk Önce"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "45 min before Dhuhr on Fridays"
+            "value": "45 min Before Dhuhr on Fridays"
           }
         },
         "de": {
@@ -330,13 +330,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İmsaktan 45 dk önce uyandırır"
+            "value": "İmsaktan 45 dk Önce Uyandırır"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wakes you 45 min before Fajr"
+            "value": "Wakes You 45 min Before Fajr"
           }
         },
         "de": {
@@ -376,13 +376,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Akşam vaktinde iftar bildirimi"
+            "value": "Akşam Vaktinde İftar Bildirimi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iftar alert at Maghrib"
+            "value": "Iftar Alert at Maghrib"
           }
         },
         "de": {
@@ -399,13 +399,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kandiller ve dini günler"
+            "value": "Kandiller ve Dini Günler"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Holy nights & Islamic holidays"
+            "value": "Holy Nights & Islamic Holidays"
           }
         },
         "de": {
@@ -422,7 +422,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir gün önce ve günün sabahı"
+            "value": "Bir Gün Önce ve Günün Sabahı"
           }
         },
         "en": {
@@ -445,13 +445,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kerahat vakitleri"
+            "value": "Kerahat Vakitleri"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Makruh times"
+            "value": "Makruh Times"
           }
         },
         "de": {
@@ -468,13 +468,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Namaz kılınması mekruh vakitlerde uyarı"
+            "value": "Namaz Kılınması Mekruh Vakitlerde Uyarı"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alerts you when praying is disliked"
+            "value": "Alerts You When Praying Is Disliked"
           }
         },
         "de": {
@@ -491,13 +491,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sessiz saatler"
+            "value": "Sessiz Saatler"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quiet hours"
+            "value": "Quiet Hours"
           }
         },
         "de": {
@@ -514,13 +514,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bildirimde kalan süre"
+            "value": "Bildirimde Kalan Süre"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time left in notification"
+            "value": "Time Left in Notification"
           }
         },
         "de": {
@@ -560,13 +560,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sessiz modda titreşim"
+            "value": "Sessiz Modda Titreşim"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vibrate in silent mode"
+            "value": "Vibrate in Silent Mode"
           }
         },
         "de": {
@@ -583,7 +583,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telefon sessizdeyken yalnızca titreşir"
+            "value": "Telefon Sessizdeyken Yalnızca Titreşir"
           }
         },
         "en": {
@@ -652,13 +652,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kısa ezan"
+            "value": "Kısa Ezan"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Short adhan"
+            "value": "Short Adhan"
           }
         },
         "de": {
@@ -859,7 +859,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vakitler bulunduğun yere göre güncellenir"
+            "value": "Vakitler Bulunduğun Yere Göre Güncellenir"
           }
         },
         "en": {
@@ -882,13 +882,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuma, sahur, iftar, kandiller"
+            "value": "Cuma, Sahur, İftar, Kandiller"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Friday prayer, suhoor, iftar, holy nights"
+            "value": "Friday Prayer, Suhoor, Iftar, Holy Nights"
           }
         },
         "de": {
@@ -905,13 +905,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Önizleme · telefonun yönü"
+            "value": "Önizleme · Telefonun Yönü"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preview · phone heading"
+            "value": "Preview · Phone Heading"
           }
         },
         "de": {
@@ -928,13 +928,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öğle vakti devam ediyor"
+            "value": "Öğle Vakti Devam Ediyor"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dhuhr time is in progress"
+            "value": "Dhuhr Time Is in Progress"
           }
         },
         "de": {
@@ -951,13 +951,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sıradaki vakte kalan süre"
+            "value": "Sıradaki Vakte Kalan Süre"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time left until the next prayer"
+            "value": "Time Left Until the Next Prayer"
           }
         },
         "de": {
@@ -974,7 +974,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kilit ekranında geri sayım"
+            "value": "Kilit Ekranında Geri Sayım"
           }
         },
         "en": {
@@ -997,13 +997,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kilit ekranı önizlemesi"
+            "value": "Kilit Ekranı Önizlemesi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lock Screen preview"
+            "value": "Lock Screen Preview"
           }
         },
         "de": {
@@ -1020,7 +1020,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dynamic Island'da göster"
+            "value": "Dynamic Island'da Göster"
           }
         },
         "en": {
@@ -1043,7 +1043,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ana ekrana widget ekle"
+            "value": "Ana Ekrana Widget Ekle"
           }
         },
         "en": {
@@ -1066,13 +1066,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vakit bazlı bildirimler"
+            "value": "Vakit Bazlı Bildirimler"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notifications per prayer"
+            "value": "Notifications Per Prayer"
           }
         },
         "de": {
@@ -1089,13 +1089,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vakitten önce hatırlat"
+            "value": "Vakitten Önce Hatırlat"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remind me before"
+            "value": "Remind Me Before"
           }
         },
         "de": {
@@ -1112,13 +1112,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vakit çıkmadan uyar"
+            "value": "Vakit Çıkmadan Uyar"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Warn me before it ends"
+            "value": "Warn Me Before It Ends"
           }
         },
         "de": {
@@ -1158,13 +1158,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Özel hatırlatmalar"
+            "value": "Özel Hatırlatmalar"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Special reminders"
+            "value": "Special Reminders"
           }
         },
         "de": {
@@ -1181,13 +1181,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vakit bildirimleri"
+            "value": "Vakit Bildirimleri"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prayer notifications"
+            "value": "Prayer Notifications"
           }
         },
         "de": {
@@ -1204,13 +1204,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hesaplama yöntemi"
+            "value": "Hesaplama Yöntemi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calculation method"
+            "value": "Calculation Method"
           }
         },
         "de": {
@@ -1227,13 +1227,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bugünün vakitleri"
+            "value": "Bugünün Vakitleri"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today's prayer times"
+            "value": "Today's Prayer Times"
           }
         },
         "de": {
@@ -1250,13 +1250,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kuzeyden, saat yönünde"
+            "value": "Kuzeyden, Saat Yönünde"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "From north, clockwise"
+            "value": "From North, Clockwise"
           }
         },
         "de": {
@@ -1273,7 +1273,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kâbe'ye uzaklık"
+            "value": "Kâbe'ye Uzaklık"
           }
         },
         "en": {
@@ -1296,13 +1296,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Takvim görünümü"
+            "value": "Takvim Görünümü"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calendar view"
+            "value": "Calendar View"
           }
         },
         "de": {
@@ -1319,13 +1319,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uygulama dili"
+            "value": "Uygulama Dili"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "App language"
+            "value": "App Language"
           }
         },
         "de": {
@@ -1342,13 +1342,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otomatik konum"
+            "value": "Otomatik Konum"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatic location"
+            "value": "Automatic Location"
           }
         },
         "de": {
@@ -1365,13 +1365,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manuel konum"
+            "value": "Manuel Konum"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manual location"
+            "value": "Manual Location"
           }
         },
         "de": {
@@ -1388,13 +1388,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sıradaki vakit"
+            "value": "Sıradaki Vakit"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next prayer"
+            "value": "Next Prayer"
           }
         },
         "de": {
@@ -1411,13 +1411,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şu anki vakit"
+            "value": "Şu Anki Vakit"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current prayer"
+            "value": "Current Prayer"
           }
         },
         "de": {
@@ -1434,13 +1434,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kıble açısı"
+            "value": "Kıble Açısı"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Qibla angle"
+            "value": "Qibla Angle"
           }
         },
         "de": {
@@ -1457,13 +1457,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kuş uçuşu"
+            "value": "Kuş Uçuşu"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "As the crow flies"
+            "value": "As the Crow Flies"
           }
         },
         "de": {
@@ -1848,13 +1848,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ana menü"
+            "value": "Ana Menü"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Main menu"
+            "value": "Main Menu"
           }
         },
         "de": {
@@ -2216,13 +2216,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kıble yönündesiniz"
+            "value": "Kıble Yönündesiniz"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You are facing the Qibla"
+            "value": "You Are Facing the Qibla"
           }
         },
         "de": {
@@ -2308,13 +2308,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test bildirimi gönder"
+            "value": "Test Bildirimi Gönder"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Send test notification"
+            "value": "Send Test Notification"
           }
         },
         "de": {
@@ -2331,13 +2331,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test bildirimi gönderildi ✓"
+            "value": "Test Bildirimi Gönderildi ✓"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test notification sent ✓"
+            "value": "Test Notification Sent ✓"
           }
         },
         "de": {
@@ -2377,13 +2377,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gizlilik politikası"
+            "value": "Gizlilik Politikası"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy policy"
+            "value": "Privacy Policy"
           }
         },
         "de": {
@@ -2406,7 +2406,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Legal notice (Impressum)"
+            "value": "Legal Notice (Impressum)"
           }
         },
         "de": {
@@ -2423,13 +2423,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bize ulaşın"
+            "value": "Bize Ulaşın"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Contact us"
+            "value": "Contact Us"
           }
         },
         "de": {
@@ -2446,13 +2446,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otomatik konum kapalıyken kullanılır"
+            "value": "Otomatik Konum Kapalıyken Kullanılır"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Used when automatic location is off"
+            "value": "Used When Automatic Location Is Off"
           }
         },
         "de": {
@@ -2469,13 +2469,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şu an bu konum kullanılıyor"
+            "value": "Şu An Bu Konum Kullanılıyor"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This location is currently in use"
+            "value": "This Location Is Currently in Use"
           }
         },
         "de": {
@@ -2492,13 +2492,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İmsak'a kalan"
+            "value": "İmsak'a Kalan"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time until Fajr"
+            "value": "Time Until Fajr"
           }
         },
         "de": {
@@ -2515,13 +2515,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Güneş'e kalan"
+            "value": "Güneş'e Kalan"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time until sunrise"
+            "value": "Time Until Sunrise"
           }
         },
         "de": {
@@ -2538,13 +2538,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öğle'ye kalan"
+            "value": "Öğle'ye Kalan"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time until Dhuhr"
+            "value": "Time Until Dhuhr"
           }
         },
         "de": {
@@ -2561,13 +2561,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İkindi'ye kalan"
+            "value": "İkindi'ye Kalan"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time until Asr"
+            "value": "Time Until Asr"
           }
         },
         "de": {
@@ -2584,13 +2584,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Akşam'a kalan"
+            "value": "Akşam'a Kalan"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time until Maghrib"
+            "value": "Time Until Maghrib"
           }
         },
         "de": {
@@ -2607,13 +2607,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yatsı'ya kalan"
+            "value": "Yatsı'ya Kalan"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time until Isha"
+            "value": "Time Until Isha"
           }
         },
         "de": {
@@ -2653,13 +2653,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Namaz Vakti'nin tüm özellikleri"
+            "value": "Namaz Vakti'nin Tüm Özellikleri"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All Namaz Vakti features"
+            "value": "All Namaz Vakti Features"
           }
         },
         "de": {
@@ -2676,13 +2676,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Namaz takibi"
+            "value": "Namaz Takibi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prayer tracker"
+            "value": "Prayer Tracker"
           }
         },
         "de": {
@@ -2705,7 +2705,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dhikr counter"
+            "value": "Dhikr Counter"
           }
         },
         "de": {
@@ -2722,13 +2722,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yakındaki camiler"
+            "value": "Yakındaki Camiler"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nearby mosques"
+            "value": "Nearby Mosques"
           }
         },
         "de": {
@@ -2745,13 +2745,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seyahat modu"
+            "value": "Seyahat Modu"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Travel mode"
+            "value": "Travel Mode"
           }
         },
         "de": {
@@ -2768,7 +2768,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Siri ve kısayollar"
+            "value": "Siri ve Kısayollar"
           }
         },
         "en": {
@@ -2814,13 +2814,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Harita ve yol tarifi"
+            "value": "Harita ve Yol Tarifi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Map and directions"
+            "value": "Map and Directions"
           }
         },
         "de": {
@@ -2837,13 +2837,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tesbih sayacı ve tesbihat"
+            "value": "Tesbih Sayacı ve Tesbihat"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tasbih counter and tasbihat"
+            "value": "Tasbih Counter and Tasbihat"
           }
         },
         "de": {
@@ -2883,13 +2883,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İmsakiye, sahur ve iftar, oruç takibi"
+            "value": "İmsakiye, Sahur ve İftar, Oruç Takibi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Imsakiye, suhoor & iftar, fasting tracker"
+            "value": "Imsakiye, Suhoor & Iftar, Fasting Tracker"
           }
         },
         "de": {
@@ -2906,13 +2906,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saat ekranında sıradaki vakit"
+            "value": "Saat Ekranında Sıradaki Vakit"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next prayer on your watch face"
+            "value": "Next Prayer on Your Watch Face"
           }
         },
         "de": {
@@ -2998,13 +2998,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "bu hafta"
+            "value": "Bu Hafta"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "this week"
+            "value": "This Week"
           }
         },
         "de": {
@@ -3067,13 +3067,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vitir (vacip)"
+            "value": "Vitir (Vacip)"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Witr (wajib)"
+            "value": "Witr (Wajib)"
           }
         },
         "de": {
@@ -3113,13 +3113,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Henüz işaretlenmedi"
+            "value": "Henüz İşaretlenmedi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not marked yet"
+            "value": "Not Marked Yet"
           }
         },
         "de": {
@@ -3136,13 +3136,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vakti henüz girmedi"
+            "value": "Vakti Henüz Girmedi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not yet due"
+            "value": "Not Yet Due"
           }
         },
         "de": {
@@ -3320,13 +3320,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kılman gereken toplam kaza"
+            "value": "Kılman Gereken Toplam Kaza"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total prayers to make up"
+            "value": "Total Prayers to Make Up"
           }
         },
         "de": {
@@ -3435,13 +3435,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İftara kalan"
+            "value": "İftara Kalan"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time until iftar"
+            "value": "Time Until Iftar"
           }
         },
         "de": {
@@ -3458,13 +3458,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yarın sahur bitişi"
+            "value": "Yarın Sahur Bitişi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suhoor ends tomorrow"
+            "value": "Suhoor Ends Tomorrow"
           }
         },
         "de": {
@@ -3481,13 +3481,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bugün iftar"
+            "value": "Bugün İftar"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iftar today"
+            "value": "Iftar Today"
           }
         },
         "de": {
@@ -3550,13 +3550,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kazaya kaldı"
+            "value": "Kazaya Kaldı"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To make up"
+            "value": "To Make Up"
           }
         },
         "de": {
@@ -3573,7 +3573,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Henüz gelmedi"
+            "value": "Henüz Gelmedi"
           }
         },
         "en": {
@@ -3619,13 +3619,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Güne dokunarak değiştir"
+            "value": "Güne Dokunarak Değiştir"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap a day to change it"
+            "value": "Tap a Day to Change It"
           }
         },
         "de": {
@@ -3665,13 +3665,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ramazan modu"
+            "value": "Ramazan Modu"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ramadan mode"
+            "value": "Ramadan Mode"
           }
         },
         "de": {
@@ -3688,13 +3688,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ramazan başlayınca otomatik açılır"
+            "value": "Ramazan Başlayınca Otomatik Açılır"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turns on automatically when Ramadan begins"
+            "value": "Turns on Automatically When Ramadan Begins"
           }
         },
         "de": {
@@ -3711,13 +3711,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sahur hatırlatması"
+            "value": "Sahur Hatırlatması"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suhoor reminder"
+            "value": "Suhoor Reminder"
           }
         },
         "de": {
@@ -3734,13 +3734,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İftar bildirimi"
+            "value": "İftar Bildirimi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iftar alert"
+            "value": "Iftar Alert"
           }
         },
         "de": {
@@ -3757,13 +3757,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Akşam vaktinde, ezan sesiyle"
+            "value": "Akşam Vaktinde, Ezan Sesiyle"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At Maghrib, with the adhan"
+            "value": "At Maghrib, with the Adhan"
           }
         },
         "de": {
@@ -3849,13 +3849,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İlk oruç"
+            "value": "İlk Oruç"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "First fast"
+            "value": "First Fast"
           }
         },
         "de": {
@@ -3872,13 +3872,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kadir Gecesi (akşam)"
+            "value": "Kadir Gecesi (Akşam)"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Laylat al-Qadr (evening)"
+            "value": "Laylat Al-Qadr (Evening)"
           }
         },
         "de": {
@@ -3941,13 +3941,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bugün oruçluyum ✓"
+            "value": "Bugün Oruçluyum ✓"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fasting today ✓"
+            "value": "Fasting Today ✓"
           }
         },
         "de": {
@@ -3964,13 +3964,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bugün oruç tutuyorum olarak işaretle"
+            "value": "Bugün Oruç Tutuyorum Olarak İşaretle"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mark today as a fasting day"
+            "value": "Mark Today As a Fasting Day"
           }
         },
         "de": {
@@ -3987,13 +3987,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sahur bitişi (İmsak)"
+            "value": "Sahur Bitişi (İmsak)"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suhoor ends (Fajr)"
+            "value": "Suhoor Ends (Fajr)"
           }
         },
         "de": {
@@ -4125,13 +4125,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "serbest sayım"
+            "value": "Serbest Sayım"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "free count"
+            "value": "Free Count"
           }
         },
         "de": {
@@ -4171,7 +4171,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geri al"
+            "value": "Geri Al"
           }
         },
         "en": {
@@ -4292,7 +4292,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Glory be to Allah"
+            "value": "Glory Be to Allah"
           }
         },
         "de": {
@@ -4309,13 +4309,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hamd yalnızca Allah'a mahsustur"
+            "value": "Hamd Yalnızca Allah'a Mahsustur"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All praise is due to Allah"
+            "value": "All Praise Is Due to Allah"
           }
         },
         "de": {
@@ -4332,13 +4332,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allah en büyüktür"
+            "value": "Allah En Büyüktür"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allah is the Greatest"
+            "value": "Allah Is the Greatest"
           }
         },
         "de": {
@@ -4355,13 +4355,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bakara Suresi, 255. ayet"
+            "value": "Bakara Suresi, 255. Ayet"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Surah Al-Baqarah, verse 255"
+            "value": "Surah Al-Baqarah, Verse 255"
           }
         },
         "de": {
@@ -4378,7 +4378,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ellerini açarak dilediğin gibi dua et"
+            "value": "Ellerini Açarak Dilediğin Gibi Dua Et"
           }
         },
         "en": {
@@ -4447,7 +4447,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vakitler ekranının altında günün ayeti"
+            "value": "Vakitler Ekranının Altında Günün Ayeti"
           }
         },
         "en": {
@@ -4470,13 +4470,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widget olarak ekle"
+            "value": "Widget Olarak Ekle"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add as a widget"
+            "value": "Add As a Widget"
           }
         },
         "de": {
@@ -4539,13 +4539,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kadınlar bölümü"
+            "value": "Kadınlar Bölümü"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Women's section"
+            "value": "Women's Section"
           }
         },
         "de": {
@@ -4585,7 +4585,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yol tarifi"
+            "value": "Yol Tarifi"
           }
         },
         "en": {
@@ -4769,13 +4769,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şu anki konum"
+            "value": "Şu Anki Konum"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current location"
+            "value": "Current Location"
           }
         },
         "de": {
@@ -4838,13 +4838,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şehir değişince bildir"
+            "value": "Şehir Değişince Bildir"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notify me when my city changes"
+            "value": "Notify Me When My City Changes"
           }
         },
         "de": {
@@ -4861,7 +4861,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yeni şehrin vakitleriyle kısa bir bildirim"
+            "value": "Yeni Şehrin Vakitleriyle Kısa Bir Bildirim"
           }
         },
         "en": {
@@ -4907,13 +4907,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seferîlik hatırlatması"
+            "value": "Seferîlik Hatırlatması"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Traveller (safar) note"
+            "value": "Traveller (Safar) Note"
           }
         },
         "de": {
@@ -4999,7 +4999,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uygulamayı açmadan sesle sor"
+            "value": "Uygulamayı Açmadan Sesle Sor"
           }
         },
         "en": {
@@ -5091,13 +5091,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bugünkü namaz vakitleri"
+            "value": "Bugünkü Namaz Vakitleri"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today's prayer times"
+            "value": "Today's Prayer Times"
           }
         },
         "de": {
@@ -5160,13 +5160,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zikirmatiği aç"
+            "value": "Zikirmatiği Aç"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open the dhikr counter"
+            "value": "Open the Dhikr Counter"
           }
         },
         "de": {
@@ -5229,7 +5229,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Siri önerilerinde göster"
+            "value": "Siri Önerilerinde Göster"
           }
         },
         "en": {
@@ -5252,7 +5252,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vakit yaklaşınca Spotlight'ta öneri"
+            "value": "Vakit Yaklaşınca Spotlight'ta Öneri"
           }
         },
         "en": {
@@ -5275,13 +5275,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kısayollar uygulamasında aç"
+            "value": "Kısayollar Uygulamasında Aç"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open in the Shortcuts app"
+            "value": "Open in the Shortcuts App"
           }
         },
         "de": {
@@ -5390,13 +5390,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sahur bitişi"
+            "value": "Sahur Bitişi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suhoor ends"
+            "value": "Suhoor Ends"
           }
         },
         "de": {
@@ -5528,7 +5528,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "“Kıldım” işaretlediysen gelmez"
+            "value": "“Kıldım” İşaretlediysen Gelmez"
           }
         },
         "en": {
@@ -5574,13 +5574,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "vakit girdi"
+            "value": "Vakit Girdi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "now"
+            "value": "Now"
           }
         },
         "de": {
@@ -5833,7 +5833,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silent 23:00 – 04:30 (except Fajr)"
+            "value": "Silent 23:00 – 04:30 (Except Fajr)"
           }
         },
         "de": {
@@ -5925,7 +5925,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Praying is disliked until Maghrib"
+            "value": "Praying Is Disliked Until Maghrib"
           }
         },
         "de": {
@@ -5988,7 +5988,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Altı vakit küçük bir karede"
+            "value": "Altı Vakit Küçük Bir Karede"
           }
         },
         "en": {
@@ -6155,7 +6155,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Laylat al-Bara'ah"
+            "value": "Laylat Al-Bara'ah"
           }
         },
         "de": {
@@ -6178,7 +6178,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mawlid an-Nabi"
+            "value": "Mawlid An-Nabi"
           }
         },
         "de": {
@@ -6201,7 +6201,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Laylat al-Mi'raj"
+            "value": "Laylat Al-Mi'raj"
           }
         },
         "de": {
@@ -6224,7 +6224,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Laylat al-Qadr"
+            "value": "Laylat Al-Qadr"
           }
         },
         "de": {
@@ -6247,7 +6247,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eid al-Fitr"
+            "value": "Eid Al-Fitr"
           }
         },
         "de": {
@@ -6270,7 +6270,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eid al-Adha"
+            "value": "Eid Al-Adha"
           }
         },
         "de": {
@@ -6287,13 +6287,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hayırlı geceler"
+            "value": "Hayırlı Geceler"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "May this night be blessed"
+            "value": "May This Night Be Blessed"
           }
         },
         "de": {
@@ -6333,7 +6333,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bildirimler ses çalmaz, yalnızca titreşir"
+            "value": "Bildirimler Ses Çalmaz, Yalnızca Titreşir"
           }
         },
         "en": {
@@ -6356,13 +6356,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bildirimlere izin ver"
+            "value": "Bildirimlere İzin Ver"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow notifications"
+            "value": "Allow Notifications"
           }
         },
         "de": {
@@ -6379,13 +6379,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir gün önce akşam vaktinde"
+            "value": "Bir Gün Önce Akşam Vaktinde"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At Maghrib the evening before"
+            "value": "At Maghrib the Evening Before"
           }
         },
         "de": {
@@ -6402,13 +6402,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bugün kılınan vakitler ve serin"
+            "value": "Bugün Kılınan Vakitler ve Serin"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today's prayers and your streak"
+            "value": "Today's Prayers and Your Streak"
           }
         },
         "de": {
@@ -6425,13 +6425,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bulunduğum konumu kullan"
+            "value": "Bulunduğum Konumu Kullan"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use my current location"
+            "value": "Use My Current Location"
           }
         },
         "de": {
@@ -6471,13 +6471,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diyanet hesaplaması"
+            "value": "Diyanet Hesaplaması"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diyanet method"
+            "value": "Diyanet Method"
           }
         },
         "de": {
@@ -6540,13 +6540,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dünkü namazlar"
+            "value": "Dünkü Namazlar"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yesterday's prayers"
+            "value": "Yesterday's Prayers"
           }
         },
         "de": {
@@ -6586,13 +6586,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Güneş doğduktan sonraki yaklaşık 45 dakika"
+            "value": "Güneş Doğduktan Sonraki Yaklaşık 45 Dakika"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "About 45 minutes after sunrise"
+            "value": "About 45 Minutes After Sunrise"
           }
         },
         "de": {
@@ -6609,13 +6609,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Günün ayeti"
+            "value": "Günün Ayeti"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verse of the day"
+            "value": "Verse of the Day"
           }
         },
         "de": {
@@ -6632,13 +6632,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Günün vakitleri"
+            "value": "Günün Vakitleri"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today's times"
+            "value": "Today's Times"
           }
         },
         "de": {
@@ -6655,13 +6655,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hepsini kıldım"
+            "value": "Hepsini Kıldım"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I prayed them all"
+            "value": "I Prayed Them All"
           }
         },
         "de": {
@@ -6678,13 +6678,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaza listesine ekle"
+            "value": "Kaza Listesine Ekle"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add to qada list"
+            "value": "Add to Qada List"
           }
         },
         "de": {
@@ -6701,13 +6701,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kerahat vakti"
+            "value": "Kerahat Vakti"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Makruh time"
+            "value": "Makruh Time"
           }
         },
         "de": {
@@ -6747,13 +6747,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konuma izin ver"
+            "value": "Konuma İzin Ver"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow location"
+            "value": "Allow Location"
           }
         },
         "de": {
@@ -6885,13 +6885,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otomatik konum açık"
+            "value": "Otomatik Konum Açık"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatic location on"
+            "value": "Automatic Location on"
           }
         },
         "de": {
@@ -6908,13 +6908,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pusula bekleniyor…"
+            "value": "Pusula Bekleniyor…"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting for compass…"
+            "value": "Waiting for Compass…"
           }
         },
         "de": {
@@ -7023,13 +7023,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ramazan'a kalan"
+            "value": "Ramazan'a Kalan"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time until Ramadan"
+            "value": "Time Until Ramadan"
           }
         },
         "de": {
@@ -7115,13 +7115,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sahura kalan"
+            "value": "Sahura Kalan"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time until suhoor"
+            "value": "Time Until Suhoor"
           }
         },
         "de": {
@@ -7138,13 +7138,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saymak için dokun"
+            "value": "Saymak İçin Dokun"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap to count"
+            "value": "Tap to Count"
           }
         },
         "de": {
@@ -7276,13 +7276,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Önceki ay"
+            "value": "Önceki Ay"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous month"
+            "value": "Previous Month"
           }
         },
         "de": {
@@ -7299,13 +7299,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sonraki ay"
+            "value": "Sonraki Ay"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next month"
+            "value": "Next Month"
           }
         },
         "de": {
@@ -7322,13 +7322,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Önceki hafta"
+            "value": "Önceki Hafta"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous week"
+            "value": "Previous Week"
           }
         },
         "de": {
@@ -7345,13 +7345,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sonraki hafta"
+            "value": "Sonraki Hafta"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next week"
+            "value": "Next Week"
           }
         },
         "de": {
@@ -7368,13 +7368,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test bildirimi"
+            "value": "Test Bildirimi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Test notification"
+            "value": "Test Notification"
           }
         },
         "de": {
@@ -7621,13 +7621,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "açık"
+            "value": "Açık"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "on"
+            "value": "On"
           }
         },
         "de": {
@@ -7644,13 +7644,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "kapalı"
+            "value": "Kapalı"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "off"
+            "value": "Off"
           }
         },
         "de": {
@@ -7667,13 +7667,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "kesintisiz seri"
+            "value": "Kesintisiz Seri"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "current streak"
+            "value": "Current Streak"
           }
         },
         "de": {
@@ -7690,7 +7690,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "· “Kıldım” işaretlediysen gelmez"
+            "value": "· “Kıldım” İşaretlediysen Gelmez"
           }
         },
         "en": {
@@ -7828,13 +7828,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şehir ara"
+            "value": "Şehir Ara"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search city"
+            "value": "Search City"
           }
         },
         "de": {
@@ -7851,13 +7851,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şimdi değil"
+            "value": "Şimdi Değil"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not now"
+            "value": "Not Now"
           }
         },
         "de": {
@@ -7874,7 +7874,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şu an"
+            "value": "Şu An"
           }
         },
         "en": {
@@ -7897,13 +7897,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "dk"
+            "value": "Dk"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "min"
+            "value": "Min"
           }
         },
         "de": {
@@ -7920,13 +7920,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "dakika"
+            "value": "Dakika"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "minutes"
+            "value": "Minutes"
           }
         },
         "de": {
@@ -7943,13 +7943,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "“Akşam ezanı ne zaman?”"
+            "value": "“Akşam Ezanı Ne Zaman?”"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "“When is the Maghrib adhan?”"
+            "value": "“When Is the Maghrib Adhan?”"
           }
         },
         "de": {
@@ -8133,7 +8133,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Umm al-Qura (Makkah)"
+            "value": "Umm Al-Qura (Makkah)"
           }
         },
         "de": {
@@ -8311,13 +8311,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Türkiye ve Avrupa'daki Türk camileri"
+            "value": "Türkiye ve Avrupa'daki Türk Camileri"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turkey and Turkish mosques in Europe"
+            "value": "Turkey and Turkish Mosques in Europe"
           }
         },
         "de": {
@@ -8334,7 +8334,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avrupa, Uzak Doğu, Amerika'nın bir kısmı"
+            "value": "Avrupa, Uzak Doğu, Amerika'nın Bir Kısmı"
           }
         },
         "en": {
@@ -8518,13 +8518,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İran ve bazı Şii toplulukları"
+            "value": "İran ve Bazı Şii Toplulukları"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Iran and some Shia communities"
+            "value": "Iran and Some Shia Communities"
           }
         },
         "de": {
@@ -8541,13 +8541,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Standart (asr-ı evvel)"
+            "value": "Standart (Asr-ı Evvel)"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Standard (first shadow)"
+            "value": "Standard (First Shadow)"
           }
         },
         "de": {
@@ -8564,13 +8564,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanefi (asr-ı sânî)"
+            "value": "Hanefi (Asr-ı Sânî)"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanafi (double shadow)"
+            "value": "Hanafi (Double Shadow)"
           }
         },
         "de": {
@@ -8633,13 +8633,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İkindi vakti"
+            "value": "İkindi Vakti"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Asr time"
+            "value": "Asr Time"
           }
         },
         "de": {
@@ -8679,13 +8679,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vaktin çıkmasına kalan"
+            "value": "Vaktin Çıkmasına Kalan"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time left in this prayer time"
+            "value": "Time Left in This Prayer Time"
           }
         },
         "de": {
@@ -8748,7 +8748,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "· vakit bitmeden hatırlatır"
+            "value": "· Vakit Bitmeden Hatırlatır"
           }
         },
         "en": {
@@ -8794,13 +8794,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "PDF olarak indir / paylaş"
+            "value": "PDF Olarak İndir / Paylaş"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download / share as PDF"
+            "value": "Download / Share As PDF"
           }
         },
         "de": {
@@ -8886,7 +8886,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "12 saat"
+            "value": "12 Saat"
           }
         },
         "en": {
@@ -8909,7 +8909,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "24 saat"
+            "value": "24 Saat"
           }
         },
         "en": {
@@ -8978,13 +8978,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avrupa genel (MWL)"
+            "value": "Avrupa Genel (MWL)"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Europe general (MWL)"
+            "value": "Europe General (MWL)"
           }
         },
         "de": {
@@ -9047,13 +9047,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Açıya göre"
+            "value": "Açıya Göre"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "By angle"
+            "value": "By Angle"
           }
         },
         "de": {
@@ -9070,7 +9070,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Camimde sabit saatte kılınıyor"
+            "value": "Camimde Sabit Saatte Kılınıyor"
           }
         },
         "en": {
@@ -9093,13 +9093,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Camindeki Cuma saati ve hatırlatma"
+            "value": "Camindeki Cuma Saati ve Hatırlatma"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your mosque's Friday time and reminder"
+            "value": "Your Mosque's Friday Time and Reminder"
           }
         },
         "de": {
@@ -9116,13 +9116,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuma hatırlatması"
+            "value": "Cuma Hatırlatması"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Friday reminder"
+            "value": "Friday Reminder"
           }
         },
         "de": {
@@ -9162,13 +9162,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuma namazı saati"
+            "value": "Cuma Namazı Saati"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Friday prayer time"
+            "value": "Friday Prayer Time"
           }
         },
         "de": {
@@ -9185,13 +9185,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dakika düzeltmesi"
+            "value": "Dakika Düzeltmesi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Minute adjustment"
+            "value": "Minute Adjustment"
           }
         },
         "de": {
@@ -9323,13 +9323,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fransa ve Belçika'daki pek çok cami"
+            "value": "Fransa ve Belçika'daki Pek Çok Cami"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Many mosques in France and Belgium"
+            "value": "Many Mosques in France and Belgium"
           }
         },
         "de": {
@@ -9392,7 +9392,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gece, yöntemin açısına göre bölünür"
+            "value": "Gece, Yöntemin Açısına Göre Bölünür"
           }
         },
         "en": {
@@ -9415,13 +9415,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gecenin yarısı"
+            "value": "Gecenin Yarısı"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Middle of the night"
+            "value": "Middle of the Night"
           }
         },
         "de": {
@@ -9438,13 +9438,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gecenin yedide biri"
+            "value": "Gecenin Yedide Biri"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One seventh of the night"
+            "value": "One Seventh of the Night"
           }
         },
         "de": {
@@ -9507,7 +9507,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hazır ayarlar"
+            "value": "Hazır Ayarlar"
           }
         },
         "en": {
@@ -9553,13 +9553,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hicri takvim"
+            "value": "Hicri Takvim"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hijri calendar"
+            "value": "Hijri Calendar"
           }
         },
         "de": {
@@ -9576,13 +9576,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hicri tarih"
+            "value": "Hicri Tarih"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hijri date"
+            "value": "Hijri Date"
           }
         },
         "de": {
@@ -9622,13 +9622,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kayıtlı konumlar"
+            "value": "Kayıtlı Konumlar"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saved places"
+            "value": "Saved Places"
           }
         },
         "de": {
@@ -9645,13 +9645,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konuma bir ad ver"
+            "value": "Konuma Bir Ad Ver"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Name this place"
+            "value": "Name This Place"
           }
         },
         "de": {
@@ -9760,13 +9760,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saat biçimi"
+            "value": "Saat Biçimi"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time format"
+            "value": "Time Format"
           }
         },
         "de": {
@@ -9783,13 +9783,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Takvim dosyası paylaş (.ics)"
+            "value": "Takvim Dosyası Paylaş (.ics)"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share calendar file (.ics)"
+            "value": "Share Calendar File (.ics)"
           }
         },
         "de": {
@@ -9829,13 +9829,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Takvimden kaldır"
+            "value": "Takvimden Kaldır"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove from calendar"
+            "value": "Remove from Calendar"
           }
         },
         "de": {
@@ -9852,13 +9852,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Takvime ekle"
+            "value": "Takvime Ekle"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add to calendar"
+            "value": "Add to Calendar"
           }
         },
         "de": {
@@ -9898,13 +9898,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Takvimi şimdi güncelle"
+            "value": "Takvimi Şimdi Güncelle"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Update calendar now"
+            "value": "Update Calendar Now"
           }
         },
         "de": {
@@ -9921,13 +9921,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone Takvimi'ne ekle"
+            "value": "İPhone Takvimi'ne Ekle"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add to iPhone Calendar"
+            "value": "Add to IPhone Calendar"
           }
         },
         "de": {
@@ -9944,13 +9944,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vakit ayarları"
+            "value": "Vakit Ayarları"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Time settings"
+            "value": "Time Settings"
           }
         },
         "de": {
@@ -9990,13 +9990,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vakitleri takvime ekle"
+            "value": "Vakitleri Takvime Ekle"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add times to calendar"
+            "value": "Add Times to Calendar"
           }
         },
         "de": {
@@ -10059,13 +10059,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yüksek enlem"
+            "value": "Yüksek Enlem"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "High latitude"
+            "value": "High Latitude"
           }
         },
         "de": {
@@ -10082,13 +10082,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "gün"
+            "value": "Gün"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "days"
+            "value": "Days"
           }
         },
         "de": {
@@ -10105,13 +10105,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone Takvimi, Outlook, Google Takvim"
+            "value": "İPhone Takvimi, Outlook, Google Takvim"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone Calendar, Outlook, Google Calendar"
+            "value": "IPhone Calendar, Outlook, Google Calendar"
           }
         },
         "de": {
@@ -10174,7 +10174,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İngiltere ve İrlanda'daki pek çok cami"
+            "value": "İngiltere ve İrlanda'daki Pek Çok Cami"
           }
         },
         "en": {
@@ -10289,13 +10289,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Camiler aranıyor…"
+            "value": "Camiler Aranıyor…"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Searching for mosques…"
+            "value": "Searching for Mosques…"
           }
         },
         "de": {
@@ -10312,13 +10312,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Haritalar'da yol tarifi açar"
+            "value": "Apple Haritalar'da Yol Tarifi Açar"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens directions in Apple Maps"
+            "value": "Opens Directions in Apple Maps"
           }
         },
         "de": {
@@ -10381,13 +10381,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kahve ısmarla"
+            "value": "Kahve Ismarla"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buy a coffee"
+            "value": "Buy a Coffee"
           }
         },
         "de": {
@@ -10404,13 +10404,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yemek ısmarla"
+            "value": "Yemek Ismarla"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buy a meal"
+            "value": "Buy a Meal"
           }
         },
         "de": {
@@ -10427,13 +10427,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gelişime destek"
+            "value": "Gelişime Destek"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Support new features"
+            "value": "Support New Features"
           }
         },
         "de": {
@@ -10496,13 +10496,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Satın alma tamamlanamadı"
+            "value": "Satın Alma Tamamlanamadı"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The purchase couldn't be completed"
+            "value": "The Purchase Couldn't Be Completed"
           }
         },
         "de": {
@@ -10611,7 +10611,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Altı vakit kilit ekranında"
+            "value": "Altı Vakit Kilit Ekranında"
           }
         },
         "en": {
@@ -10634,7 +10634,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geri sayım"
+            "value": "Geri Sayım"
           }
         },
         "en": {
@@ -10657,13 +10657,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sıradaki vakte kalan dakika"
+            "value": "Sıradaki Vakte Kalan Dakika"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Minutes until the next prayer"
+            "value": "Minutes Until the Next Prayer"
           }
         },
         "de": {
@@ -10680,13 +10680,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hicri tarih, Ramazan'da iftar vakti"
+            "value": "Hicri Tarih, Ramazan'da İftar Vakti"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hijri date, iftar time during Ramadan"
+            "value": "Hijri Date, Iftar Time During Ramadan"
           }
         },
         "de": {
@@ -10726,13 +10726,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pizza ısmarla"
+            "value": "Pizza Ismarla"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buy me a pizza"
+            "value": "Buy Me a Pizza"
           }
         },
         "de": {
@@ -10749,13 +10749,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uygulamayı geliştir"
+            "value": "Uygulamayı Geliştir"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Improve the app"
+            "value": "Improve the App"
           }
         },
         "de": {
@@ -10818,13 +10818,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Şehir veya ülke yaz"
+            "value": "Şehir veya Ülke Yaz"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type a city or country"
+            "value": "Type a City or Country"
           }
         },
         "de": {
@@ -10841,13 +10841,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sonuç bulunamadı"
+            "value": "Sonuç Bulunamadı"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No results"
+            "value": "No Results"
           }
         },
         "de": {
@@ -10864,13 +10864,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "kaldı"
+            "value": "Kaldı"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "left"
+            "value": "Left"
           }
         },
         "de": {
@@ -10900,6 +10900,75 @@
           "stringUnit": {
             "state": "translated",
             "value": "%d%% vergangen"
+          }
+        }
+      }
+    },
+    "Küçük Destek": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Küçük Destek"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small Support"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleine Unterstützung"
+          }
+        }
+      }
+    },
+    "Büyük Destek": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Büyük Destek"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big Support"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Große Unterstützung"
+          }
+        }
+      }
+    },
+    "Süper Destek": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süper Destek"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Super Support"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Super-Unterstützung"
           }
         }
       }

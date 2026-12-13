@@ -9,22 +9,22 @@
       "localizations": [
         {
           "description": "Uygulamanın geliştirilmesine isteğe bağlı destek",
-          "displayName": "Kahve ısmarla",
+          "displayName": "Küçük Destek",
           "locale": "tr"
         },
         {
           "description": "Optional support for the app's development",
-          "displayName": "Buy me a coffee",
+          "displayName": "Small Support",
           "locale": "en_US"
         },
         {
           "description": "Freiwillige Unterstützung der App-Entwicklung",
-          "displayName": "Einen Kaffee spendieren",
+          "displayName": "Kleine Unterstützung",
           "locale": "de"
         }
       ],
       "productID": "com.kadiratilgan.namazvakti.tip.coffee",
-      "referenceName": "Kahve ısmarla",
+      "referenceName": "Küçük Destek",
       "type": "Consumable"
     },
     {
@@ -34,22 +34,22 @@
       "localizations": [
         {
           "description": "Uygulamanın geliştirilmesine isteğe bağlı destek",
-          "displayName": "Pizza ısmarla",
+          "displayName": "Büyük Destek",
           "locale": "tr"
         },
         {
           "description": "Optional support for the app's development",
-          "displayName": "Buy me a pizza",
+          "displayName": "Big Support",
           "locale": "en_US"
         },
         {
           "description": "Freiwillige Unterstützung der App-Entwicklung",
-          "displayName": "Eine Pizza spendieren",
+          "displayName": "Große Unterstützung",
           "locale": "de"
         }
       ],
       "productID": "com.kadiratilgan.namazvakti.tip.meal",
-      "referenceName": "Pizza ısmarla",
+      "referenceName": "Büyük Destek",
       "type": "Consumable"
     },
     {
@@ -59,22 +59,22 @@
       "localizations": [
         {
           "description": "Uygulamanın geliştirilmesine isteğe bağlı destek",
-          "displayName": "Uygulamayı geliştir",
+          "displayName": "Süper Destek",
           "locale": "tr"
         },
         {
           "description": "Optional support for the app's development",
-          "displayName": "Improve the app",
+          "displayName": "Super Support",
           "locale": "en_US"
         },
         {
           "description": "Freiwillige Unterstützung der App-Entwicklung",
-          "displayName": "App weiterentwickeln",
+          "displayName": "Super-Unterstützung",
           "locale": "de"
         }
       ],
       "productID": "com.kadiratilgan.namazvakti.tip.develop",
-      "referenceName": "Uygulamayı geliştir",
+      "referenceName": "Süper Destek",
       "type": "Consumable"
     }
   ],
