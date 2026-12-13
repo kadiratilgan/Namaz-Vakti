@@ -57,17 +57,19 @@ private struct Hero: View {
     }
 
     var body: some View {
-        let left = moment.nextDate.timeIntervalSince(now)
+        let left = max(0, moment.nextDate.timeIntervalSince(now))
         VStack(alignment: .leading, spacing: 12) {
-            // Status row: the current time as a live chip, calculation method on the right.
-            HStack(spacing: 8) {
-                HStack(spacing: 6) {
-                    Circle().fill(light ? Theme.bordo : Theme.gold).frame(width: 7, height: 7)
-                        .overlay(Circle().stroke((light ? Theme.bordo : Theme.gold).opacity(0.35), lineWidth: 4))
-                    Text(Loc.f("%@ vakti", moment.current.name)).font(.footnote.weight(.bold))
+            // 1) Which prayer time we are in now.
+            HStack(alignment: .center) {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(Loc.s("Şu An")).font(.caption.weight(.semibold)).foregroundStyle(label)
+                    Label {
+                        Text(Loc.f("%@ vakti", moment.current.name)).font(.system(size: 22, weight: .bold, design: .rounded))
+                    } icon: {
+                        Image(systemName: moment.current.symbol).font(.system(size: 17, weight: .semibold))
+                            .foregroundStyle(light ? Theme.bordo : Theme.gold)
+                    }
                 }
-                .padding(.horizontal, 10).padding(.vertical, 5)
-                .background(chipFill, in: Capsule())
                 Spacer()
                 Menu {
                     Picker(Loc.s("Hesaplama yöntemi"), selection: $state.calcMethod) {
@@ -85,19 +87,34 @@ private struct Hero: View {
                 .accessibilityLabel(Loc.s("Hesaplama yöntemi"))
             }
 
-            // Big countdown.
+            // 2) How long until the next one, in plain words.
             VStack(alignment: .leading, spacing: 0) {
                 Text(Loc.s(moment.next.untilKey)).font(.subheadline.weight(.medium)).foregroundStyle(label)
-                Text(Fmt.countdown(left))
-                    .font(.system(size: 50, weight: .semibold, design: .rounded)).monospacedDigit()
-                    .tracking(-1)
+                Text(Self.plain(left))
+                    .font(.system(size: 40, weight: .bold, design: .rounded)).monospacedDigit()
                     .foregroundStyle(countdownStyle)
                     .contentTransition(.numericText())
                     .lineLimit(1).minimumScaleFactor(0.6)
             }
 
-            // Next prayer as a pill that fills up as the time runs out.
-            nextPill
+            // 3) A bar from this prayer time to the next, both ends labelled.
+            VStack(spacing: 5) {
+                GeometryReader { g in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(chipFill)
+                        Capsule().fill(LinearGradient(colors: light ? [Color(hex: 0xB5475F), Theme.bordo] : [Theme.gold.opacity(0.6), Theme.gold],
+                                                      startPoint: .leading, endPoint: .trailing))
+                            .frame(width: max(8, g.size.width * moment.progress(at: now)))
+                    }
+                }
+                .frame(height: 8)
+                HStack {
+                    Text(verbatim: "\(moment.current.name) \(Fmt.time(moment.currentStart))")
+                    Spacer()
+                    Text(verbatim: "\(moment.next.name) \(Fmt.time(moment.nextDate))").fontWeight(.bold)
+                }
+                .font(.system(size: 13, weight: .semibold, design: .rounded)).monospacedDigit()
+            }
 
             Text(verbatim: "\(Fmt.longDate(now)) · \(PrayerEngine.hijriString(now))")
                 .font(.caption).foregroundStyle(label).lineLimit(1).minimumScaleFactor(0.8)
@@ -109,36 +126,14 @@ private struct Hero: View {
     }
 
     private var chipFill: AnyShapeStyle {
-        light ? AnyShapeStyle(.white.opacity(0.6)) : AnyShapeStyle(Theme.cream.opacity(0.12))
+        light ? AnyShapeStyle(Theme.bordo.opacity(0.10)) : AnyShapeStyle(Theme.cream.opacity(0.14))
     }
 
-    private var nextPill: some View {
-        let p = moment.progress(at: now)
-        let accent = light ? Theme.bordo : Theme.gold
-        return ZStack(alignment: .leading) {
-            Capsule().fill(chipFill)
-            GeometryReader { g in
-                Capsule()
-                    .fill(LinearGradient(colors: [accent.opacity(0.10), accent.opacity(light ? 0.28 : 0.35)], startPoint: .leading, endPoint: .trailing))
-                    .frame(width: max(48, g.size.width * p))
-            }
-            HStack(spacing: 10) {
-                Image(systemName: moment.next.symbol).font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(light ? Color.white : Color.black)
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(accent))
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(Loc.s("Sıradaki")).font(.system(size: 10, weight: .semibold)).foregroundStyle(label)
-                    Text(moment.next.name).font(.system(size: 16, weight: .bold, design: .rounded))
-                }
-                Spacer()
-                Text(Fmt.time(moment.nextDate)).font(.system(size: 18, weight: .bold, design: .rounded)).monospacedDigit()
-                    .padding(.trailing, 6)
-            }
-            .padding(5)
-        }
-        .frame(height: 42)
-        .clipShape(Capsule())
+    /// "1 sa 20 dk" or "43 dk 12 sn" instead of "00:43:12".
+    static func plain(_ t: TimeInterval) -> String {
+        let s = Int(t.rounded(.down))
+        let h = s / 3600, m = (s % 3600) / 60, sec = s % 60
+        return h > 0 ? Loc.f("%lld sa %lld dk", h, m) : Loc.f("%lld dk %lld sn", m, sec)
     }
 }
 
