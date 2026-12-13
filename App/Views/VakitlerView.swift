@@ -83,14 +83,24 @@ private struct Hero: View {
                 .accessibilityLabel(Loc.s("Hesaplama yöntemi"))
             }
 
-            HStack(spacing: 16) {
-                ring
-                VStack(alignment: .leading, spacing: 6) {
-                    infoBlock(title: Loc.s("Şu anki vakit"), kind: moment.current, time: moment.currentStart, emphasized: true)
-                    Rectangle().fill(light ? Theme.bordo.opacity(0.12) : Theme.cream.opacity(0.18)).frame(height: 1)
-                    infoBlock(title: Loc.s("Sıradaki vakit"), kind: moment.next, time: moment.nextDate, emphasized: false)
+            // Simple layout: what time it is now, how long is left, and a bar from this time to the next.
+            let left = moment.nextDate.timeIntervalSince(now)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(Loc.s(moment.next.untilKey))
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(label)
+                Text(Fmt.countdown(left))
+                    .font(.system(size: 40, weight: .bold, design: .rounded)).monospacedDigit()
+                    .foregroundStyle(countdownStyle)
+                    .contentTransition(.numericText())
+                    .lineLimit(1).minimumScaleFactor(0.6)
+            }
+            VStack(spacing: 6) {
+                bar
+                HStack {
+                    timeTag(moment.current, moment.currentStart, caption: Loc.s("Şimdi"), strong: true)
+                    Spacer()
+                    timeTag(moment.next, moment.nextDate, caption: Loc.s("Sıradaki"), strong: false)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .foregroundStyle(ink)
@@ -99,55 +109,29 @@ private struct Hero: View {
         .accessibilityElement(children: .contain)
     }
 
-    /// Smooth ring that fills from the start of the current time to the next one.
-    /// A glowing dot marks "now"; the times at both ends are written under the ring.
-    private var ring: some View {
-        let progress = max(0.005, moment.progress(at: now))
-        let lit = light ? Theme.bordo : Theme.gold
-        let track = light ? Theme.bordo.opacity(0.10) : Theme.cream.opacity(0.14)
-        let grad = AngularGradient(colors: light ? [Color(hex: 0xB5475F), Theme.bordo] : [Theme.gold.opacity(0.55), Theme.gold],
-                                   center: .center, startAngle: .degrees(0), endAngle: .degrees(360 * progress))
-        return VStack(spacing: 3) {
-            GeometryReader { g in
-                let r = min(g.size.width, g.size.height) / 2
-                ZStack {
-                    Circle().stroke(track, lineWidth: 9)
-                    Circle().trim(from: 0, to: progress)
-                        .stroke(grad, style: StrokeStyle(lineWidth: 9, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-                    Circle().fill(light ? Color.white : Theme.cream)
-                        .frame(width: 6, height: 6)
-                        .shadow(color: lit.opacity(0.8), radius: 4)
-                        .offset(y: -r + 4.5)
-                        .rotationEffect(.degrees(360 * progress))
-                    VStack(spacing: 0) {
-                        Text(Fmt.countdown(moment.nextDate.timeIntervalSince(now)))
-                            .font(.system(size: 21, weight: .bold, design: .rounded)).monospacedDigit()
-                            .foregroundStyle(countdownStyle)
-                            .contentTransition(.numericText())
-                            .lineLimit(1).minimumScaleFactor(0.6)
-                        Text(Loc.s("kaldı")).font(.system(size: 10, weight: .semibold)).foregroundStyle(label)
-                    }
-                    .padding(.horizontal, 13)
-                }
+    private var bar: some View {
+        let p = moment.progress(at: now)
+        return GeometryReader { g in
+            ZStack(alignment: .leading) {
+                Capsule().fill(light ? Theme.bordo.opacity(0.10) : Theme.cream.opacity(0.14))
+                Capsule()
+                    .fill(LinearGradient(colors: light ? [Color(hex: 0xB5475F), Theme.bordo] : [Theme.gold.opacity(0.6), Theme.gold],
+                                         startPoint: .leading, endPoint: .trailing))
+                    .frame(width: max(8, g.size.width * p))
             }
-            .frame(width: 100, height: 100)
-            Text(Loc.f("%%%d geçti", Int((moment.progress(at: now) * 100).rounded())))
-                .font(.caption2.weight(.semibold)).foregroundStyle(label)
         }
+        .frame(height: 8)
     }
 
-    private func infoBlock(title: String, kind: PrayerKind, time: Date, emphasized: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.caption.weight(.medium)).foregroundStyle(label)
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Image(systemName: kind.symbol).font(.system(size: emphasized ? 15 : 12, weight: .semibold))
-                    .foregroundStyle(light ? Theme.bordo : Theme.gold)
-                Text(kind.name).font(.system(size: emphasized ? 23 : 16, weight: .bold, design: .rounded))
-                    .lineLimit(1).minimumScaleFactor(0.7)
+    private func timeTag(_ kind: PrayerKind, _ time: Date, caption: String, strong: Bool) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: kind.symbol).font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(light ? Theme.bordo : Theme.gold)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(caption).font(.system(size: 10, weight: .semibold)).foregroundStyle(label)
+                Text(verbatim: "\(kind.name) \(Fmt.time(time))")
+                    .font(.system(size: 14, weight: strong ? .bold : .semibold, design: .rounded)).monospacedDigit()
             }
-            Text(Fmt.time(time)).font(.system(size: 12, weight: .semibold, design: .rounded)).monospacedDigit()
-                .foregroundStyle(label)
         }
     }
 }
