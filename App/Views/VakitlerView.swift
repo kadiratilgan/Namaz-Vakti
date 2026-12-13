@@ -3,7 +3,6 @@ import SwiftUI
 /// Home: the current prayer time with the time left until it ends, then today's times.
 struct VakitlerView: View {
     @EnvironmentObject private var state: AppState
-    @AppStorage("heroDesign") private var heroDesign = 0
 
     var body: some View {
         NavigationStack {
@@ -19,14 +18,7 @@ struct VakitlerView: View {
         ScreenScroll {
             header
             if let m = state.moment(at: now), let t = state.times(for: now) {
-                Group {
-                    switch heroDesign {
-                    case 1: HeroSplit(now: now, moment: m, times: t)
-                    case 2: HeroSky(now: now, moment: m, times: t)
-                    default: HeroRich(now: now, moment: m, times: t)
-                    }
-                }
-                .onTapGesture { withAnimation(.snappy) { heroDesign = (heroDesign + 1) % 3 } }
+                Hero(now: now, moment: m)
                 TimesList(now: now, times: t, moment: m)
                 PrayerTracker(now: now)
             }
@@ -65,320 +57,98 @@ private struct Hero: View {
     }
 
     var body: some View {
-        let left = max(0, moment.nextDate.timeIntervalSince(now))
-        VStack(alignment: .leading, spacing: 12) {
-            // 1) Current prayer time as a chip, method badge on the right.
-            HStack {
-                Label {
-                    Text(Loc.f("%@ vakti", moment.current.name)).font(.footnote.weight(.bold))
-                } icon: {
-                    Image(systemName: moment.current.symbol).font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(light ? Theme.bordo : Theme.gold)
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(Fmt.longDate(now)).font(.subheadline.weight(.semibold))
+                    Text(PrayerEngine.hijriString(now)).font(.caption).foregroundStyle(light ? Theme.goldInk : Theme.goldText)
                 }
-                .padding(.horizontal, 10).padding(.vertical, 5)
-                .background(chipFill, in: Capsule())
                 Spacer()
                 Menu {
                     Picker(Loc.s("Hesaplama yöntemi"), selection: $state.calcMethod) {
-                        ForEach(CalcMethod.allCases) { m in Text(m.name).tag(m) }
+                        ForEach(CalcMethod.allCases) { m in
+                            Text(m.name).tag(m)
+                        }
                     }
                 } label: {
                     HStack(spacing: 3) {
                         Text(verbatim: state.calcMethod.badge).tracking(1)
                         Image(systemName: "chevron.down").font(.system(size: 8, weight: .bold))
                     }
-                    .font(.caption2.weight(.bold)).foregroundStyle(ink)
-                    .padding(.horizontal, 9).padding(.vertical, 5)
-                    .background(chipFill, in: Capsule())
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(ink)
+                    .padding(.horizontal, 9).padding(.vertical, 4)
+                    .background(light ? AnyShapeStyle(.white.opacity(0.55)) : AnyShapeStyle(Theme.cream.opacity(0.14)), in: Capsule())
                 }
                 .accessibilityLabel(Loc.s("Hesaplama yöntemi"))
             }
 
-            // 2) The time left, big and centered: "1 sa 20 dk" / "43 dk", seconds small.
-            let total = Int(left.rounded(.down))
-            let h = total / 3600, m = (total % 3600) / 60, sec = total % 60
-            VStack(spacing: 0) {
-                Text(Loc.s(moment.next.untilKey)).font(.subheadline.weight(.semibold)).foregroundStyle(label)
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    if h > 0 {
-                        Text(verbatim: "\(h)").font(.system(size: 64, weight: .bold, design: .rounded))
-                        Text(Loc.s("sa")).font(.system(size: 20, weight: .semibold, design: .rounded)).foregroundStyle(label)
-                            .padding(.trailing, 6)
-                    }
-                    Text(verbatim: "\(m)").font(.system(size: 64, weight: .bold, design: .rounded))
-                    Text(Loc.s("dk")).font(.system(size: 20, weight: .semibold, design: .rounded)).foregroundStyle(label)
-                    if h == 0 {
-                        Text(verbatim: String(format: "%02d", sec)).font(.system(size: 20, weight: .semibold, design: .rounded))
-                            .foregroundStyle(label.opacity(0.8)).padding(.leading, 4)
-                        Text(Loc.s("sn")).font(.system(size: 14, weight: .semibold, design: .rounded)).foregroundStyle(label.opacity(0.8))
-                    }
+            HStack(spacing: 18) {
+                ring
+                VStack(alignment: .leading, spacing: 10) {
+                    infoBlock(title: Loc.s("Şu anki vakit"), kind: moment.current, time: moment.currentStart, emphasized: true)
+                    Rectangle().fill(light ? Theme.bordo.opacity(0.12) : Theme.cream.opacity(0.18)).frame(height: 1)
+                    infoBlock(title: Loc.s("Sıradaki vakit"), kind: moment.next, time: moment.nextDate, emphasized: false)
                 }
-                .monospacedDigit()
-                .foregroundStyle(countdownStyle)
-                .contentTransition(.numericText())
-                .lineLimit(1).minimumScaleFactor(0.6)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity)
-
-            // 3) A bar from this prayer time to the next, both ends labelled.
-            VStack(spacing: 5) {
-                GeometryReader { g in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(chipFill)
-                        Capsule().fill(LinearGradient(colors: light ? [Color(hex: 0xB5475F), Theme.bordo] : [Theme.gold.opacity(0.6), Theme.gold],
-                                                      startPoint: .leading, endPoint: .trailing))
-                            .frame(width: max(8, g.size.width * moment.progress(at: now)))
-                    }
-                }
-                .frame(height: 8)
-                HStack {
-                    Text(verbatim: "\(moment.current.name) \(Fmt.time(moment.currentStart))")
-                    Spacer()
-                    Text(verbatim: "\(moment.next.name) \(Fmt.time(moment.nextDate))").fontWeight(.bold)
-                }
-                .font(.system(size: 13, weight: .semibold, design: .rounded)).monospacedDigit()
-            }
-
-            Text(verbatim: "\(Fmt.longDate(now)) · \(PrayerEngine.hijriString(now))")
-                .font(.caption).foregroundStyle(label).lineLimit(1).minimumScaleFactor(0.8)
         }
         .foregroundStyle(ink)
-        .padding(.horizontal, 18).padding(.vertical, 16)
+        .padding(20)
         .background { HeroBackground() }
         .accessibilityElement(children: .contain)
     }
 
-    private var chipFill: AnyShapeStyle {
-        light ? AnyShapeStyle(Theme.bordo.opacity(0.10)) : AnyShapeStyle(Theme.cream.opacity(0.14))
-    }
-
-    /// "1 sa 20 dk" or "43 dk 12 sn" instead of "00:43:12".
-    static func plain(_ t: TimeInterval) -> String {
-        let s = Int(t.rounded(.down))
-        let h = s / 3600, m = (s % 3600) / 60, sec = s % 60
-        return h > 0 ? Loc.f("%lld sa %lld dk", h, m) : Loc.f("%lld dk %lld sn", m, sec)
-    }
-}
-
-// MARK: - Hero designs (tap the card to switch while we compare)
-
-/// Shared colors and small pieces for the hero designs.
-private struct HeroKit {
-    let light: Bool
-    var ink: Color { light ? Theme.deep : Theme.cream }
-    var label: Color { light ? Theme.bordo.opacity(0.75) : Theme.goldText }
-    var accent: Color { light ? Theme.bordo : Theme.gold }
-    var chip: AnyShapeStyle { light ? AnyShapeStyle(Theme.bordo.opacity(0.10)) : AnyShapeStyle(Theme.cream.opacity(0.13)) }
-    var big: AnyShapeStyle {
-        light ? AnyShapeStyle(LinearGradient(colors: [Theme.bordo, Color(hex: 0xB5475F)], startPoint: .leading, endPoint: .trailing))
-              : AnyShapeStyle(LinearGradient(colors: [Color(hex: 0xF3D58A), Theme.gold], startPoint: .top, endPoint: .bottom))
-    }
-
-    /// "1:20" + "sa" / "43" + "dk"
-    func bigTime(_ left: TimeInterval, size: CGFloat) -> some View {
-        let t = max(0, Int(left)), h = t / 3600, m = (t % 3600) / 60, s = t % 60
-        return HStack(alignment: .firstTextBaseline, spacing: 3) {
-            if h > 0 {
-                Text(verbatim: "\(h):" + String(format: "%02d", m)).font(.system(size: size, weight: .bold, design: .rounded))
-                Text(Loc.s("sa")).font(.system(size: size * 0.32, weight: .semibold, design: .rounded)).foregroundStyle(label)
-            } else {
-                Text(verbatim: "\(m)").font(.system(size: size, weight: .bold, design: .rounded))
-                Text(Loc.s("dk")).font(.system(size: size * 0.32, weight: .semibold, design: .rounded)).foregroundStyle(label)
-                Text(verbatim: String(format: "%02d", s)).font(.system(size: size * 0.32, weight: .semibold, design: .rounded))
-                    .foregroundStyle(label.opacity(0.75)).padding(.leading, 2)
-            }
-        }
-        .monospacedDigit().foregroundStyle(big).contentTransition(.numericText()).lineLimit(1).minimumScaleFactor(0.6)
-    }
-}
-
-private struct MethodBadge: View {
-    @EnvironmentObject private var state: AppState
-    let kit: HeroKit
-    var body: some View {
-        Menu {
-            Picker(Loc.s("Hesaplama yöntemi"), selection: $state.calcMethod) {
-                ForEach(CalcMethod.allCases) { m in Text(m.name).tag(m) }
-            }
-        } label: {
-            HStack(spacing: 3) {
-                Text(verbatim: state.calcMethod.badge).tracking(1)
-                Image(systemName: "chevron.down").font(.system(size: 8, weight: .bold))
-            }
-            .font(.caption2.weight(.bold)).foregroundStyle(kit.ink)
-            .padding(.horizontal, 9).padding(.vertical, 5)
-            .background(kit.chip, in: Capsule())
-        }
-        .accessibilityLabel(Loc.s("Hesaplama yöntemi"))
-    }
-}
-
-/// A: rich card — mosque watermark, big time left, next prayer pill and five day dots.
-private struct HeroRich: View {
-    @Environment(\.colorScheme) private var scheme
-    let now: Date, moment: PrayerMoment, times: DayTimes
-    var body: some View {
-        let k = HeroKit(light: scheme == .light)
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Label(Loc.f("%@ vakti", moment.current.name), systemImage: moment.current.symbol)
-                    .font(.footnote.weight(.bold)).padding(.horizontal, 10).padding(.vertical, 5).background(k.chip, in: Capsule())
-                Spacer()
-                MethodBadge(kit: k)
-            }
-            VStack(alignment: .leading, spacing: 0) {
-                Text(Loc.s(moment.next.untilKey)).font(.subheadline.weight(.semibold)).foregroundStyle(k.label)
-                k.bigTime(moment.nextDate.timeIntervalSince(now), size: 58)
-            }
-            HStack(spacing: 10) {
-                Image(systemName: moment.next.symbol).font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(k.light ? .white : .black).frame(width: 30, height: 30).background(Circle().fill(k.accent))
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(Loc.s("Sıradaki")).font(.system(size: 10, weight: .semibold)).foregroundStyle(k.label)
-                    Text(moment.next.name).font(.system(size: 15, weight: .bold, design: .rounded))
-                }
-                Spacer()
-                Text(Fmt.time(moment.nextDate)).font(.system(size: 18, weight: .bold, design: .rounded)).monospacedDigit()
-            }
-            .padding(6).padding(.trailing, 6)
-            .background {
-                GeometryReader { g in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(k.chip)
-                        Capsule().fill(k.accent.opacity(k.light ? 0.18 : 0.25)).frame(width: max(44, g.size.width * moment.progress(at: now)))
-                    }
-                }
-            }
-            HStack(spacing: 0) {
-                ForEach(PrayerKind.allCases.filter { $0 != .sunrise }) { p in
-                    let passed = times.time(p) <= now
-                    VStack(spacing: 3) {
-                        Circle().fill(passed ? k.accent : k.ink.opacity(0.2)).frame(width: 7, height: 7)
-                            .overlay(Circle().stroke(Theme.gold, lineWidth: p == moment.next ? 2 : 0).padding(-3))
-                        Text(p.name).font(.system(size: 10, weight: p == moment.next ? .bold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .opacity(passed || p == moment.next ? 1 : 0.6)
-                }
-            }
-        }
-        .foregroundStyle(k.ink)
-        .padding(.horizontal, 18).padding(.vertical, 16)
-        .background {
-            ZStack(alignment: .bottomTrailing) {
-                HeroBackground()
-                MosqueMark().frame(width: 150, height: 150).opacity(k.light ? 0.07 : 0.08).offset(x: 20, y: 18)
-                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-            }
-        }
-    }
-}
-
-/// B: split — big time left on the left, the next three times on the right.
-private struct HeroSplit: View {
-    @Environment(\.colorScheme) private var scheme
-    let now: Date, moment: PrayerMoment, times: DayTimes
-    var body: some View {
-        let k = HeroKit(light: scheme == .light)
-        let order = PrayerKind.allCases
-        let start = order.firstIndex(of: moment.next) ?? 0
-        let upcoming = (0..<3).map { order[(start + $0) % order.count] }
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text(Fmt.longDate(now)).font(.footnote.weight(.semibold))
-                Spacer()
-                MethodBadge(kit: k)
-            }
-            HStack(alignment: .center, spacing: 14) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Label(Loc.f("%@ vakti", moment.current.name), systemImage: moment.current.symbol)
-                        .font(.caption.weight(.bold)).foregroundStyle(k.label)
-                    k.bigTime(moment.nextDate.timeIntervalSince(now), size: 54)
-                    Text(Loc.s(moment.next.untilKey)).font(.caption.weight(.semibold)).foregroundStyle(k.label)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Rectangle().fill(k.ink.opacity(0.15)).frame(width: 1, height: 96)
-                VStack(alignment: .leading, spacing: 10) {
-                    ForEach(Array(upcoming.enumerated()), id: \.offset) { i, p in
-                        HStack(spacing: 8) {
-                            Image(systemName: p.symbol).font(.system(size: 12, weight: .semibold))
-                                .foregroundStyle(i == 0 ? k.accent : k.ink.opacity(0.6)).frame(width: 16)
-                            Text(p.name).font(.system(size: 14, weight: i == 0 ? .bold : .medium))
-                            Spacer(minLength: 4)
-                            Text(Fmt.time(times.time(p) < now ? (PrayerEngine.times(for: now.addingTimeInterval(86_400), place: SharedStore.place)?.time(p) ?? times.time(p)) : times.time(p)))
-                                .font(.system(size: 14, weight: i == 0 ? .bold : .semibold, design: .rounded)).monospacedDigit()
-                        }
-                        .opacity(i == 0 ? 1 : 0.75)
-                    }
-                }
-                .frame(width: 128)
-            }
-            Text(PrayerEngine.hijriString(now)).font(.caption).foregroundStyle(k.label)
-        }
-        .foregroundStyle(k.ink)
-        .padding(.horizontal, 18).padding(.vertical, 16)
-        .background { HeroBackground() }
-    }
-}
-
-/// C: sky — the sun travels along an arc from imsak to yatsı, prayer marks on the arc, time left below.
-private struct HeroSky: View {
-    @Environment(\.colorScheme) private var scheme
-    let now: Date, moment: PrayerMoment, times: DayTimes
-    var body: some View {
-        let k = HeroKit(light: scheme == .light)
-        let first = times.time(.fajr), last = times.time(.isha)
-        let span = last.timeIntervalSince(first)
-        let pos: (Date) -> Double = { d in span > 0 ? min(1, max(0, d.timeIntervalSince(first) / span)) : 0 }
-        let nowPos = pos(now)
-        let night = now < first || now > last
-        VStack(spacing: 8) {
-            HStack {
-                Label(Loc.f("%@ vakti", moment.current.name), systemImage: moment.current.symbol)
-                    .font(.footnote.weight(.bold)).padding(.horizontal, 10).padding(.vertical, 5).background(k.chip, in: Capsule())
-                Spacer()
-                MethodBadge(kit: k)
-            }
+    /// Smooth ring that fills from the start of the current time to the next one.
+    /// A glowing dot marks "now"; the times at both ends are written under the ring.
+    private var ring: some View {
+        let progress = max(0.005, moment.progress(at: now))
+        let lit = light ? Theme.bordo : Theme.gold
+        let track = light ? Theme.bordo.opacity(0.10) : Theme.cream.opacity(0.14)
+        let grad = AngularGradient(colors: light ? [Color(hex: 0xB5475F), Theme.bordo] : [Theme.gold.opacity(0.55), Theme.gold],
+                                   center: .center, startAngle: .degrees(0), endAngle: .degrees(360 * progress))
+        return VStack(spacing: 6) {
             GeometryReader { g in
-                let w = g.size.width, h = g.size.height
-                let pt: (Double) -> CGPoint = { t in
-                    let a = Double.pi * (1 - t)
-                    return CGPoint(x: w / 2 + cos(a) * (w / 2 - 12), y: h - 6 - sin(a) * (h - 18))
-                }
+                let r = min(g.size.width, g.size.height) / 2
                 ZStack {
-                    Path { p in
-                        for i in 0...60 { let q = pt(Double(i) / 60); i == 0 ? p.move(to: q) : p.addLine(to: q) }
-                    }
-                    .stroke(k.ink.opacity(0.18), style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [3, 5]))
-                    Path { p in
-                        let n = Int(nowPos * 60)
-                        if n > 0 { for i in 0...n { let q = pt(Double(i) / 60); i == 0 ? p.move(to: q) : p.addLine(to: q) } }
-                    }
-                    .stroke(k.accent, style: StrokeStyle(lineWidth: 3, lineCap: .round))
-                    ForEach(PrayerKind.allCases) { p in
-                        let q = pt(pos(times.time(p)))
-                        Circle().fill(p == moment.next ? Theme.gold : k.ink.opacity(0.35)).frame(width: 6, height: 6).position(q)
-                        Text(p.name).font(.system(size: 9, weight: p == moment.next ? .bold : .medium))
-                            .foregroundStyle(p == moment.next ? k.accent : k.ink.opacity(0.6))
-                            .position(x: q.x, y: q.y - 12)
-                    }
-                    if !night {
-                        Image(systemName: "sun.max.fill").font(.system(size: 20)).foregroundStyle(Theme.gold)
-                            .shadow(color: Theme.gold.opacity(0.7), radius: 8).position(pt(nowPos))
-                    }
+                    Circle().stroke(track, lineWidth: 12)
+                    Circle().trim(from: 0, to: progress)
+                        .stroke(grad, style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                    Circle().fill(light ? Color.white : Theme.cream)
+                        .frame(width: 8, height: 8)
+                        .shadow(color: lit.opacity(0.8), radius: 4)
+                        .offset(y: -r + 6)
+                        .rotationEffect(.degrees(360 * progress))
                     VStack(spacing: 0) {
-                        Text(Loc.s(moment.next.untilKey)).font(.caption.weight(.semibold)).foregroundStyle(k.label)
-                        k.bigTime(moment.nextDate.timeIntervalSince(now), size: 46)
-                        Text(verbatim: "\(moment.next.name) \(Fmt.time(moment.nextDate))").font(.caption.weight(.bold)).monospacedDigit()
+                        Text(Fmt.countdown(moment.nextDate.timeIntervalSince(now)))
+                            .font(.system(size: 27, weight: .bold, design: .rounded)).monospacedDigit()
+                            .foregroundStyle(countdownStyle)
+                            .contentTransition(.numericText())
+                            .lineLimit(1).minimumScaleFactor(0.6)
+                        Text(Loc.s("kaldı")).font(.system(size: 11, weight: .semibold)).foregroundStyle(label)
                     }
-                    .position(x: w / 2, y: h - 34)
+                    .padding(.horizontal, 18)
                 }
             }
-            .frame(height: 150)
+            .frame(width: 132, height: 132)
+            Text(Loc.f("%%%d geçti", Int((moment.progress(at: now) * 100).rounded())))
+                .font(.caption2.weight(.semibold)).foregroundStyle(label)
         }
-        .foregroundStyle(k.ink)
-        .padding(.horizontal, 18).padding(.vertical, 16)
-        .background { HeroBackground() }
+    }
+
+    private func infoBlock(title: String, kind: PrayerKind, time: Date, emphasized: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title).font(.caption.weight(.medium)).foregroundStyle(label)
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Image(systemName: kind.symbol).font(.system(size: emphasized ? 17 : 14, weight: .semibold))
+                    .foregroundStyle(light ? Theme.bordo : Theme.gold)
+                Text(kind.name).font(.system(size: emphasized ? 28 : 19, weight: .bold, design: .rounded))
+                    .lineLimit(1).minimumScaleFactor(0.7)
+            }
+            Text(Fmt.time(time)).font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit()
+                .foregroundStyle(label)
+        }
     }
 }
 
