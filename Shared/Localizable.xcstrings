@@ -10972,6 +10972,121 @@
           }
         }
       }
+    },
+    "Namaz Takibi": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz Takibi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayer Tracker"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebets-Tracker"
+          }
+        }
+      }
+    },
+    "Bugün tamam, Allah kabul etsin": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün tamam, Allah kabul etsin"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All done today, may Allah accept it"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute alle verrichtet, möge Allah es annehmen"
+          }
+        }
+      }
+    },
+    "Bugün kılınan": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün kılınan"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prayed Today"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heute verrichtet"
+          }
+        }
+      }
+    },
+    "%@ kılındı": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kılındı"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ prayed"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ verrichtet"
+          }
+        }
+      }
+    },
+    "Vakit girince listedeki daireye dokunarak işaretle. Veriler yalnızca telefonunda kalır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vakit girince listedeki daireye dokunarak işaretle. Veriler yalnızca telefonunda kalır."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the circle in the list once the time has begun. Your data stays on your phone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe nach Beginn der Gebetszeit auf den Kreis in der Liste. Deine Daten bleiben auf deinem iPhone."
+          }
+        }
+      }
     }
   }
 }

@@ -25,11 +25,30 @@ final class AppState: ObservableObject {
     @Published var fridayMinutes: Int? { didSet { FridayPrayer.fixedMinutes = fridayMinutes; reschedule() } }
     @Published var fridayBefore: Int { didSet { FridayPrayer.reminderBefore = fridayBefore; reschedule() } }
     @Published var savedPlaces: [SavedPlace] { didSet { SavedPlace.stored = savedPlaces } }
+    /// Prayer tracker: day key ("2026-12-13") → prayers marked as performed. Stays on the device.
+    @Published var prayed: [String: [String]] { didSet { SharedStore.set(prayed, for: K.prayed) } }
 
     let location = LocationService()
 
+    func isPrayed(_ kind: PrayerKind, on day: Date) -> Bool {
+        prayed[SharedStore.dayKey(day)]?.contains(kind.rawValue) ?? false
+    }
+
+    func togglePrayed(_ kind: PrayerKind, on day: Date) {
+        let key = SharedStore.dayKey(day)
+        var list = prayed[key] ?? []
+        if let i = list.firstIndex(of: kind.rawValue) { list.remove(at: i) } else { list.append(kind.rawValue) }
+        prayed[key] = list.isEmpty ? nil : list
+    }
+
+    /// Number of the five daily prayers marked on a day.
+    func prayedCount(on day: Date) -> Int {
+        (prayed[SharedStore.dayKey(day)] ?? []).filter { $0 != PrayerKind.sunrise.rawValue }.count
+    }
+
     init() {
         language = d.string(forKey: K.language) ?? "oto"
+        prayed = SharedStore.get(K.prayed, as: [String: [String]].self) ?? [:]
         theme = d.string(forKey: K.theme) ?? "sistem"
         autoLocation = SharedStore.bool(K.autoLocation, default: true)
         notif = NotifSettings.stored

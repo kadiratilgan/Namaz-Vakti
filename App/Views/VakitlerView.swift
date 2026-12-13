@@ -20,6 +20,7 @@ struct VakitlerView: View {
             if let m = state.moment(at: now), let t = state.times(for: now) {
                 Hero(now: now, moment: m)
                 TimesList(now: now, times: t, moment: m)
+                PrayerTracker(now: now)
             }
         }
     }
@@ -194,6 +195,25 @@ private struct TimesList: View {
             }
             Spacer(minLength: 4)
             Text(Fmt.time(start)).font(.system(.callout, design: .rounded).weight(.bold)).monospacedDigit().foregroundStyle(Theme.text)
+            if kind != .sunrise {
+                let done = state.isPrayed(kind, on: now)
+                let open = start <= now
+                Button {
+                    withAnimation(.snappy) { state.togglePrayed(kind, on: now) }
+                } label: {
+                    Image(systemName: done ? "checkmark.circle.fill" : "circle")
+                        .font(.system(size: 19, weight: .medium))
+                        .foregroundStyle(done ? Theme.accent : Theme.muted.opacity(open ? 0.9 : 0.35))
+                        .frame(width: 30, height: 32)
+                        .contentTransition(.symbolEffect(.replace))
+                }
+                .buttonStyle(.plain)
+                .disabled(!open && !done)
+                .accessibilityLabel(Loc.f("%@ kılındı", kind.name))
+                .accessibilityValue(Loc.s(done ? "açık" : "kapalı"))
+            } else {
+                Color.clear.frame(width: 30, height: 32)
+            }
             Button {
                 var n = state.notif
                 var s = n.setting(kind)
@@ -203,7 +223,7 @@ private struct TimesList: View {
             } label: {
                 Image(systemName: notifOn ? "bell.fill" : "bell.slash").font(.footnote)
                     .foregroundStyle(notifOn ? Theme.accent : Theme.muted)
-                    .frame(width: 32, height: 32)
+                    .frame(width: 28, height: 32)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Loc.f("%@ bildirimi %@", kind.name, Loc.s(notifOn ? "açık" : "kapalı")))
@@ -211,5 +231,77 @@ private struct TimesList: View {
         .padding(.leading, 10).frame(height: 40)
         .opacity(passed ? 0.5 : 1)
         .background(isNow ? Theme.soft : Color.clear, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}
+
+/// Prayer tracker: today's progress and the last seven days. Data stays on the device.
+private struct PrayerTracker: View {
+    @EnvironmentObject private var state: AppState
+    let now: Date
+
+    private var cal: Calendar { .current }
+    private var week: [Date] {
+        let today = cal.startOfDay(for: now)
+        return (0..<7).reversed().compactMap { cal.date(byAdding: .day, value: -$0, to: today) }
+    }
+    /// Consecutive full days (5/5) up to yesterday, plus today if it is already full.
+    private var streak: Int {
+        var n = 0
+        var day = cal.startOfDay(for: now)
+        if state.prayedCount(on: day) < 5 { day = cal.date(byAdding: .day, value: -1, to: day)! }
+        while state.prayedCount(on: day) >= 5 {
+            n += 1
+            guard let prev = cal.date(byAdding: .day, value: -1, to: day) else { break }
+            day = prev
+        }
+        return n
+    }
+
+    var body: some View {
+        let today = state.prayedCount(on: now)
+        VStack(alignment: .leading, spacing: 6) {
+            Text(Loc.s("Namaz Takibi")).font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
+                .textCase(.uppercase).padding(.leading, 6)
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(verbatim: "\(today)/5").font(.system(size: 28, weight: .bold, design: .rounded)).monospacedDigit()
+                        .foregroundStyle(Theme.text)
+                        .contentTransition(.numericText())
+                    Text(Loc.s(today == 5 ? "Bugün tamam, Allah kabul etsin" : "Bugün kılınan"))
+                        .font(.subheadline.weight(.medium)).foregroundStyle(Theme.muted)
+                    Spacer()
+                    if streak > 0 {
+                        Label(Loc.f("%lld gün", streak), systemImage: "flame.fill")
+                            .font(.footnote.weight(.bold)).foregroundStyle(Theme.goldInk)
+                            .padding(.horizontal, 9).padding(.vertical, 4)
+                            .background(Theme.softGold, in: Capsule())
+                    }
+                }
+                HStack(spacing: 6) {
+                    ForEach(week, id: \.self) { day in
+                        let c = state.prayedCount(on: day)
+                        let isToday = cal.isDate(day, inSameDayAs: now)
+                        VStack(spacing: 5) {
+                            VStack(spacing: 2) {
+                                ForEach(0..<5, id: \.self) { i in
+                                    RoundedRectangle(cornerRadius: 2, style: .continuous)
+                                        .fill(4 - i < c ? Theme.accent : Theme.line)
+                                        .frame(height: 5)
+                                }
+                            }
+                            .frame(maxWidth: 26)
+                            Text(day.formatted(.dateTime.weekday(.narrow).locale(Loc.locale)))
+                                .font(.caption2.weight(isToday ? .bold : .medium))
+                                .foregroundStyle(isToday ? Theme.accent : Theme.muted)
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+                Text(Loc.s("Vakit girince listedeki daireye dokunarak işaretle. Veriler yalnızca telefonunda kalır."))
+                    .font(.caption).foregroundStyle(Theme.muted)
+            }
+            .padding(16)
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
     }
 }

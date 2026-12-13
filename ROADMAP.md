@@ -19,6 +19,8 @@ DSA trader belgeleri gönderildi (incelemede).
 - Destek butonları: Küçük Destek (4,99 €), Orta Destek (13,99 €), Süper Destek (29,99 €) – ürün kimlikleri aynı
 - Tüm arayüz yazılarında kelime başları büyük (Manuel Konum gibi); TR ve EN, Almanca olduğu gibi
 - Ayarlar'da sürüm kısa gösterilir (1.2)
+- Ana ekran: logo kaldırıldı, konum tam genişlikte; bugünün vakitleri kompakt liste
+- Namaz Takibi: vakit girince daireye dokunarak işaretleme, bugün X/5, son 7 gün, seri (cihazda saklanır)
 - Yayın öncesi: App Store Connect'te bağış ürünlerinin adları da güncellenecek
 
 ## Sonraki sürümler
