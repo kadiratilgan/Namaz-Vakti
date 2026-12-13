@@ -70,6 +70,7 @@ struct SupportCard: View {
     static let isEnabled = true
 
     @StateObject private var store = TipStore()
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         Card {
@@ -105,25 +106,30 @@ struct SupportCard: View {
 
     private func tile(_ tip: TipStore.Tip) -> some View {
         VStack(spacing: 3) {
-            // The badge gets richer with the amount: soft → filled → gold gradient with a glow.
+            // The badge gets richer with the amount and follows the theme:
+            // light mode in bordo, dark mode in gold.
             let tier = TipStore.tips.firstIndex { $0.id == tip.id } ?? 0
+            let dark = scheme == .dark
+            let base = dark ? Theme.gold : Theme.bordo
+            let lift = dark ? Color(hex: 0xF3D58A) : Color(hex: 0xB5475F)
+            let onSolid = dark ? Color(hex: 0x2A1A05) : Color.white
             ZStack {
                 switch tier {
                 case 0:
-                    Circle().fill(Theme.accent.opacity(0.14))
+                    Circle().fill(base.opacity(dark ? 0.16 : 0.12))
                 case 1:
-                    Circle().fill(LinearGradient(colors: [Color(hex: 0xB5475F), Theme.bordo], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    Circle().fill(base.opacity(dark ? 0.30 : 0.22))
+                        .overlay(Circle().stroke(base.opacity(0.6), lineWidth: 1))
                 default:
-                    Circle().fill(LinearGradient(colors: [Color(hex: 0xF3D58A), Theme.gold, Color(hex: 0xB07A1E)], startPoint: .topLeading, endPoint: .bottomTrailing))
-                        .shadow(color: Theme.gold.opacity(0.55), radius: 6)
+                    Circle().fill(LinearGradient(colors: [lift, base], startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .shadow(color: base.opacity(0.45), radius: 5)
                 }
                 if store.purchasing == tip.id {
-                    ProgressView().tint(tier == 0 ? Theme.accent : .white)
+                    ProgressView().tint(tier == 2 ? onSolid : base)
                 } else {
                     Image(systemName: tip.symbol)
                         .font(.system(size: tier == 2 ? 15 : 14, weight: .semibold))
-                        .foregroundStyle(tier == 0 ? Theme.accent : (tier == 1 ? Color.white : Color(hex: 0x4A2A05)))
-                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(tier == 2 ? onSolid : base)
                 }
             }
             .frame(width: 34, height: 34)
