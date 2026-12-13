@@ -187,11 +187,6 @@ private struct TimesList: View {
             if isNow {
                 Text(Loc.s("ŞİMDİ")).font(.system(size: 10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2)
                     .background(Theme.bordo, in: Capsule()).foregroundStyle(.white)
-            } else if isNext {
-                let left = moment.nextDate.timeIntervalSince(now)
-                Text(left > 0 ? Fmt.inRelative(left) : Loc.s("vakit girdi"))
-                    .font(.system(size: 10, weight: .semibold)).padding(.horizontal, 6).padding(.vertical, 2)
-                    .background(Theme.softGold, in: Capsule()).foregroundStyle(Theme.goldInk)
             }
             Spacer(minLength: 4)
             Text(Fmt.time(start)).font(.system(.callout, design: .rounded).weight(.bold)).monospacedDigit().foregroundStyle(Theme.text)
