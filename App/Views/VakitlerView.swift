@@ -191,10 +191,13 @@ private struct TimesList: View {
             Spacer(minLength: 4)
             Text(Fmt.time(start)).font(.system(.callout, design: .rounded).weight(.bold)).monospacedDigit().foregroundStyle(Theme.text)
             if kind != .sunrise {
-                let done = state.isPrayed(kind, on: now)
-                let open = start <= now
+                // After midnight, before imsak, the yatsı being prayed belongs to the previous day.
+                let lateIsha = kind == .isha && now < times.time(.fajr)
+                let markDay = lateIsha ? Calendar.current.date(byAdding: .day, value: -1, to: now) ?? now : now
+                let done = state.isPrayed(kind, on: markDay)
+                let open = start <= now || lateIsha
                 Button {
-                    withAnimation(.snappy) { state.togglePrayed(kind, on: now) }
+                    withAnimation(.snappy) { state.togglePrayed(kind, on: markDay) }
                 } label: {
                     Image(systemName: done ? "checkmark.circle.fill" : "circle")
                         .font(.system(size: 19, weight: .medium))

@@ -6310,13 +6310,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bildirimler Bileğine Hafif Titreşimle Gelir; İPhone'daki Bildirim Ayarları Kullanılır."
+            "value": "Bildirimler Bileğine Hafif Titreşimle Gelir; iPhone'daki Bildirim Ayarları Kullanılır."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notifications Arrive as a Gentle Tap on Your Wrist, Using Your IPhone's Notification Settings."
+            "value": "Notifications Arrive as a Gentle Tap on Your Wrist, Using Your iPhone's Notification Settings."
           }
         },
         "de": {
@@ -6563,13 +6563,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ezan Sesi İçin Uygulamaya Lisanslı Ses Dosyaları Eklenmelidir; Eklenmezse İPhone'un Bildirim Sesi Çalar."
+            "value": "Ezan Sesi İçin Uygulamaya Lisanslı Ses Dosyaları Eklenmelidir; Eklenmezse iPhone'un Bildirim Sesi Çalar."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adhan Sounds Need Licensed Audio Files in the App; Without Them Your IPhone's Notification Sound Plays."
+            "value": "Adhan Sounds Need Licensed Audio Files in the App; Without Them Your iPhone's Notification Sound Plays."
           }
         },
         "de": {
@@ -7069,13 +7069,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saat Uygulaması İPhone Uygulamasıyla Birlikte Otomatik Yüklenir. Yüklenmediyse İPhone'daki Watch Uygulamasından Namaz Vakti'ni Aç."
+            "value": "Saat Uygulaması iPhone Uygulamasıyla Birlikte Otomatik Yüklenir. Yüklenmediyse iPhone'daki Watch Uygulamasından Namaz Vakti'ni Aç."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Watch App Installs Automatically with the IPhone App. If It Doesn't, Open Namaz Vakti in the Watch App on Your IPhone."
+            "value": "The Watch App Installs Automatically with the iPhone App. If It Doesn't, Open Namaz Vakti in the Watch App on Your iPhone."
           }
         },
         "de": {
@@ -8800,7 +8800,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download / Share As PDF"
+            "value": "Download / Share as PDF"
           }
         },
         "de": {
@@ -9921,13 +9921,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İPhone Takvimi'ne Ekle"
+            "value": "iPhone Takvimi'ne Ekle"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add to IPhone Calendar"
+            "value": "Add to iPhone Calendar"
           }
         },
         "de": {
@@ -10105,13 +10105,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İPhone Takvimi, Outlook, Google Takvim"
+            "value": "iPhone Takvimi, Outlook, Google Takvim"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "IPhone Calendar, Outlook, Google Calendar"
+            "value": "iPhone Calendar, Outlook, Google Calendar"
           }
         },
         "de": {
@@ -10128,13 +10128,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Önümüzdeki 30 Günün Beş Vakti, Ayrı Bir “Namaz Vakti” Takvimine Eklenir ve Uygulama Her Açıldığında Güncellenir. İCloud ya da Exchange Hesabındaysa Mac'inde ve İş Takviminde de Görünür."
+            "value": "Önümüzdeki 30 Günün Beş Vakti, Ayrı Bir “Namaz Vakti” Takvimine Eklenir ve Uygulama Her Açıldığında Güncellenir. iCloud ya da Exchange Hesabındaysa Mac'inde ve İş Takviminde de Görünür."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Five Daily Prayers for the Next 30 Days Are Added to a Separate “Namaz Vakti” Calendar and Updated Whenever You Open the App. If It Is in Your ICloud or Exchange Account, It Also Shows on Your Mac and Work Calendar."
+            "value": "The Five Daily Prayers for the Next 30 Days Are Added to a Separate “Namaz Vakti” Calendar and Updated Whenever You Open the App. If It Is in Your iCloud or Exchange Account, It Also Shows on Your Mac and Work Calendar."
           }
         },
         "de": {

@@ -10,7 +10,7 @@ DSA trader belgeleri gönderildi (incelemede).
 
 ### Plan notları
 1. **Geliştiriciye destek butonu**
-   - App Store Connect'te 3 tüketilebilir ürün: `com.kadiratilgan.namazvakti.tip.coffee` (4,99 €), `.meal` Pizza (13,99 €), `.develop` Uygulamayı geliştir (29,99 €)
+   - App Store Connect'te 3 tüketilebilir ürün: `com.kadiratilgan.namazvakti.tip.coffee` (4,99 €), `.meal` Orta Destek (13,99 €), `.develop` Süper Destek (29,99 €); coffee = Küçük Destek
    - DSA durumu "trader" olarak güncellenecek
    - `SupportCard.isEnabled = true` (App/Services/TipStore.swift)
    - Ürünler build ile birlikte incelemeye gönderilecek
@@ -21,6 +21,7 @@ DSA trader belgeleri gönderildi (incelemede).
 - Ayarlar'da sürüm kısa gösterilir (1.2)
 - Ana ekran: logo kaldırıldı, konum tam genişlikte; bugünün vakitleri kompakt liste
 - Namaz Takibi: vakit girince daireye dokunarak işaretleme, bugün X/5, son 7 gün, seri (cihazda saklanır)
+- Kıble kadranı koyu modda bordo; ayar ekranları uygulama renklerinde; açılış hızlandırıldı (vakit önbelleği)
 - Yayın öncesi: App Store Connect'te bağış ürünlerinin adları da güncellenecek
 
 ## Sonraki sürümler
