@@ -59,17 +59,16 @@ private struct Hero: View {
     var body: some View {
         let left = max(0, moment.nextDate.timeIntervalSince(now))
         VStack(alignment: .leading, spacing: 12) {
-            // 1) Which prayer time we are in now.
-            HStack(alignment: .center) {
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(Loc.s("Şu An")).font(.caption.weight(.semibold)).foregroundStyle(label)
-                    Label {
-                        Text(Loc.f("%@ vakti", moment.current.name)).font(.system(size: 22, weight: .bold, design: .rounded))
-                    } icon: {
-                        Image(systemName: moment.current.symbol).font(.system(size: 17, weight: .semibold))
-                            .foregroundStyle(light ? Theme.bordo : Theme.gold)
-                    }
+            // 1) Current prayer time as a chip, method badge on the right.
+            HStack {
+                Label {
+                    Text(Loc.f("%@ vakti", moment.current.name)).font(.footnote.weight(.bold))
+                } icon: {
+                    Image(systemName: moment.current.symbol).font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(light ? Theme.bordo : Theme.gold)
                 }
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .background(chipFill, in: Capsule())
                 Spacer()
                 Menu {
                     Picker(Loc.s("Hesaplama yöntemi"), selection: $state.calcMethod) {
@@ -87,15 +86,31 @@ private struct Hero: View {
                 .accessibilityLabel(Loc.s("Hesaplama yöntemi"))
             }
 
-            // 2) How long until the next one, in plain words.
-            VStack(alignment: .leading, spacing: 0) {
-                Text(Loc.s(moment.next.untilKey)).font(.subheadline.weight(.medium)).foregroundStyle(label)
-                Text(Self.plain(left))
-                    .font(.system(size: 40, weight: .bold, design: .rounded)).monospacedDigit()
-                    .foregroundStyle(countdownStyle)
-                    .contentTransition(.numericText())
-                    .lineLimit(1).minimumScaleFactor(0.6)
+            // 2) The time left, big and centered: "1 sa 20 dk" / "43 dk", seconds small.
+            let total = Int(left.rounded(.down))
+            let h = total / 3600, m = (total % 3600) / 60, sec = total % 60
+            VStack(spacing: 0) {
+                Text(Loc.s(moment.next.untilKey)).font(.subheadline.weight(.semibold)).foregroundStyle(label)
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    if h > 0 {
+                        Text(verbatim: "\(h)").font(.system(size: 64, weight: .bold, design: .rounded))
+                        Text(Loc.s("sa")).font(.system(size: 20, weight: .semibold, design: .rounded)).foregroundStyle(label)
+                            .padding(.trailing, 6)
+                    }
+                    Text(verbatim: "\(m)").font(.system(size: 64, weight: .bold, design: .rounded))
+                    Text(Loc.s("dk")).font(.system(size: 20, weight: .semibold, design: .rounded)).foregroundStyle(label)
+                    if h == 0 {
+                        Text(verbatim: String(format: "%02d", sec)).font(.system(size: 20, weight: .semibold, design: .rounded))
+                            .foregroundStyle(label.opacity(0.8)).padding(.leading, 4)
+                        Text(Loc.s("sn")).font(.system(size: 14, weight: .semibold, design: .rounded)).foregroundStyle(label.opacity(0.8))
+                    }
+                }
+                .monospacedDigit()
+                .foregroundStyle(countdownStyle)
+                .contentTransition(.numericText())
+                .lineLimit(1).minimumScaleFactor(0.6)
             }
+            .frame(maxWidth: .infinity)
 
             // 3) A bar from this prayer time to the next, both ends labelled.
             VStack(spacing: 5) {
