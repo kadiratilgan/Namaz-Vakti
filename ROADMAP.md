@@ -25,7 +25,8 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
 - Bağış: ürünler yüklenmemişse yeniden dener, internet yoksa uyarır; işlem dinleyicisi açılışta
 - İlk açılışta hesaplama yöntemi ülkeye göre (eski kullanıcılar Diyanet'te kalır)
 - Eski/kullanılmayan kod temizlendi (künye, eski ayar anahtarları)
-- Yapılacak: iPhone'da test, mağaza ana dilini İngilizce yapmak, yeni İngilizce ekran görüntüleri, inceleme notunu güncellemek
+- ASC: 1.3 sürümü oluşturuldu (id 8a85e04a…), ana dil İngilizce, Yenilikler TR/EN/DE, inceleme notu, yeni EN ekran görüntüleri ✓
+- Yapılacak: Archive (build 8) → yükle → 1.3'e bağla → 1.3 + Orta Destek aynı taslak gönderimde (ed8c90cd) → Süper/Küçük Destek'ten biri onaylanınca Submit
 
 ## 1.2 (build 7) — onaylandı, App Store’da yayında (14 Ara 2026)
 - Destek butonları: Küçük Destek (4,99 €), Orta Destek (13,99 €), Süper Destek (29,99 €) – ürün kimlikleri aynı
