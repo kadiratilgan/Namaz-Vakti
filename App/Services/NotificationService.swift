@@ -65,16 +65,20 @@ enum NotificationService {
                 let info = ["kind": kind.rawValue, "day": key]
                 let category = kind.isFard ? Category.start : nil
 
-                items.append(Pending(id: "nv.\(key).\(kind.rawValue).start", date: start,
-                                     title: Loc.f("%@ vakti girdi", kind.name),
-                                     body: "\(place.city) · \(Fmt.time(start))",
-                                     category: category, sound: s.sound, info: info, alwaysAllowed: kind == .fajr, priority: 0))
+                if s.notifyAtStart {
+                    items.append(Pending(id: "nv.\(key).\(kind.rawValue).start", date: start,
+                                         title: Loc.f("%@ vakti girdi", kind.name),
+                                         body: "\(place.city) · \(Fmt.time(start))",
+                                         category: category, sound: s.sound, info: info, alwaysAllowed: kind == .fajr, priority: 0))
+                }
                 if s.before > 0 {
                     let at = start.addingTimeInterval(TimeInterval(-s.before * 60))
+                    // Without a "time has started" notification this reminder is the main one for the prayer.
                     items.append(Pending(id: "nv.\(key).\(kind.rawValue).before", date: at,
                                          title: Loc.f("%@ vaktine %lld dk kaldı", kind.name, s.before),
                                          body: "\(place.city) · \(Fmt.time(start))",
-                                         category: nil, sound: s.sound, info: info, alwaysAllowed: kind == .fajr))
+                                         category: nil, sound: s.sound, info: info, alwaysAllowed: kind == .fajr,
+                                         priority: s.notifyAtStart ? 1 : 0))
                 }
                 if kind.isFard, s.beforeEnd > 0, !(prayed[key]?.contains(kind.rawValue) ?? false),
                    let end = PrayerEngine.endOfTime(for: kind, on: day, place: place) {
@@ -120,7 +124,7 @@ enum NotificationService {
             }
         }
 
-        // The "time has started" notifications come first, so they keep arriving for a whole week even if the app
+        // The "time has started" notifications (or the reminder that replaces them) come first, so they keep arriving for a whole week even if the app
         // is not opened; reminders fill the remaining places, nearest first.
         let future = items.filter { $0.date > now }
         var chosen = future.filter { $0.priority == 0 }.sorted { $0.date < $1.date }
@@ -144,7 +148,7 @@ enum NotificationService {
             content.body = p.body
             content.userInfo = p.info
             if let c = p.category { content.categoryIdentifier = c }
-            let quiet = settings.quietHours && !p.alwaysAllowed && p.priority != 0 && inQuietHours(p.date)
+            let quiet = settings.quietHours && !p.alwaysAllowed && !p.id.hasSuffix(".start") && inQuietHours(p.date)
             content.sound = quiet ? nil : sound(p.sound)
             content.interruptionLevel = quiet ? .passive : .timeSensitive
             let comps = cal.dateComponents([.year, .month, .day, .hour, .minute, .second], from: p.date)

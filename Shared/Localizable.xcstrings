@@ -8558,6 +8558,29 @@
         }
       }
     },
+    "Vakit girince bildir" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei Gebetsbeginn benachrichtigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notify When It Begins"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vakit Girince Bildir"
+          }
+        }
+      }
+    },
     "Vakit girince listedeki daireye dokunarak işaretle. Veriler yalnızca telefonunda kalır." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9865,6 +9888,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vakit Girdi"
+          }
+        }
+      }
+    },
+    "vakit girince" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bei Beginn"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "when it begins"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vakit girince"
           }
         }
       }

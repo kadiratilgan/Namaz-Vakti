@@ -67,6 +67,10 @@ struct BildirimlerView: View {
         )
     }
 
+    private func atStartBinding(_ b: Binding<PrayerNotifSetting>) -> Binding<Bool> {
+        Binding(get: { b.wrappedValue.notifyAtStart }, set: { b.wrappedValue.atStart = $0 })
+    }
+
     /// The older "titresim" value is shown (and saved) as "sessiz".
     private func soundBinding(_ b: Binding<PrayerNotifSetting>) -> Binding<String> {
         Binding(get: { b.wrappedValue.isSilent ? "sessiz" : "bildirim" }, set: { b.wrappedValue.sound = $0 })
@@ -74,7 +78,8 @@ struct BildirimlerView: View {
 
     private func summary(_ s: PrayerNotifSetting, kind: PrayerKind) -> String {
         guard s.on else { return Loc.s("Kapalı") }
-        var parts = [Loc.s(soundKey(s.sound))]
+        var parts = [Loc.s(soundKey(s.isSilent ? "sessiz" : s.sound))]
+        if s.notifyAtStart { parts.append(Loc.s("vakit girince")) }
         if s.before > 0 { parts.append(Loc.f("%@ önce", Loc.f("%lld dk", s.before))) }
         if kind.isFard && s.beforeEnd > 0 { parts.append(Loc.f("çıkmadan %@", Loc.f("%lld dk", s.beforeEnd))) }
         return parts.joined(separator: " · ")
@@ -117,6 +122,10 @@ struct BildirimlerView: View {
             if isOpen {
                 VStack(alignment: .leading, spacing: 14) {
                     RowDivider()
+                    Toggle(isOn: atStartBinding(b)) {
+                        Text(Loc.s("Vakit girince bildir")).font(.subheadline.weight(.semibold))
+                    }
+                    .tint(Theme.accent)
                     VStack(alignment: .leading, spacing: 8) {
                         Text(Loc.s("Vakitten önce hatırlat")).font(.subheadline.weight(.semibold))
                         ChipPicker(options: [0, 5, 10, 15, 30].map { ($0, $0 == 0 ? Loc.s("Kapalı") : Loc.f("%lld dk", $0)) }, selection: b.before)

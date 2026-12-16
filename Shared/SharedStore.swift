@@ -85,11 +85,13 @@ struct PrayerNotifSetting: Codable, Equatable {
     var on: Bool
     var before: Int      // minutes before the time starts, 0 = off
     var beforeEnd: Int   // minutes before the time ends, 0 = off
+    var atStart: Bool? = nil   // notification when the time starts; nil (settings saved before 1.3) = on
     var sound: String    // "bildirim" or "sessiz" (older "titresim" = sessiz; "ezan"/"kisa" play the default sound)
 
     /// Shown on screen only: no sound. iPhone vibrates for a notification only when it plays a sound
     /// (or when the phone itself is on silent), so a separate "vibrate" option is not possible.
     var isSilent: Bool { sound == "sessiz" || sound == "titresim" }
+    var notifyAtStart: Bool { atStart ?? true }
 }
 
 struct NotifSettings: Codable, Equatable {
