@@ -91,7 +91,7 @@ struct RamazanImsakiye: View {
         let wd = DateFormatter()
         wd.locale = Loc.locale; wd.timeZone = state.place.timeZone; wd.setLocalizedDateFormatFromTemplate("EEE")
         let rows: [[String]] = list.enumerated().map { i, day in
-            let t = state.times(for: day)
+            let t = state.times(onDay: day)
             return ["\(i + 1)", "\(Fmt.shortDate(day)) \(wd.string(from: day))"]
                 + PrayerKind.allCases.map { k in t.map { Fmt.time($0.time(k)) } ?? "–" }
         }
@@ -109,7 +109,7 @@ struct RamazanImsakiye: View {
     }
 
     private func row(day: Date, number: Int, total: Int) -> some View {
-        let t = state.times(for: day)
+        let t = state.times(onDay: day)
         let isToday = Calendar.current.isDateInToday(day)
         let noteText = note(number, total)
         return HStack {

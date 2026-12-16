@@ -15,6 +15,18 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
    - `SupportCard.isEnabled = true` (App/Services/TipStore.swift)
    - Ürünler build ile birlikte incelemeye gönderilecek
 2. **Tasarlanmış mağaza görselleri** (TR/DE/EN): marka renkli arka plan, başlık, iPhone çerçevesi; 4–5 görsel, 1206×2622
+## 1.3 (hazırlanıyor — build 8)
+- Bildirimler: önce 7 günün "vakit girdi" bildirimleri planlanır (uygulama açılmasa da bir hafta gelir), sonra hatırlatmalar; son bildirimden sonra "uygulamayı aç" notu
+- Kılındı işaretlenen vaktin "vakit çıkmadan" uyarısı iptal edilir
+- Yeni kullanıcı varsayılanı: her vakit 15 dk kala + vakit girdi; "çıkmadan" kapalı
+- "Titreşim" seçeneği kaldırıldı → "Sessiz" (iPhone sessiz bildirimi titretmez); geliştirici notu kaldırıldı
+- Cuma hatırlatma açıklaması gerçek ayarı gösteriyor
+- Takvim/İmsakiye: farklı saat dilimindeki elle seçilmiş şehirde gün kayması düzeltildi
+- Bağış: ürünler yüklenmemişse yeniden dener, internet yoksa uyarır; işlem dinleyicisi açılışta
+- İlk açılışta hesaplama yöntemi ülkeye göre (eski kullanıcılar Diyanet'te kalır)
+- Eski/kullanılmayan kod temizlendi (künye, eski ayar anahtarları)
+- Yapılacak: iPhone'da test, mağaza ana dilini İngilizce yapmak, yeni İngilizce ekran görüntüleri, inceleme notunu güncellemek
+
 ## 1.2 (build 7) — onaylandı, App Store’da yayında (14 Ara 2026)
 - Destek butonları: Küçük Destek (4,99 €), Orta Destek (13,99 €), Süper Destek (29,99 €) – ürün kimlikleri aynı
 - Tüm arayüz yazılarında kelime başları büyük (Manuel Konum gibi); TR ve EN, Almanca olduğu gibi

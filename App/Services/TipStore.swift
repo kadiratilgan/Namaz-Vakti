@@ -21,19 +21,21 @@ final class TipStore: ObservableObject {
     @Published var purchasing: String?
     @Published var thanked = false
     @Published var failed = false
+    /// The products could not be loaded (usually no internet connection).
+    @Published var unavailable = false
 
-    private var updates: Task<Void, Never>?
+    private static var updates: Task<Void, Never>?
 
-    init() {
-        // Finish any transaction that completes outside the purchase flow (e.g. after Ask to Buy).
-        updates = Task {
+    /// Started at app launch (as Apple recommends): finishes transactions that complete outside the purchase
+    /// flow, e.g. after Ask to Buy, even if the Settings screen is never opened.
+    static func observeTransactions() {
+        guard updates == nil else { return }
+        updates = Task.detached {
             for await result in Transaction.updates {
                 if case .verified(let t) = result { await t.finish() }
             }
         }
     }
-
-    deinit { updates?.cancel() }
 
     func load() async {
         guard products.isEmpty else { return }
@@ -44,9 +46,10 @@ final class TipStore: ObservableObject {
     func price(_ tip: Tip) -> String { products[tip.id]?.displayPrice ?? tip.fallbackPrice }
 
     func buy(_ tip: Tip) async {
-        guard let product = products[tip.id] else { failed = true; return }
         purchasing = tip.id
         defer { purchasing = nil }
+        if products[tip.id] == nil { await load() }   // e.g. the screen was opened while offline
+        guard let product = products[tip.id] else { unavailable = true; return }
         do {
             switch try await product.purchase() {
             case .success(.verified(let t)):
@@ -66,8 +69,6 @@ final class TipStore: ObservableObject {
 
 /// Card at the bottom of Settings.
 struct SupportCard: View {
-    /// Off until the tip products are live in App Store Connect.
-    static let isEnabled = true
 
     @StateObject private var store = TipStore()
     @Environment(\.colorScheme) private var scheme
@@ -101,6 +102,11 @@ struct SupportCard: View {
             Button(Loc.s("Tamam"), role: .cancel) {}
         } message: {
             Text(Loc.s("Lütfen daha sonra tekrar dene."))
+        }
+        .alert(Loc.s("App Store'a ulaşılamadı"), isPresented: $store.unavailable) {
+            Button(Loc.s("Tamam"), role: .cancel) {}
+        } message: {
+            Text(Loc.s("İnternet bağlantını kontrol edip tekrar dene."))
         }
     }
 

@@ -1,75 +1,87 @@
 {
-  "sourceLanguage": "tr",
-  "version": "1.0",
-  "strings": {
-    "CFBundleDisplayName": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Namaz Vakti"
+  "sourceLanguage" : "tr",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namaz Vakti"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Namaz Vakti"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namaz Vakti"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Namaz Vakti"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namaz Vakti"
           }
         }
       }
     },
-    "NSLocationWhenInUseUsageDescription": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Namaz vakitlerini ve kıble yönünü bulunduğun yere göre hesaplamak için konumunu kullanırız. Konumun cihazından çıkmaz."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We use your location to calculate prayer times and the Qibla direction for where you are. Your location never leaves your device."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wir nutzen deinen Standort, um Gebetszeiten und die Qibla-Richtung für deinen Ort zu berechnen. Dein Standort verlässt dein Gerät nicht."
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "NamazVakti"
           }
         }
       }
     },
-    "NSCalendarsFullAccessUsageDescription": {
-      "extractionState": "manual",
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Namaz vakitlerini, istediğin zaman ayrı bir “Namaz Vakti” takvimine eklemek ve güncel tutmak için."
+    "NSCalendarsFullAccessUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um die Gebetszeiten auf Wunsch in einen eigenen Kalender „Namaz Vakti“ einzutragen und aktuell zu halten."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To add the prayer times to a separate “Namaz Vakti” calendar when you ask and keep it up to date."
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To add the prayer times to a separate “Namaz Vakti” calendar when you ask and keep it up to date."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um die Gebetszeiten auf Wunsch in einen eigenen Kalender „Namaz Vakti“ einzutragen und aktuell zu halten."
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namaz vakitlerini, istediğin zaman ayrı bir “Namaz Vakti” takvimine eklemek ve güncel tutmak için."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir nutzen deinen Standort, um Gebetszeiten und die Qibla-Richtung für deinen Ort zu berechnen. Dein Standort verlässt dein Gerät nicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We use your location to calculate prayer times and the Qibla direction for where you are. Your location never leaves your device."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namaz vakitlerini ve kıble yönünü bulunduğun yere göre hesaplamak için konumunu kullanırız. Konumun cihazından çıkmaz."
           }
         }
       }
     }
-  }
+  },
+  "version" : "1.0"
 }

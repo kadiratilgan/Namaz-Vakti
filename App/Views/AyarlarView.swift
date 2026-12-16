@@ -125,10 +125,8 @@ struct AyarlarView: View {
                     .padding(.horizontal, 14)
                 }
 
-                if SupportCard.isEnabled {
-                    SectionTitle(key: "DESTEK")
-                    SupportCard()
-                }
+                SectionTitle(key: "DESTEK")
+                SupportCard()
             }
             .toolbar(.hidden, for: .navigationBar)
         }
@@ -347,15 +345,12 @@ struct KonumView: View {
 
 // MARK: - Legal texts
 
-/// Fill these in before release (German law requires an Impressum for apps offered in the App Store).
 enum LegalInfo {
-    static let name = "[AD SOYAD]"
-    static let address = "[SOKAK NO, POSTA KODU ŞEHİR, ÜLKE]"
     static let email = "katechie@gmx.com"
 }
 
 struct LegalView: View {
-    enum Kind { case privacy, imprint }
+    enum Kind { case privacy }
     let kind: Kind
 
     var body: some View {
@@ -364,9 +359,6 @@ struct LegalView: View {
             case .privacy:
                 ScreenTitle(title: Loc.s("Gizlilik politikası"))
                 Text(Loc.s("Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz. Yakındaki camiler Apple Haritalar ile aranır; bu arama Apple'ın gizlilik koşullarına tabidir."))
-            case .imprint:
-                ScreenTitle(title: Loc.s("Künye (Impressum)"))
-                Text(verbatim: "\(LegalInfo.name)\n\(LegalInfo.address)\nE-Mail: \(LegalInfo.email)")
             }
         }
         .foregroundStyle(Theme.text)

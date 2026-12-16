@@ -73,7 +73,7 @@ struct TakvimView: View {
                     .padding(.vertical, 6).padding(.horizontal, 6)
                     ForEach(days, id: \.self) { day in
                         let today = cal.isDateInToday(day)
-                        let t = state.times(for: day)
+                        let t = state.times(onDay: day)
                         HStack(spacing: 2) {
                             VStack(alignment: .leading, spacing: 0) {
                                 Text(verbatim: "\(cal.component(.day, from: day))").font(.subheadline.bold())
@@ -144,7 +144,7 @@ struct TakvimView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(Fmt.longDate(selected)).font(.headline).foregroundStyle(Theme.text)
                     Text(PrayerEngine.hijriString(selected)).font(.footnote).foregroundStyle(Theme.muted)
-                    if let t = state.times(for: selected) {
+                    if let t = state.times(onDay: selected) {
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
                             ForEach(PrayerKind.allCases) { k in
                                 VStack(alignment: .leading, spacing: 2) {
@@ -178,7 +178,7 @@ struct TakvimView: View {
                 }
                 .font(.system(size: 10, weight: .bold)).foregroundStyle(Theme.muted).padding(.bottom, 8)
                 ForEach(months, id: \.self) { m in
-                    let t = state.times(for: m)
+                    let t = state.times(onDay: m)
                     let rise = t?.time(.sunrise) ?? m, set = t?.time(.maghrib) ?? m
                     let length = set.timeIntervalSince(rise) / (17.5 * 3600)
                     let isCurrent = cal.component(.month, from: m) == currentMonth && cal.component(.year, from: m) == cal.component(.year, from: Date())

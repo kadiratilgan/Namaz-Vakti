@@ -36,7 +36,11 @@ enum NotificationService {
         let sound: String
         let info: [String: String]
         let alwaysAllowed: Bool   // ignores quiet hours (fajr)
+        var priority = 1          // 0: "time has started" · 1: reminders, Friday, Ramadan · 2: holy nights, makruh
     }
+
+    /// iOS keeps at most 64 pending requests. A few are left free for snoozes and the test notification.
+    private static let limit = 60
 
     static func reschedule(place: Place, settings: NotifSettings, special: SpecialReminders) async {
         center.removeAllPendingNotificationRequests()
@@ -45,6 +49,8 @@ enum NotificationService {
 
         let cal = Calendar.current
         let now = Date()
+        // Prayers already marked as performed get no "time is ending" warning.
+        let prayed = SharedStore.get(SharedStore.Key.prayed, as: [String: [String]].self) ?? [:]
         var items: [Pending] = []
 
         for offset in 0..<7 {
@@ -62,26 +68,26 @@ enum NotificationService {
                 items.append(Pending(id: "nv.\(key).\(kind.rawValue).start", date: start,
                                      title: Loc.f("%@ vakti girdi", kind.name),
                                      body: "\(place.city) · \(Fmt.time(start))",
-                                     category: category, sound: s.sound, info: info, alwaysAllowed: kind == .fajr))
+                                     category: category, sound: s.sound, info: info, alwaysAllowed: kind == .fajr, priority: 0))
                 if s.before > 0 {
                     let at = start.addingTimeInterval(TimeInterval(-s.before * 60))
                     items.append(Pending(id: "nv.\(key).\(kind.rawValue).before", date: at,
                                          title: Loc.f("%@ vaktine %lld dk kaldı", kind.name, s.before),
                                          body: "\(place.city) · \(Fmt.time(start))",
-                                         category: nil, sound: "bildirim", info: info, alwaysAllowed: kind == .fajr))
+                                         category: nil, sound: s.sound, info: info, alwaysAllowed: kind == .fajr))
                 }
-                if kind.isFard, s.beforeEnd > 0,
+                if kind.isFard, s.beforeEnd > 0, !(prayed[key]?.contains(kind.rawValue) ?? false),
                    let end = PrayerEngine.endOfTime(for: kind, on: day, place: place) {
                     let at = end.addingTimeInterval(TimeInterval(-s.beforeEnd * 60))
                     items.append(Pending(id: endID(kind: kind, dayKey: key), date: at,
                                          title: Loc.f("%@ vaktinin çıkmasına %lld dk kaldı", kind.name, s.beforeEnd),
                                          body: "\(place.city) · \(Fmt.time(end))",
-                                         category: Category.end, sound: "bildirim", info: info, alwaysAllowed: kind == .fajr))
+                                         category: Category.end, sound: s.sound, info: info, alwaysAllowed: kind == .fajr))
                 }
             }
 
             // Friday prayer
-            if special.friday, cal.component(.weekday, from: day) == 6 {
+            if special.friday, place.calendar.component(.weekday, from: day) == 6 {
                 let prayer = FridayPrayer.time(on: day, times: t, calendar: place.calendar)
                 let at = prayer.addingTimeInterval(-Double(FridayPrayer.reminderBefore) * 60)
                 items.append(Pending(id: "nv.\(key).friday", date: at, title: Loc.s("Cuma namazı"),
@@ -103,32 +109,43 @@ enum NotificationService {
             // Holy nights (from the Umm al-Qura calendar; announced dates can differ by a day)
             if special.holyNights, let name = holyNightKey(on: day) {
                 items.append(Pending(id: "nv.\(key).holy", date: t.time(.maghrib), title: Loc.s(name),
-                                     body: Loc.s("Hayırlı geceler"), category: nil, sound: "bildirim", info: [:], alwaysAllowed: false))
+                                     body: Loc.s("Hayırlı geceler"), category: nil, sound: "bildirim", info: [:], alwaysAllowed: false, priority: 2))
             }
             // Makruh times
             if special.makruh {
                 items.append(Pending(id: "nv.\(key).makruh1", date: t.time(.sunrise), title: Loc.s("Kerahat vakti"),
-                                     body: Loc.s("Güneş doğduktan sonraki yaklaşık 45 dakika"), category: nil, sound: "bildirim", info: [:], alwaysAllowed: false))
+                                     body: Loc.s("Güneş doğduktan sonraki yaklaşık 45 dakika"), category: nil, sound: "bildirim", info: [:], alwaysAllowed: false, priority: 2))
                 items.append(Pending(id: "nv.\(key).makruh2", date: t.time(.maghrib).addingTimeInterval(-45 * 60), title: Loc.s("Kerahat vakti"),
-                                     body: Loc.s("Akşam vaktine kadar namaz kılınması mekruhtur"), category: nil, sound: "bildirim", info: [:], alwaysAllowed: false))
+                                     body: Loc.s("Akşam vaktine kadar namaz kılınması mekruhtur"), category: nil, sound: "bildirim", info: [:], alwaysAllowed: false, priority: 2))
             }
+        }
+
+        // The "time has started" notifications come first, so they keep arriving for a whole week even if the app
+        // is not opened; reminders fill the remaining places, nearest first.
+        let future = items.filter { $0.date > now }
+        var chosen = future.filter { $0.priority == 0 }.sorted { $0.date < $1.date }
+        if chosen.count > limit - 1 { chosen = Array(chosen.prefix(limit - 1)) }
+        for p in future.filter({ $0.priority > 0 }).sorted(by: { ($0.priority, $0.date) < ($1.priority, $1.date) }) {
+            if chosen.count >= limit - 1 { break }
+            chosen.append(p)
+        }
+        // A last note after the final scheduled time: without opening the app no new notifications can be planned.
+        if let last = chosen.filter({ $0.priority == 0 }).map(\.date).max() {
+            chosen.append(Pending(id: "nv.openapp", date: last.addingTimeInterval(120), title: Loc.s("Namaz Vakti"),
+                                  body: Loc.s("Bildirimlerin devam etmesi için uygulamayı aç."), category: nil,
+                                  sound: "bildirim", info: [:], alwaysAllowed: false, priority: 2))
         }
 
         // Nothing is dropped during quiet hours: in northern Europe Isha can be after 23:00 in summer.
         // Reminders in quiet hours arrive silently instead; the prayer-time notifications themselves keep their sound.
-        let upcoming = items
-            .filter { $0.date > now }
-            .sorted { $0.date < $1.date }
-            .prefix(60)
-
-        for p in upcoming {
+        for p in chosen {
             let content = UNMutableNotificationContent()
             content.title = p.title
             content.body = p.body
             content.userInfo = p.info
             if let c = p.category { content.categoryIdentifier = c }
-            let quiet = settings.quietHours && !p.alwaysAllowed && !p.id.hasSuffix(".start") && inQuietHours(p.date)
-            content.sound = quiet ? nil : sound(p.sound, vibrateOnly: settings.vibrateOnly)
+            let quiet = settings.quietHours && !p.alwaysAllowed && p.priority != 0 && inQuietHours(p.date)
+            content.sound = quiet ? nil : sound(p.sound)
             content.interruptionLevel = quiet ? .passive : .timeSensitive
             let comps = cal.dateComponents([.year, .month, .day, .hour, .minute, .second], from: p.date)
             let request = UNNotificationRequest(identifier: p.id, content: content,
@@ -168,9 +185,10 @@ enum NotificationService {
         return m >= 23 * 60 || m < 4 * 60 + 30
     }
 
-    /// Custom adhan sounds are used when the files are in the app bundle (see README); otherwise the default sound.
-    private static func sound(_ name: String, vibrateOnly: Bool) -> UNNotificationSound? {
-        if vibrateOnly || name == "titresim" { return nil }
+    /// "sessiz" (and the older "titresim") shows the notification without sound. Custom adhan sounds are used
+    /// when the files are in the app bundle; otherwise the default sound.
+    private static func sound(_ name: String) -> UNNotificationSound? {
+        if name == "sessiz" || name == "titresim" { return nil }
         let file: String? = name == "ezan" ? "ezan.caf" : name == "kisa" ? "ezan_kisa.caf" : nil
         if let file, Bundle.main.url(forResource: file, withExtension: nil) != nil {
             return UNNotificationSound(named: UNNotificationSoundName(file))

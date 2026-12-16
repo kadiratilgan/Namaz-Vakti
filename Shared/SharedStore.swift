@@ -35,22 +35,11 @@ enum SharedStore {
         static let language = "appLanguage"      // "oto", "tr", "en", "de"
         static let theme = "theme"               // "sistem", "acik", "koyu"
         static let prayed = "prayed"             // [dayKey: [PrayerKind.rawValue]]
-        static let kaza = "kaza"                 // [name: count]
-        static let fasting = "fasting"           // [dayKey: "tuttu" | "kaza"]
         static let notif = "notifSettings"
         static let special = "specialReminders"
         static let liveActivity = "liveActivity"
         static let dynamicIsland = "dynamicIsland"
-        static let travelMode = "travelMode"
-        static let travelNotify = "travelNotify"
-        static let travelDistance = "travelDistance"
-        static let travelSafar = "travelSafar"
-        static let recentCities = "recentCities"
-        static let ramadanAuto = "ramadanAuto"
-        static let zikir = "zikirState"
-        static let zikirHaptics = "zikirHaptics"
         static let onboarded = "onboarded"
-        static let siriSuggestions = "siriSuggestions"
         static let calcMethod = "calcMethod"
         static let asrMethod = "asrMethod"
     }
@@ -96,22 +85,24 @@ struct PrayerNotifSetting: Codable, Equatable {
     var on: Bool
     var before: Int      // minutes before the time starts, 0 = off
     var beforeEnd: Int   // minutes before the time ends, 0 = off
-    var sound: String    // "bildirim" or "titresim" (older values "ezan"/"kisa" play the default sound)
+    var sound: String    // "bildirim" or "sessiz" (older "titresim" = sessiz; "ezan"/"kisa" play the default sound)
+
+    /// Shown on screen only: no sound. iPhone vibrates for a notification only when it plays a sound
+    /// (or when the phone itself is on silent), so a separate "vibrate" option is not possible.
+    var isSilent: Bool { sound == "sessiz" || sound == "titresim" }
 }
 
 struct NotifSettings: Codable, Equatable {
     var master: Bool = true
     var perPrayer: [String: PrayerNotifSetting] = [
-        PrayerKind.fajr.rawValue: .init(on: true, before: 30, beforeEnd: 0, sound: "bildirim"),
+        PrayerKind.fajr.rawValue: .init(on: true, before: 15, beforeEnd: 0, sound: "bildirim"),
         PrayerKind.sunrise.rawValue: .init(on: false, before: 0, beforeEnd: 0, sound: "bildirim"),
-        PrayerKind.dhuhr.rawValue: .init(on: true, before: 15, beforeEnd: 30, sound: "bildirim"),
-        PrayerKind.asr.rawValue: .init(on: true, before: 15, beforeEnd: 30, sound: "bildirim"),
-        PrayerKind.maghrib.rawValue: .init(on: true, before: 10, beforeEnd: 15, sound: "bildirim"),
-        PrayerKind.isha.rawValue: .init(on: true, before: 15, beforeEnd: 45, sound: "bildirim")
+        PrayerKind.dhuhr.rawValue: .init(on: true, before: 15, beforeEnd: 0, sound: "bildirim"),
+        PrayerKind.asr.rawValue: .init(on: true, before: 15, beforeEnd: 0, sound: "bildirim"),
+        PrayerKind.maghrib.rawValue: .init(on: true, before: 15, beforeEnd: 0, sound: "bildirim"),
+        PrayerKind.isha.rawValue: .init(on: true, before: 15, beforeEnd: 0, sound: "bildirim")
     ]
     var quietHours: Bool = true
-    var showRemaining: Bool = true
-    var vibrateOnly: Bool = false
 
     func setting(_ kind: PrayerKind) -> PrayerNotifSetting {
         perPrayer[kind.rawValue] ?? .init(on: true, before: 0, beforeEnd: 0, sound: "bildirim")

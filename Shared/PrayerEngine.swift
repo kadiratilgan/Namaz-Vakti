@@ -147,6 +147,25 @@ enum CalcMethod: String, CaseIterable, Identifiable {
     static var stored: CalcMethod {
         CalcMethod(rawValue: SharedStore.defaults.string(forKey: SharedStore.Key.calcMethod) ?? "") ?? .turkey
     }
+
+    /// The method most mosques use in the phone's region; chosen once, on the first launch.
+    static func regionDefault(_ region: String? = Locale.current.region?.identifier) -> CalcMethod {
+        switch region ?? "" {
+        case "TR", "DE", "AT", "NL", "BE", "CH", "LU", "AZ", "CY": return .turkey
+        case "FR": return .france
+        case "GB", "IE": return .moonsightingCommittee
+        case "US", "CA": return .northAmerica
+        case "SA", "BH", "OM", "YE": return .ummAlQura
+        case "AE": return .dubai
+        case "KW": return .kuwait
+        case "QA": return .qatar
+        case "EG", "SD", "LY", "SY", "LB", "IQ", "JO", "PS": return .egyptian
+        case "PK", "IN", "BD", "AF": return .karachi
+        case "SG", "MY", "ID", "BN": return .singapore
+        case "IR": return .tehran
+        default: return .muslimWorldLeague
+        }
+    }
 }
 
 /// Asr (ikindi) time: first shadow length (Shafi'i, Maliki, Hanbali — also used by Diyanet) or double (Hanafi).

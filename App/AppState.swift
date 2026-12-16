@@ -37,8 +37,16 @@ final class AppState: ObservableObject {
     func togglePrayed(_ kind: PrayerKind, on day: Date) {
         let key = SharedStore.dayKey(day)
         var list = prayed[key] ?? []
-        if let i = list.firstIndex(of: kind.rawValue) { list.remove(at: i) } else { list.append(kind.rawValue) }
-        prayed[key] = list.isEmpty ? nil : list
+        if let i = list.firstIndex(of: kind.rawValue) {
+            list.remove(at: i)
+            prayed[key] = list.isEmpty ? nil : list
+            reschedule()   // brings back the "time is ending" warning
+        } else {
+            list.append(kind.rawValue)
+            prayed[key] = list
+            // Already prayed: no "time is ending" warning for this prayer.
+            NotificationService.removeEndWarning(kind: kind, day: day)
+        }
     }
 
     /// Number of the five daily prayers marked on a day.
@@ -47,6 +55,16 @@ final class AppState: ObservableObject {
     }
 
     init() {
+        // First launch: pick the method used in the phone's region. Earlier users who never changed it keep
+        // Diyanet, which was the default until 1.2, so their times do not shift after the update.
+        if d.string(forKey: K.calcMethod) == nil {
+            let isNewUser = !d.bool(forKey: K.onboarded)
+            let method = isNewUser ? CalcMethod.regionDefault() : .turkey
+            d.set(method.rawValue, forKey: K.calcMethod)
+            if isNewUser, method == .karachi, d.string(forKey: K.asrMethod) == nil {
+                d.set(AsrMethod.hanafi.rawValue, forKey: K.asrMethod)   // South Asia mostly follows the Hanafi asr
+            }
+        }
         language = d.string(forKey: K.language) ?? "oto"
         prayed = SharedStore.get(K.prayed, as: [String: [String]].self) ?? [:]
         theme = d.string(forKey: K.theme) ?? "sistem"
@@ -94,6 +112,9 @@ final class AppState: ObservableObject {
     }
 
     func times(for day: Date) -> DayTimes? { PrayerEngine.times(for: day, place: place) }
+    /// Times for a calendar day as the phone counts days (calendar and imsakiye lists). Using the phone's calendar
+    /// here keeps a manually chosen city in another time zone from showing the previous or next day.
+    func times(onDay day: Date) -> DayTimes? { PrayerEngine.times(for: day, place: place, calendar: .current) }
     func moment(at now: Date) -> PrayerMoment? { PrayerEngine.moment(at: now, place: place) }
 
     // MARK: Location

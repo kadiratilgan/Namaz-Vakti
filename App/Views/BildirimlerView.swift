@@ -16,7 +16,7 @@ struct BildirimlerView: View {
             SectionTitle(key: "ÖZEL HATIRLATMALAR")
             Card(padding: 0) {
                 VStack(spacing: 0) {
-                    ToggleRow(title: Loc.s("Cuma namazı"), subtitle: Loc.s("Cuma günü öğleden 45 dk önce"), isOn: $state.special.friday)
+                    ToggleRow(title: Loc.s("Cuma namazı"), subtitle: fridaySubtitle, isOn: $state.special.friday)
                     RowDivider()
                     ToggleRow(title: Loc.s("Sahur (Ramazan)"), subtitle: Loc.s("İmsaktan 45 dk önce uyandırır"), isOn: $state.special.suhoor)
                     RowDivider()
@@ -33,8 +33,6 @@ struct BildirimlerView: View {
             Card(padding: 0) {
                 VStack(spacing: 0) {
                     ToggleRow(title: Loc.s("Sessiz saatler"), subtitle: Loc.s("23:00 – 04:30 arası hatırlatmalar sessiz gelir; vakit girdi bildirimleri her zaman sesli"), isOn: $state.notif.quietHours)
-                    RowDivider()
-                    ToggleRow(title: Loc.s("Sessiz modda titreşim"), subtitle: Loc.s("Bildirimler ses çalmaz, yalnızca titreşir"), isOn: $state.notif.vibrateOnly)
                 }
                 .padding(.horizontal, 14)
             }
@@ -48,10 +46,18 @@ struct BildirimlerView: View {
                     .foregroundStyle(Theme.accent)
             }
             .buttonStyle(.plain)
-            Text(Loc.s("Ezan sesi için uygulamaya lisanslı ses dosyaları eklenmelidir; eklenmezse iPhone'un bildirim sesi çalar."))
+            Text(Loc.s("Titreşim için iPhone'u sessize al; bildirimler o zaman titreşimle gelir."))
                 .font(.caption).foregroundStyle(Theme.muted)
         }
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// The real reminder setting, e.g. "30 min before Friday prayer (13:15)".
+    private var fridaySubtitle: String {
+        guard let m = state.fridayMinutes else { return Loc.f("Cuma günü öğleden %lld dk önce", state.fridayBefore) }
+        let cal = state.place.calendar
+        let time = cal.date(byAdding: .minute, value: m, to: cal.startOfDay(for: Date())) ?? Date()
+        return Loc.f("Cuma namazından %lld dk önce (%@)", state.fridayBefore, Fmt.time(time))
     }
 
     private func binding(_ kind: PrayerKind) -> Binding<PrayerNotifSetting> {
@@ -59,6 +65,11 @@ struct BildirimlerView: View {
             get: { state.notif.setting(kind) },
             set: { var n = state.notif; n.perPrayer[kind.rawValue] = $0; state.notif = n }
         )
+    }
+
+    /// The older "titresim" value is shown (and saved) as "sessiz".
+    private func soundBinding(_ b: Binding<PrayerNotifSetting>) -> Binding<String> {
+        Binding(get: { b.wrappedValue.isSilent ? "sessiz" : "bildirim" }, set: { b.wrappedValue.sound = $0 })
     }
 
     private func summary(_ s: PrayerNotifSetting, kind: PrayerKind) -> String {
@@ -73,7 +84,7 @@ struct BildirimlerView: View {
         switch s {
         case "ezan": return "Ezan"
         case "kisa": return "Kısa ezan"
-        case "titresim": return "Titreşim"
+        case "sessiz", "titresim": return "Sessiz"
         default: return "Bildirim"
         }
     }
@@ -119,7 +130,7 @@ struct BildirimlerView: View {
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text(Loc.s("Ses")).font(.subheadline.weight(.semibold))
-                        ChipPicker(options: ["bildirim", "titresim"].map { ($0, Loc.s(soundKey($0))) }, selection: b.sound)
+                        ChipPicker(options: ["bildirim", "sessiz"].map { ($0, Loc.s(soundKey($0))) }, selection: soundBinding(b))
                     }
                 }
                 .foregroundStyle(Theme.text)
