@@ -11,7 +11,7 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
 ### Plan notları
 1. **Geliştiriciye destek butonu**
    - App Store Connect'te 3 tüketilebilir ürün: `com.kadiratilgan.namazvakti.tip.coffee` (4,99 €), `.meal` Orta Destek (13,99 €), `.develop` Süper Destek (29,99 €); coffee = Küçük Destek
-   - Bağış adları (Küçük/Orta/Süper Destek, EN Tip, DE Trinkgeld) + yeni inceleme görseli (6-Destek.png) yüklendi. 15 Ara: Süper ve Küçük Destek incelemeye gönderildi. **BEKLEYEN: Orta Destek** taslakta (Apple aynı anda en fazla 2 gönderime izin veriyor) — biri onaylanınca Orta Destek sayfasından Submit for Review
+   - Bağış adları (Küçük/Orta/Süper Destek, EN Tip, DE Trinkgeld) + yeni inceleme görseli (6-Destek.png) yüklendi. 15 Ara: Süper ve Küçük Destek incelemeye gönderildi. Süper/Küçük onaylandı (17 Ara); Orta Destek 1.3 ile gönderildi
    - `SupportCard.isEnabled = true` (App/Services/TipStore.swift)
    - Ürünler build ile birlikte incelemeye gönderilecek
 2. **Tasarlanmış mağaza görselleri** (TR/DE/EN): marka renkli arka plan, başlık, iPhone çerçevesi; 4–5 görsel, 1206×2622
@@ -27,7 +27,7 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
 - Eski/kullanılmayan kod temizlendi (künye, eski ayar anahtarları)
 - ASC: 1.3 sürümü oluşturuldu (id 8a85e04a…), ana dil İngilizce, Yenilikler TR/EN/DE, inceleme notu, yeni EN ekran görüntüleri ✓
 - Build 8 yüklendi ve 1.3'e bağlandı; 1.3 + Orta Destek aynı taslak gönderimde (ed8c90cd), durum Ready for Review
-- BEKLEYEN: Süper/Küçük Destek'ten biri onaylanınca taslaktan **Submit for Review** (kullanıcı basar)
+- 17 Ara: Süper ve Küçük Destek adları onaylandı. 1.3 + Orta Destek incelemeye gönderildi (Waiting for Review)
 
 ## 1.2 (build 7) — onaylandı, App Store’da yayında (14 Ara 2026)
 - Destek butonları: Küçük Destek (4,99 €), Orta Destek (13,99 €), Süper Destek (29,99 €) – ürün kimlikleri aynı
