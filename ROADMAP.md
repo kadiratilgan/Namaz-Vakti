@@ -15,7 +15,7 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
    - `SupportCard.isEnabled = true` (App/Services/TipStore.swift)
    - Ürünler build ile birlikte incelemeye gönderilecek
 2. **Tasarlanmış mağaza görselleri** (TR/DE/EN): marka renkli arka plan, başlık, iPhone çerçevesi; 4–5 görsel, 1206×2622
-## 1.3 (hazırlanıyor — build 8)
+## 1.3 (build 8) — onaylandı, App Store’da yayında (17 Ara 2026)
 - Bildirimler: önce 7 günün "vakit girdi" bildirimleri planlanır (uygulama açılmasa da bir hafta gelir), sonra hatırlatmalar; son bildirimden sonra "uygulamayı aç" notu
 - Kılındı işaretlenen vaktin "vakit çıkmadan" uyarısı iptal edilir
 - Yeni kullanıcı varsayılanı: her vakit 15 dk kala + vakit girdi; "çıkmadan" kapalı
@@ -27,7 +27,7 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
 - Eski/kullanılmayan kod temizlendi (künye, eski ayar anahtarları)
 - ASC: 1.3 sürümü oluşturuldu (id 8a85e04a…), ana dil İngilizce, Yenilikler TR/EN/DE, inceleme notu, yeni EN ekran görüntüleri ✓
 - Build 8 yüklendi ve 1.3'e bağlandı; 1.3 + Orta Destek aynı taslak gönderimde (ed8c90cd), durum Ready for Review
-- 17 Ara: Süper ve Küçük Destek adları onaylandı. 1.3 + Orta Destek gönderildi; yanlışlıkla eski 1.2 (8) build bağlandığı için Apple ITMS-90062 ile geri çevirdi. Doğru build 1.3 (8) (id 7c52367a…) bağlandı, 20:14'te yeniden gönderildi (Waiting for Review).
+- 17 Ara: Süper ve Küçük Destek adları onaylandı. 1.3 + Orta Destek gönderildi; yanlışlıkla eski 1.2 (8) build bağlandığı için Apple ITMS-90062 ile geri çevirdi. Doğru build 1.3 (8) (id 7c52367a…) bağlandı, 20:14'te yeniden gönderildi; 17 Ara akşamı 1.3 ve Orta Destek ONAYLANDI.
 - NOT: ASC'de 1.2 sürümüne ait fazladan bir build 8 var (13 Ara). Build bağlarken sürüm (preReleaseVersion) da kontrol edilmeli; sonraki build numarası 9 olmalı.
 
 ## 1.2 (build 7) — onaylandı, App Store’da yayında (14 Ara 2026)
