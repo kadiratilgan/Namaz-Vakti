@@ -185,7 +185,7 @@ final class AppState: ObservableObject {
     }
 
     func refreshAll() {
-        if autoLocation { location.requestOnce() }
+        if autoLocation { location.refreshIfAuthorized() }
         afterChange(delay: 2)
     }
 }

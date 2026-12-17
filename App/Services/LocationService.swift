@@ -28,6 +28,13 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
         manager.requestWhenInUseAuthorization()
     }
 
+    /// Updates the location only if permission was already given. Used when the app opens, so the
+    /// permission dialog never appears by itself before the user taps "Konuma izin ver" in onboarding.
+    func refreshIfAuthorized() {
+        if isAuthorized { manager.requestLocation() }
+    }
+
+    /// For a user action (e.g. turning on automatic location): asks for permission if it was never asked.
     func requestOnce() {
         if authorization == .notDetermined {
             manager.requestWhenInUseAuthorization()
