@@ -45,6 +45,8 @@ struct RamazanImsakiye: View {
                 .padding(18).frame(maxWidth: .infinity, alignment: .leading)
                 .background { HeroBackground(cornerRadius: 22) }
 
+                FastCountdownCard()
+
                 Button {
                     // Build the file first, on the main thread, then open the share sheet with a ready URL.
                     if let url = try? pdf(list).write() { shareFile = SharedFile(url: url) }
@@ -228,5 +230,80 @@ private struct ImsakiyePage: View {
         .frame(height: isHeader ? 20 : 21)
         .background(isHeader ? bordo : index % 2 == 1 ? stripe : .white,
                     in: RoundedRectangle(cornerRadius: isHeader ? 5 : 0))
+    }
+}
+
+/// During Ramadan: time left until iftar (daytime) or until imsak, the end of suhoor (night).
+/// Hidden outside Ramadan, and on the evening before Eid. In Debug builds it is always shown, for testing.
+private struct FastCountdownCard: View {
+    @Environment(\.colorScheme) private var scheme
+    @EnvironmentObject private var state: AppState
+
+    private struct Target {
+        let isIftar: Bool
+        let date: Date
+        let start: Date   // for the progress bar
+    }
+
+    private func isRamadan(_ date: Date) -> Bool {
+        #if DEBUG
+        return true
+        #else
+        return PrayerEngine.isRamadan(date)
+        #endif
+    }
+
+    private func target(at now: Date) -> Target? {
+        guard let today = state.times(for: now) else { return nil }
+        let imsak = today.time(.fajr), iftar = today.time(.maghrib)
+        if isRamadan(now) {
+            if now < imsak {
+                let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: now) ?? now
+                let start = state.times(for: yesterday)?.time(.maghrib) ?? imsak.addingTimeInterval(-8 * 3600)
+                return Target(isIftar: false, date: imsak, start: start)
+            }
+            if now < iftar { return Target(isIftar: true, date: iftar, start: imsak) }
+        }
+        // After iftar: suhoor for tomorrow, if tomorrow is still Ramadan (this also covers the first night).
+        guard let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: now), isRamadan(tomorrow),
+              let next = state.times(for: tomorrow) else { return nil }
+        return Target(isIftar: false, date: next.time(.fajr), start: iftar)
+    }
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { ctx in
+            if let t = target(at: ctx.date) {
+                let total = max(t.date.timeIntervalSince(t.start), 1)
+                let done = min(max(ctx.date.timeIntervalSince(t.start) / total, 0), 1)
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 8) {
+                        Image(systemName: t.isIftar ? "sunset.fill" : "moon.stars.fill")
+                        Text(Loc.s(t.isIftar ? "İftara Kalan" : "İmsaka Kalan"))
+                            .font(.subheadline.weight(.semibold))
+                        Spacer()
+                        Text(t.isIftar ? Loc.f("İftar %@", Fmt.time(t.date)) : Loc.f("İmsak vakti %@", Fmt.time(t.date)))
+                            .font(.subheadline.weight(.semibold)).monospacedDigit()
+                    }
+                    .foregroundStyle(scheme == .light ? Theme.bordo : Theme.goldText)
+                    Text(Fmt.countdown(t.date.timeIntervalSince(ctx.date)))
+                        .font(.system(size: 44, weight: .bold, design: .rounded)).monospacedDigit()
+                        .foregroundStyle(scheme == .light ? Theme.deep : Theme.cream)
+                    GeometryReader { geo in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill((scheme == .light ? Theme.bordo : Theme.cream).opacity(0.15))
+                            Capsule().fill(Theme.gold).frame(width: geo.size.width * done)
+                        }
+                    }
+                    .frame(height: 6)
+                    if !t.isIftar {
+                        Text(Loc.s("Sahur imsak vaktinde biter."))
+                            .font(.caption).foregroundStyle(scheme == .light ? Theme.goldInk : Theme.goldText)
+                    }
+                }
+                .padding(18).frame(maxWidth: .infinity, alignment: .leading)
+                .background { HeroBackground(cornerRadius: 22) }
+                .accessibilityElement(children: .combine)
+            }
+        }
     }
 }

@@ -17,6 +17,7 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
 2. **Tasarlanmış mağaza görselleri** (TR/DE/EN): marka renkli arka plan, başlık, iPhone çerçevesi; 4–5 görsel, 1206×2622
 ## 1.4 (hazırlanıyor — build 9)
 - İlk açılışta konum izni penceresi, karşılama ekranındaki "Konuma izin ver" düğmesine basılmadan kendiliğinden açılıyordu (açılışta refreshAll → requestOnce). Düzeltildi: açılışta konum yalnızca izin zaten verilmişse güncellenir (LocationService.refreshIfAuthorized).
+- Takvim › Ramazan: Ramazan boyunca üstte iftara / imsaka kalan süre kartı (ilerleme çubuklu). Bayram arifesi akşamı gizlenir. Debug derlemede (Xcode Run) her zaman görünür, test için; App Store derlemesinde yalnızca Ramazan'da.
 
 ## 1.3 (build 8) — onaylandı, App Store’da yayında (17 Ara 2026)
 - Bildirimler: önce 7 günün "vakit girdi" bildirimleri planlanır (uygulama açılmasa da bir hafta gelir), sonra hatırlatmalar; son bildirimden sonra "uygulamayı aç" notu

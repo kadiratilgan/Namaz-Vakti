@@ -6971,6 +6971,29 @@
         }
       }
     },
+    "Sahur imsak vaktinde biter." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Suhur endet mit Imsak."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suhoor ends at imsak."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sahur imsak vaktinde biter."
+          }
+        }
+      }
+    },
     "Sahura kalan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10398,6 +10421,29 @@
         }
       }
     },
+    "İftar %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iftar %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iftar %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İftar %@"
+          }
+        }
+      }
+    },
     "İftar %@ · %lld. gün" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10532,6 +10578,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İftar ve sahur geri sayımı; Ramazan dışında sıradaki vakit"
+          }
+        }
+      }
+    },
+    "İftara Kalan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis zum Iftar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Until Iftar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İftara Kalan"
           }
         }
       }
@@ -10743,6 +10812,29 @@
         }
       }
     },
+    "İmsak vakti %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imsak %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imsak %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmsak %@"
+          }
+        }
+      }
+    },
     "İmsak'a kalan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10762,6 +10854,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "İmsak'a Kalan"
+          }
+        }
+      }
+    },
+    "İmsaka Kalan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis Imsak"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Until Imsak"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmsaka Kalan"
           }
         }
       }
