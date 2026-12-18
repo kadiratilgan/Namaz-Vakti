@@ -11,7 +11,7 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
 ### Plan notları
 1. **Geliştiriciye destek butonu**
    - App Store Connect'te 3 tüketilebilir ürün: `com.kadiratilgan.namazvakti.tip.coffee` (4,99 €), `.meal` Orta Destek (13,99 €), `.develop` Süper Destek (29,99 €); coffee = Küçük Destek
-   - Bağış adları (Küçük/Orta/Süper Destek, EN Tip, DE Trinkgeld) + yeni inceleme görseli (6-Destek.png) yüklendi. 15 Ara: Süper ve Küçük Destek incelemeye gönderildi. Süper/Küçük onaylandı (17 Ara); Orta Destek 1.3 ile gönderildi
+   - Bağış adları (Küçük/Orta/Süper Destek, EN Tip, DE Trinkgeld) + yeni inceleme görseli (AppStore-Ekranlar/Destek-inceleme.png) yüklendi. 15 Ara: Süper ve Küçük Destek incelemeye gönderildi. Süper/Küçük onaylandı (17 Ara); Orta Destek 1.3 ile gönderildi
    - `SupportCard.isEnabled = true` (App/Services/TipStore.swift)
    - Ürünler build ile birlikte incelemeye gönderilecek
 2. **Tasarlanmış mağaza görselleri** (TR/DE/EN): marka renkli arka plan, başlık, iPhone çerçevesi; 4–5 görsel, 1206×2622
