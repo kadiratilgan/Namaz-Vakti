@@ -43,9 +43,7 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
 - Yayın öncesi: App Store Connect'te bağış ürünlerinin adları güncellenecek (TR Küçük/Orta/Süper Destek, EN Small/Medium/Super Tip, DE Kleines/Mittleres/Großes Trinkgeld)
 
 ## Sonraki sürümler
-- **iPhone Duo uyumu**
-  - Duo simülatöründe iç (7,6") ve dış ekranı test et
-  - Gerekirse yatay mod ve geniş ekran düzeni (ör. Vakitler + Takvim yan yana)
+- Planlanmış özellik yok. (iPhone Duo desteği düşünülmüyor — 18 Ara 2026; Android sonraya bırakıldı.)
 
 ## Reklam
 - Apple Ads: 31 ülke (Avrupa + Türkiye), 5 €/gün, 30 gün, CPT ≤ 0,60 €, 20 anahtar kelime (TR/DE/EN)
