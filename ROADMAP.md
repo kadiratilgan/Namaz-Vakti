@@ -15,7 +15,7 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
    - `SupportCard.isEnabled = true` (App/Services/TipStore.swift)
    - Ürünler build ile birlikte incelemeye gönderilecek
 2. **Tasarlanmış mağaza görselleri** (TR/DE/EN): marka renkli arka plan, başlık, iPhone çerçevesi; 4–5 görsel, 1206×2622
-## 1.4 (build 9) — ASC sürümü açıldı (id 93d80568…), Yenilikler (TR/EN/DE): Ramazan sekmesinde iftara/imsaka kalan süre + hata düzeltmeleri ve iyileştirmeler, inceleme notu güncel; sıradaki: Archive → yükle → bağla (sürüm 1.4 olduğunu kontrol et!) → gönder
+## 1.4 (build 9) — ASC sürümü açıldı (id 93d80568…), Yenilikler (TR/EN/DE): Ramazan sekmesinde iftara/imsaka kalan süre + hata düzeltmeleri ve iyileştirmeler, inceleme notu güncel. Archive hazır: Masaüstü › Namaz Vakti Projem › Yayin › NamazVakti-1.4-9.xcarchive (Xcode Organizer'da da var). Yükleme yapılamadı: Xcode'da Apple hesabı oturumu kapalı (Xcode › Settings › Accounts). Sıradaki: hesap ekle → Distribute App → 1.4'e bağla (sürüm 1.4 olduğunu kontrol et!) → gönder
 - İlk açılışta konum izni penceresi, karşılama ekranındaki "Konuma izin ver" düğmesine basılmadan kendiliğinden açılıyordu (açılışta refreshAll → requestOnce). Düzeltildi: açılışta konum yalnızca izin zaten verilmişse güncellenir (LocationService.refreshIfAuthorized).
 - Takvim › Ramazan: Ramazan boyunca üstte iftara / imsaka kalan süre kartı (ilerleme çubuklu). Bayram arifesi akşamı gizlenir. Debug derlemede (Xcode Run) her zaman görünür, test için; App Store derlemesinde yalnızca Ramazan'da.
 
