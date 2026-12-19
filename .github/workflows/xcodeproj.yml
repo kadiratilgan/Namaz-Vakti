@@ -1,0 +1,20 @@
+name: Generate Xcode project
+
+# Run by hand: creates NamazVakti.xcodeproj from project.yml (XcodeGen) and offers it for download.
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NamazVakti-xcodeproj
+          path: NamazVakti.xcodeproj
