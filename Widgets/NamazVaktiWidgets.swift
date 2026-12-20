@@ -72,43 +72,41 @@ struct NextPrayerView: View {
         }
     }
 
+    /// Small: city · time left · next prayer. Plain layout without background decoration, so it reads at a glance.
     private var small: some View {
         VStack(alignment: .leading, spacing: 0) {
             if let m = entry.moment {
-                HStack(spacing: 5) {
-                    Image(systemName: m.current.symbol).font(.caption2.weight(.bold))
+                HStack(spacing: 4) {
+                    Image(systemName: "location.fill").font(.system(size: 9, weight: .bold))
                     Text(verbatim: entry.place.city).font(.caption2.weight(.semibold)).lineLimit(1)
                 }
                 .foregroundStyle(p.sub)
                 Spacer(minLength: 0)
-                Text(Loc.s(m.next.untilKey)).font(.caption.weight(.medium)).foregroundStyle(p.ink.opacity(0.75))
+                Text(Loc.s(m.next.untilKey)).font(.caption.weight(.medium)).foregroundStyle(p.sub)
                     .lineLimit(1).minimumScaleFactor(0.8)
                 Countdown(to: m.nextDate)
-                    .font(.system(size: 30, weight: .bold, design: .rounded))
-                    .foregroundStyle(p.ink)
+                    .font(.system(size: 32, weight: .bold, design: .rounded))
+                    .foregroundStyle(p.gold)
                     .lineLimit(1).minimumScaleFactor(0.6)
                 Spacer(minLength: 0)
                 GeometryReader { g in
                     ZStack(alignment: .leading) {
-                        Capsule().fill(p.ink.opacity(0.18))
-                        Capsule().fill(p.gold).frame(width: max(6, g.size.width * m.progress(at: entry.date)))
+                        Capsule().fill(p.ink.opacity(0.15))
+                        Capsule().fill(p.gold).frame(width: max(5, g.size.width * m.progress(at: entry.date)))
                     }
                 }
-                .frame(height: 5)
+                .frame(height: 4)
                 .padding(.bottom, 8)
-                HStack(alignment: .firstTextBaseline) {
-                    Text(m.next.name).font(.subheadline.weight(.bold))
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Image(systemName: m.next.symbol).font(.caption.weight(.semibold)).foregroundStyle(p.gold)
+                    Text(m.next.name).font(.subheadline.weight(.bold)).lineLimit(1).minimumScaleFactor(0.8)
                     Spacer(minLength: 4)
                     Text(Fmt.time(m.nextDate)).font(.system(.subheadline, design: .rounded).weight(.bold)).monospacedDigit()
-                        .foregroundStyle(p.gold)
                 }
                 .foregroundStyle(p.ink)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .background(alignment: .topTrailing) {
-            MosqueMark().frame(width: 64, height: 64).colorMultiply(p.light ? .white : Theme.bordo).opacity(p.light ? 0.12 : 0.35).offset(x: 14, y: -10)
-        }
     }
 
     private var medium: some View {
