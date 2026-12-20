@@ -358,7 +358,7 @@ struct LegalView: View {
             switch kind {
             case .privacy:
                 ScreenTitle(title: Loc.s("Gizlilik politikası"))
-                Text(Loc.s("Namaz Vakti kişisel veri toplamaz. Konumun yalnızca cihazında, namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır ve hiçbir sunucuya gönderilmez. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz. Yakındaki camiler Apple Haritalar ile aranır; bu arama Apple'ın gizlilik koşullarına tabidir."))
+                Text(Loc.s("Namaz Vakti kişisel veri toplamaz. Konumun namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır; son konumun, internet olmadan da vakitleri gösterebilmek için yalnızca cihazında saklanır ve hiçbir sunucuya gönderilmez. Namaz takibi kayıtların ve ayarların da yalnızca cihazında kalır. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz. Yakındaki camiler Apple Haritalar ile aranır; bu arama Apple'ın gizlilik koşullarına tabidir. Bağışlar Apple üzerinden ödenir; ödeme bilgilerini görmeyiz."))
             }
         }
         .foregroundStyle(Theme.text)

@@ -37,10 +37,12 @@ final class TipStore: ObservableObject {
         }
     }
 
+    /// Loads the tips that are still missing (also after a partial load, e.g. a weak connection).
     func load() async {
-        guard products.isEmpty else { return }
-        let list = (try? await Product.products(for: Self.tips.map(\.id))) ?? []
-        products = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
+        let missing = Self.tips.map(\.id).filter { products[$0] == nil }
+        guard !missing.isEmpty else { return }
+        let list = (try? await Product.products(for: missing)) ?? []
+        for p in list { products[p.id] = p }
     }
 
     func price(_ tip: Tip) -> String { products[tip.id]?.displayPrice ?? tip.fallbackPrice }

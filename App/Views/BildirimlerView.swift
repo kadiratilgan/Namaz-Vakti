@@ -4,6 +4,7 @@ struct BildirimlerView: View {
     @EnvironmentObject private var state: AppState
     @State private var open: PrayerKind? = .asr
     @State private var tested = false
+    @State private var blocked = false
 
     var body: some View {
         ScreenScroll {
@@ -37,8 +38,13 @@ struct BildirimlerView: View {
                 .padding(.horizontal, 14)
             }
             Button {
-                NotificationService.sendNow(title: Loc.f("%@ vakti girdi", PrayerKind.asr.name), body: "\(state.place.city) · " + Loc.s("Test bildirimi"))
-                tested = true
+                Task {
+                    // Only claim success when iOS actually allows notifications for the app.
+                    guard await NotificationService.isAllowed() else { blocked = true; tested = false; return }
+                    NotificationService.sendNow(title: Loc.f("%@ vakti girdi", PrayerKind.asr.name), body: "\(state.place.city) · " + Loc.s("Test bildirimi"))
+                    blocked = false
+                    tested = true
+                }
             } label: {
                 Text(Loc.s(tested ? "Test bildirimi gönderildi ✓" : "Test bildirimi gönder"))
                     .font(.headline).frame(maxWidth: .infinity, minHeight: 50)
@@ -46,6 +52,16 @@ struct BildirimlerView: View {
                     .foregroundStyle(Theme.accent)
             }
             .buttonStyle(.plain)
+            if blocked {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(Loc.s("Bildirimler kapalı. Namaz Vakti'nin bildirim göndermesine iPhone Ayarlar'ından izin ver."))
+                        .font(.footnote).foregroundStyle(Theme.text)
+                    Button(Loc.s("Ayarları Aç")) {
+                        if let url = URL(string: UIApplication.openNotificationSettingsURLString) { UIApplication.shared.open(url) }
+                    }
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Theme.accent)
+                }
+            }
             Text(Loc.s("Titreşim için iPhone'u sessize al; bildirimler o zaman titreşimle gelir."))
                 .font(.caption).foregroundStyle(Theme.muted)
         }

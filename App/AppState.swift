@@ -30,12 +30,15 @@ final class AppState: ObservableObject {
 
     let location = LocationService()
 
+    /// Days are counted in the chosen city's time zone, like the prayer times themselves.
+    private func trackerKey(_ day: Date) -> String { SharedStore.dayKey(day, calendar: place.calendar) }
+
     func isPrayed(_ kind: PrayerKind, on day: Date) -> Bool {
-        prayed[SharedStore.dayKey(day)]?.contains(kind.rawValue) ?? false
+        prayed[trackerKey(day)]?.contains(kind.rawValue) ?? false
     }
 
     func togglePrayed(_ kind: PrayerKind, on day: Date) {
-        let key = SharedStore.dayKey(day)
+        let key = trackerKey(day)
         var list = prayed[key] ?? []
         if let i = list.firstIndex(of: kind.rawValue) {
             list.remove(at: i)
@@ -45,13 +48,13 @@ final class AppState: ObservableObject {
             list.append(kind.rawValue)
             prayed[key] = list
             // Already prayed: no "time is ending" warning for this prayer.
-            NotificationService.removeEndWarning(kind: kind, day: day)
+            NotificationService.removeEndWarning(kind: kind, day: day, calendar: place.calendar)
         }
     }
 
     /// Number of the five daily prayers marked on a day.
     func prayedCount(on day: Date) -> Int {
-        (prayed[SharedStore.dayKey(day)] ?? []).filter { $0 != PrayerKind.sunrise.rawValue }.count
+        (prayed[trackerKey(day)] ?? []).filter { $0 != PrayerKind.sunrise.rawValue }.count
     }
 
     init() {
@@ -163,7 +166,7 @@ final class AppState: ObservableObject {
             if CalendarExport.isSyncing {
                 let p = self.place
                 // Writing 150 calendar events is slow; keep it off the main thread.
-                Task.detached(priority: .utility) { _ = try? CalendarExport.sync(place: p) }
+                Task.detached(priority: .utility) { _ = try? CalendarExport.sync(place: p, onlyIfEnabled: true) }
             }
         }
     }

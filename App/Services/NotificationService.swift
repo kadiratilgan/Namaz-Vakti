@@ -42,7 +42,15 @@ enum NotificationService {
     /// iOS keeps at most 64 pending requests. A few are left free for snoozes and the test notification.
     private static let limit = 60
 
+    /// Every reschedule gets a number; an older run that is still going stops as soon as a newer one starts,
+    /// so quick changes in Settings can never bring back notifications from an earlier setting.
+    private static let genLock = NSLock()
+    nonisolated(unsafe) private static var generation = 0
+    private static func nextGeneration() -> Int { genLock.lock(); defer { genLock.unlock() }; generation += 1; return generation }
+    private static func isCurrent(_ g: Int) -> Bool { genLock.lock(); defer { genLock.unlock() }; return g == generation }
+
     static func reschedule(place: Place, settings: NotifSettings, special: SpecialReminders) async {
+        let gen = nextGeneration()
         center.removeAllPendingNotificationRequests()
         registerCategories()
         guard settings.master else { return }
@@ -56,7 +64,7 @@ enum NotificationService {
         for offset in 0..<7 {
             guard let day = cal.date(byAdding: .day, value: offset, to: now),
                   let t = PrayerEngine.times(for: day, place: place) else { continue }
-            let key = SharedStore.dayKey(day)
+            let key = SharedStore.dayKey(day, calendar: place.calendar)
 
             for kind in PrayerKind.allCases {
                 let s = settings.setting(kind)
@@ -143,6 +151,7 @@ enum NotificationService {
         // Nothing is dropped during quiet hours: in northern Europe Isha can be after 23:00 in summer.
         // Reminders in quiet hours arrive silently instead; the prayer-time notifications themselves keep their sound.
         for p in chosen {
+            guard isCurrent(gen) else { return }
             let content = UNMutableNotificationContent()
             content.title = p.title
             content.body = p.body
@@ -156,12 +165,24 @@ enum NotificationService {
                                                 trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false))
             try? await center.add(request)
         }
+        // If an older run added something in between, remove whatever does not belong to this run.
+        guard isCurrent(gen) else { return }
+        let keep = Set(chosen.map(\.id))
+        let stray = await center.pendingNotificationRequests().map(\.identifier)
+            .filter { !keep.contains($0) && !$0.hasPrefix("nv.snooze.") }
+        if !stray.isEmpty { center.removePendingNotificationRequests(withIdentifiers: stray) }
     }
 
     static func endID(kind: PrayerKind, dayKey: String) -> String { "nv.\(dayKey).\(kind.rawValue).end" }
 
-    static func removeEndWarning(kind: PrayerKind, day: Date) {
-        center.removePendingNotificationRequests(withIdentifiers: [endID(kind: kind, dayKey: SharedStore.dayKey(day))])
+    static func removeEndWarning(kind: PrayerKind, day: Date, calendar: Calendar) {
+        center.removePendingNotificationRequests(withIdentifiers: [endID(kind: kind, dayKey: SharedStore.dayKey(day, calendar: calendar))])
+    }
+
+    /// Whether the user allowed notifications (the test button reports honestly when they did not).
+    static func isAllowed() async -> Bool {
+        let s = await center.notificationSettings().authorizationStatus
+        return s == .authorized || s == .provisional || s == .ephemeral
     }
 
     static func snooze(_ content: UNNotificationContent, minutes: Int = 10) {
@@ -213,7 +234,10 @@ enum NotificationService {
         case (9, 27): return "Kadir Gecesi"
         case (10, 1): return "Ramazan Bayramı"
         case (12, 10): return "Kurban Bayramı"
-        default: return nil
+        default: break
         }
+        // Regaib: the night before the first Friday of Rajab (same rule as the calendar).
+        if m == 7, d <= 7, Calendar.current.component(.weekday, from: next) == 6 { return "Regaib Kandili" }
+        return nil
     }
 }

@@ -490,12 +490,20 @@ struct PrayerLiveActivity: Widget {
                 HStack(spacing: 12) {
                     AppBadge(size: 40)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(Loc.f("%@ vakti devam ediyor", current.name)).font(.caption).foregroundStyle(Theme.goldText)
-                        Text(Loc.s(next.untilKey)).font(.headline).foregroundStyle(Theme.cream)
+                        if context.isStale {
+                            // The next prayer has started but iOS has not let the app update yet.
+                            Text(verbatim: context.attributes.city).font(.caption).foregroundStyle(Theme.goldText)
+                            Text(Loc.f("%@ vakti girdi", next.name)).font(.headline).foregroundStyle(Theme.cream)
+                        } else {
+                            Text(Loc.f("%@ vakti devam ediyor", current.name)).font(.caption).foregroundStyle(Theme.goldText)
+                            Text(Loc.s(next.untilKey)).font(.headline).foregroundStyle(Theme.cream)
+                        }
                     }
                     Spacer()
-                    Countdown(to: s.nextDate).font(.system(size: 28, weight: .bold, design: .rounded)).foregroundStyle(Theme.gold)
-                        .multilineTextAlignment(.trailing).frame(maxWidth: 110)
+                    if !context.isStale {
+                        Countdown(to: s.nextDate).font(.system(size: 28, weight: .bold, design: .rounded)).foregroundStyle(Theme.gold)
+                            .multilineTextAlignment(.trailing).frame(maxWidth: 110)
+                    }
                 }
                 ProgressView(timerInterval: s.currentStart...max(s.currentStart.addingTimeInterval(1), s.nextDate), countsDown: false) {
                     EmptyView()
@@ -525,11 +533,14 @@ struct PrayerLiveActivity: Widget {
                     Text(verbatim: "\(context.attributes.city) · \(next.name) \(Fmt.time(s.nextDate))").font(.caption).foregroundStyle(Theme.goldText)
                 }
             } compactLeading: {
-                Image(systemName: next.symbol).foregroundStyle(Theme.gold)
+                // "Dynamic Island'da göster" off: the island stays empty; the countdown is only on the lock screen.
+                if s.showIsland { Image(systemName: next.symbol).foregroundStyle(Theme.gold) }
             } compactTrailing: {
-                Countdown(to: s.nextDate).font(.caption.bold()).foregroundStyle(Theme.gold).frame(maxWidth: 56)
+                if s.showIsland {
+                    Countdown(to: s.nextDate).font(.caption.bold()).foregroundStyle(Theme.gold).frame(maxWidth: 56)
+                }
             } minimal: {
-                Image(systemName: "clock").foregroundStyle(Theme.gold)
+                if s.showIsland { Image(systemName: "clock").foregroundStyle(Theme.gold) }
             }
         }
     }

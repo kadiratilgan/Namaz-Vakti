@@ -32,7 +32,7 @@ struct NamazVaktiApp: App {
             await MainActor.run {
                 AppState().syncLiveActivity()
                 SharedStore.reloadWidgets()
-                if CalendarExport.isSyncing { _ = try? CalendarExport.sync(place: SharedStore.place) }
+                if CalendarExport.isSyncing { _ = try? CalendarExport.sync(place: SharedStore.place, onlyIfEnabled: true) }
             }
             Self.scheduleRefresh()
         }
@@ -40,7 +40,11 @@ struct NamazVaktiApp: App {
 
     nonisolated static func scheduleRefresh() {
         let request = BGAppRefreshTaskRequest(identifier: refreshTaskID)
-        request.earliestBeginDate = Date().addingTimeInterval(3 * 3600)
+        // Ask to run right after the next prayer time, so the lock-screen countdown can move on to the
+        // following prayer (iOS decides the exact moment); at the latest in 3 hours.
+        let later = Date().addingTimeInterval(3 * 3600)
+        let nextPrayer = PrayerEngine.moment(at: Date(), place: SharedStore.place)?.nextDate.addingTimeInterval(30)
+        request.earliestBeginDate = min(nextPrayer ?? later, later)
         try? BGTaskScheduler.shared.submit(request)
     }
 }

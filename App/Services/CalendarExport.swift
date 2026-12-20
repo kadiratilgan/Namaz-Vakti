@@ -8,6 +8,9 @@ enum CalendarExport {
     static let kinds: [PrayerKind] = [.fajr, .dhuhr, .asr, .maghrib, .isha]
     private static let calendarIDKey = "calendarID"
     private static let store = EKEventStore()
+    /// Sync and remove never run at the same time, so removing the calendar cannot be undone by a sync
+    /// that was still running in the background.
+    private static let lock = NSLock()
 
     static var hasAccess: Bool { EKEventStore.authorizationStatus(for: .event) == .fullAccess }
 
@@ -20,7 +23,9 @@ enum CalendarExport {
 
     /// Writes the next 30 days into the app's own calendar, replacing what was there. Returns the number of events.
     @discardableResult
-    static func sync(place: Place) throws -> Int {
+    static func sync(place: Place, onlyIfEnabled: Bool = false) throws -> Int {
+        lock.lock(); defer { lock.unlock() }
+        if onlyIfEnabled && !isSyncing { return 0 }   // turned off meanwhile
         guard hasAccess else { return 0 }
         let calendar = try ownCalendar()
         let cal = place.calendar
@@ -55,6 +60,7 @@ enum CalendarExport {
     /// Deletes the app's calendar and stops keeping it up to date.
     static func remove() throws {
         SharedStore.defaults.set(false, forKey: SharedStore.Key.calendarSync)
+        lock.lock(); defer { lock.unlock() }
         guard hasAccess, let id = SharedStore.defaults.string(forKey: calendarIDKey),
               let c = store.calendar(withIdentifier: id) else { return }
         try store.removeCalendar(c, commit: true)

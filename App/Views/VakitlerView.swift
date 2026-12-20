@@ -17,6 +17,7 @@ struct VakitlerView: View {
     private func content(now: Date) -> some View {
         ScreenScroll {
             header
+            if !SharedStore.placeIsSet { noLocationNotice }
             if let m = state.moment(at: now), let t = state.times(for: now) {
                 Hero(now: now, moment: m)
                 TimesList(now: now, times: t, moment: m)
@@ -39,6 +40,26 @@ struct VakitlerView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Loc.f("Konum: %@", state.place.city))
+    }
+
+    /// No location yet (permission not given and no city chosen): the times below are only an example
+    /// for İstanbul, so say so clearly and offer to choose a city.
+    private var noLocationNotice: some View {
+        NavigationLink(destination: KonumView()) {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "exclamationmark.triangle.fill").font(.title3).foregroundStyle(Theme.goldInk)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(Loc.s("Konumun Bilinmiyor")).font(.subheadline.weight(.bold)).foregroundStyle(Theme.text)
+                    Text(Loc.s("Aşağıdaki vakitler İstanbul içindir. Doğru vakitler için şehrini seç veya konum izni ver."))
+                        .font(.footnote).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
+                    Text(Loc.s("Şehir Seç")).font(.footnote.weight(.semibold)).foregroundStyle(Theme.accent).padding(.top, 2)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.softGold, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 }
 
@@ -177,7 +198,7 @@ private struct TimesList: View {
 
     private func row(_ kind: PrayerKind) -> some View {
         let start = times.time(kind)
-        let isNow = kind == moment.current && Calendar.current.isDate(moment.currentStart, inSameDayAs: now)
+        let isNow = kind == moment.current && state.place.calendar.isDate(moment.currentStart, inSameDayAs: now)
         let isNext = kind == moment.next
         let passed = start < now && !isNow
         let notifOn = state.notif.setting(kind).on
@@ -193,7 +214,7 @@ private struct TimesList: View {
             if kind != .sunrise {
                 // After midnight, before imsak, the yatsı being prayed belongs to the previous day.
                 let lateIsha = kind == .isha && now < times.time(.fajr)
-                let markDay = lateIsha ? Calendar.current.date(byAdding: .day, value: -1, to: now) ?? now : now
+                let markDay = lateIsha ? state.place.calendar.date(byAdding: .day, value: -1, to: now) ?? now : now
                 let done = state.isPrayed(kind, on: markDay)
                 let open = start <= now || lateIsha
                 Button {
@@ -237,7 +258,8 @@ private struct PrayerTracker: View {
     @EnvironmentObject private var state: AppState
     let now: Date
 
-    private var cal: Calendar { .current }
+    /// The chosen city's calendar, so the tracker uses the same days as the prayer times.
+    private var cal: Calendar { state.place.calendar }
     private var week: [Date] {
         let today = cal.startOfDay(for: now)
         return (0..<7).reversed().compactMap { cal.date(byAdding: .day, value: -$0, to: today) }
@@ -288,7 +310,7 @@ private struct PrayerTracker: View {
                                 }
                             }
                             .frame(maxWidth: 26)
-                            Text(day.formatted(.dateTime.weekday(.narrow).locale(Loc.locale)))
+                            Text(day.formatted(Date.FormatStyle(locale: Loc.locale, timeZone: cal.timeZone).weekday(.narrow)))
                                 .font(.caption2.weight(isToday ? .bold : .medium))
                                 .foregroundStyle(isToday ? Theme.accent : Theme.muted)
                         }

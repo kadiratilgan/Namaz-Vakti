@@ -21,7 +21,10 @@ private struct KibleContent: View {
         let qibla = PrayerEngine.qibla(state.place)
         let heading = location.heading
         let diff: Double? = heading.map { ((qibla - $0 + 540).truncatingRemainder(dividingBy: 360)) - 180 }
-        let aligned = diff.map { abs($0) <= 3 } ?? false
+        // The compass reading is only trusted when iOS reports a usable accuracy (negative = invalid).
+        let acc = location.headingAccuracy
+        let needsCalibration = heading != nil && (acc < 0 || acc > 25)
+        let aligned = !needsCalibration && (diff.map { abs($0) <= 3 } ?? false)
 
         ScreenScroll {
             ScreenTitle(title: Loc.s("Kıble"),
@@ -46,6 +49,12 @@ private struct KibleContent: View {
                     .background(aligned ? Theme.gold : Theme.soft, in: Capsule())
                     .foregroundStyle(aligned ? Theme.deep : Theme.accent)
                     .accessibilityAddTraits(.updatesFrequently)
+                    if needsCalibration {
+                        Label(Loc.s("Pusula hassas değil. Telefonu havada 8 çizerek birkaç kez çevir ve metal eşyalardan uzak tut."),
+                              systemImage: "exclamationmark.triangle.fill")
+                            .font(.footnote).foregroundStyle(Theme.goldInk)
+                            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    }
                 }
             }
             HStack(spacing: 12) {
