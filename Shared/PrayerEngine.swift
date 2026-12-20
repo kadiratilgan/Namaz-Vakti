@@ -368,6 +368,7 @@ enum Fmt {
     static func shortDate(_ date: Date) -> String {
         let f = DateFormatter()
         f.locale = Loc.locale
+        f.timeZone = timeZone
         f.setLocalizedDateFormatFromTemplate("dMMMEEE")
         return f.string(from: date)
     }
@@ -375,6 +376,7 @@ enum Fmt {
     static func weekdayShort(_ date: Date) -> String {
         let f = DateFormatter()
         f.locale = Loc.locale
+        f.timeZone = timeZone
         f.setLocalizedDateFormatFromTemplate("EEE")
         return f.string(from: date)
     }
@@ -382,6 +384,7 @@ enum Fmt {
     static func monthYear(_ date: Date) -> String {
         let f = DateFormatter()
         f.locale = Loc.locale
+        f.timeZone = timeZone
         f.setLocalizedDateFormatFromTemplate("MMMMy")
         return f.string(from: date)
     }

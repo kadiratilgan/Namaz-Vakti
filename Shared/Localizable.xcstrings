@@ -8926,6 +8926,29 @@
         }
       }
     },
+    "Vakitler için uygulamada şehrini seç." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle in der App deine Stadt, um die Zeiten zu sehen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose your city in the app to see the times."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vakitler için uygulamada şehrini seç."
+          }
+        }
+      }
+    },
     "Vakitler yeniden %@'e göre gösteriliyor." : {
       "extractionState" : "manual",
       "localizations" : {

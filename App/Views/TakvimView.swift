@@ -6,8 +6,9 @@ struct TakvimView: View {
     @State private var selected = Date()
     @State private var monthAnchor = Date()
 
+    /// The chosen city's calendar: days, "today" and dates all follow that city's time zone.
     private var cal: Calendar {
-        var c = Calendar.current
+        var c = state.place.calendar
         c.firstWeekday = 2
         c.locale = Loc.locale
         return c

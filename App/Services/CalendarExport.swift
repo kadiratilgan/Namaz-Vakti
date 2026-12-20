@@ -53,14 +53,16 @@ enum CalendarExport {
             }
         }
         try store.commit()
-        SharedStore.defaults.set(true, forKey: SharedStore.Key.calendarSync)
+        // Only an explicit "add to calendar" turns syncing on; a background refresh never does.
+        if !onlyIfEnabled { SharedStore.defaults.set(true, forKey: SharedStore.Key.calendarSync) }
         return count
     }
 
     /// Deletes the app's calendar and stops keeping it up to date.
     static func remove() throws {
-        SharedStore.defaults.set(false, forKey: SharedStore.Key.calendarSync)
+        SharedStore.defaults.set(false, forKey: SharedStore.Key.calendarSync)   // a waiting background sync skips itself
         lock.lock(); defer { lock.unlock() }
+        SharedStore.defaults.set(false, forKey: SharedStore.Key.calendarSync)   // and stays off after a running one
         guard hasAccess, let id = SharedStore.defaults.string(forKey: calendarIDKey),
               let c = store.calendar(withIdentifier: id) else { return }
         try store.removeCalendar(c, commit: true)

@@ -7,13 +7,17 @@ struct PrayerEntry: TimelineEntry {
     let place: Place
     let times: DayTimes?
     let moment: PrayerMoment?
+    /// False while the user's location is unknown (no permission, no city chosen): the widgets then ask
+    /// for a city instead of showing times for the example city.
+    var located: Bool = true
 
     static func make(at date: Date) -> PrayerEntry {
         let place = SharedStore.place
         let times = PrayerEngine.times(for: date, place: place)
         return PrayerEntry(
             date: date, place: place, times: times,
-            moment: PrayerEngine.moment(at: date, place: place))
+            moment: PrayerEngine.moment(at: date, place: place),
+            located: SharedStore.placeIsSet)
     }
 }
 

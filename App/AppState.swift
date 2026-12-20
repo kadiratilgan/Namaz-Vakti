@@ -47,8 +47,10 @@ final class AppState: ObservableObject {
         } else {
             list.append(kind.rawValue)
             prayed[key] = list
-            // Already prayed: no "time is ending" warning for this prayer.
+            // Already prayed: no "time is ending" warning for this prayer. Remove it now, and plan again so a
+            // planning run that was already going cannot bring it back.
             NotificationService.removeEndWarning(kind: kind, day: day, calendar: place.calendar)
+            reschedule()
         }
     }
 
@@ -115,9 +117,9 @@ final class AppState: ObservableObject {
     }
 
     func times(for day: Date) -> DayTimes? { PrayerEngine.times(for: day, place: place) }
-    /// Times for a calendar day as the phone counts days (calendar and imsakiye lists). Using the phone's calendar
-    /// here keeps a manually chosen city in another time zone from showing the previous or next day.
-    func times(onDay day: Date) -> DayTimes? { PrayerEngine.times(for: day, place: place, calendar: .current) }
+    /// Times for a day of the calendar and imsakiye lists. Those lists count days in the chosen city's time zone
+    /// (like everything else), so a city in another country never shows the previous or next day.
+    func times(onDay day: Date) -> DayTimes? { PrayerEngine.times(for: day, place: place) }
     func moment(at now: Date) -> PrayerMoment? { PrayerEngine.moment(at: now, place: place) }
 
     // MARK: Location
@@ -184,7 +186,8 @@ final class AppState: ObservableObject {
     }
 
     func syncLiveActivity() {
-        LiveActivityService.sync(enabled: liveActivity, island: dynamicIsland, place: place)
+        // No lock-screen countdown for the example city while the location is unknown.
+        LiveActivityService.sync(enabled: liveActivity && SharedStore.placeIsSet, island: dynamicIsland, place: place)
     }
 
     func refreshAll() {

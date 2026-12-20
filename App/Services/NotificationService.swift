@@ -49,11 +49,31 @@ enum NotificationService {
     private static func nextGeneration() -> Int { genLock.lock(); defer { genLock.unlock() }; generation += 1; return generation }
     private static func isCurrent(_ g: Int) -> Bool { genLock.lock(); defer { genLock.unlock() }; return g == generation }
 
+    /// Runs one after another: a new request waits for the previous run to finish, and runs that have been
+    /// overtaken by a newer request are skipped. So two runs never add or remove notifications at the same time.
+    private static let chainLock = NSLock()
+    nonisolated(unsafe) private static var lastRun: Task<Void, Never>?
+
     static func reschedule(place: Place, settings: NotifSettings, special: SpecialReminders) async {
+        chainLock.lock()
+        let previous = lastRun
         let gen = nextGeneration()
+        let run = Task.detached(priority: .utility) {
+            await previous?.value
+            guard isCurrent(gen) else { return }
+            await schedule(gen: gen, place: place, settings: settings, special: special)
+        }
+        lastRun = run
+        chainLock.unlock()
+        await run.value
+    }
+
+    private static func schedule(gen: Int, place: Place, settings: NotifSettings, special: SpecialReminders) async {
         center.removeAllPendingNotificationRequests()
         registerCategories()
         guard settings.master else { return }
+        // No location yet (permission refused, no city chosen): no notifications for the example city.
+        guard SharedStore.placeIsSet else { return }
 
         let cal = Calendar.current
         let now = Date()

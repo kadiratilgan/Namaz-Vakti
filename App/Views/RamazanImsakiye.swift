@@ -7,7 +7,7 @@ struct RamazanImsakiye: View {
     @State private var shareFile: SharedFile?
 
     private var days: [Date] {
-        let cal = Calendar.current
+        let cal = state.place.calendar
         var day = cal.startOfDay(for: Date())
         if let d = PrayerEngine.ramadanDay(day) {
             day = cal.date(byAdding: .day, value: -(d - 1), to: day) ?? day
@@ -37,7 +37,7 @@ struct RamazanImsakiye: View {
                     Text(verbatim: "\(Fmt.shortDate(first)) – \(Fmt.shortDate(last)) · \(state.place.city)")
                         .font(.footnote).foregroundStyle(scheme == .light ? Theme.goldInk : Theme.goldText)
                     if !PrayerEngine.isRamadan(Date()) {
-                        let n = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: first).day ?? 0
+                        let n = state.place.calendar.dateComponents([.day], from: state.place.calendar.startOfDay(for: Date()), to: first).day ?? 0
                         Text(Loc.f("Ramazan'a %lld gün kaldı", n)).font(.subheadline.weight(.semibold)).foregroundStyle(scheme == .light ? Theme.bordo : Theme.gold)
                     }
                 }
@@ -112,7 +112,7 @@ struct RamazanImsakiye: View {
 
     private func row(day: Date, number: Int, total: Int) -> some View {
         let t = state.times(onDay: day)
-        let isToday = Calendar.current.isDateInToday(day)
+        let isToday = state.place.calendar.isDate(day, inSameDayAs: Date())
         let noteText = note(number, total)
         return HStack {
             Text(verbatim: "\(number)").font(.system(.subheadline, design: .rounded).bold()).frame(width: 40, alignment: .leading)
@@ -258,14 +258,14 @@ private struct FastCountdownCard: View {
         let imsak = today.time(.fajr), iftar = today.time(.maghrib)
         if isRamadan(now) {
             if now < imsak {
-                let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: now) ?? now
+                let yesterday = state.place.calendar.date(byAdding: .day, value: -1, to: now) ?? now
                 let start = state.times(for: yesterday)?.time(.maghrib) ?? imsak.addingTimeInterval(-8 * 3600)
                 return Target(isIftar: false, date: imsak, start: start)
             }
             if now < iftar { return Target(isIftar: true, date: iftar, start: imsak) }
         }
         // After iftar: suhoor for tomorrow, if tomorrow is still Ramadan (this also covers the first night).
-        guard let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: now), isRamadan(tomorrow),
+        guard let tomorrow = state.place.calendar.date(byAdding: .day, value: 1, to: now), isRamadan(tomorrow),
               let next = state.times(for: tomorrow) else { return nil }
         return Target(isIftar: false, date: next.time(.fajr), start: iftar)
     }

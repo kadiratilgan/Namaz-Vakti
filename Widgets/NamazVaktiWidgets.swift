@@ -47,7 +47,7 @@ private struct WidgetBackground: View {
 struct NextPrayerWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "NextPrayer", provider: PrayerProvider()) { entry in
-            NextPrayerView(entry: entry)
+            LocatedOr(entry: entry) { NextPrayerView(entry: entry) }
         }
         .configurationDisplayName(Loc.s("Sıradaki vakit"))
         .description(Loc.s("Sıradaki vakte kalan süre ve günün vakitleri"))
@@ -228,7 +228,7 @@ struct NextPrayerView: View {
 struct SixTimesWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "SixTimes", provider: PrayerProvider()) { entry in
-            SixTimesView(entry: entry).brandBackground()
+            LocatedOr(entry: entry) { SixTimesView(entry: entry).brandBackground() }
         }
         .configurationDisplayName(Loc.s("Günün vakitleri"))
         .description(Loc.s("Altı vakit küçük bir karede"))
@@ -366,7 +366,7 @@ struct LockNextInline: View {
 struct LockTimesWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "LockTimes", provider: PrayerProvider()) { entry in
-            LockTimesView(entry: entry).containerBackground(for: .widget) { Color.clear }
+            LocatedOr(entry: entry) { LockTimesView(entry: entry).containerBackground(for: .widget) { Color.clear } }
         }
         .configurationDisplayName(Loc.s("Günün vakitleri"))
         .description(Loc.s("Altı vakit kilit ekranında"))
@@ -412,7 +412,7 @@ struct LockTimesView: View {
 struct LockRingWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "LockRing", provider: PrayerProvider()) { entry in
-            AccessoryCircularView(entry: entry).containerBackground(for: .widget) { Color.clear }
+            LocatedOr(entry: entry) { AccessoryCircularView(entry: entry).containerBackground(for: .widget) { Color.clear } }
         }
         .configurationDisplayName(Loc.s("Geri sayım"))
         .description(Loc.s("Sıradaki vakte kalan dakika"))
@@ -523,14 +523,21 @@ struct PrayerLiveActivity: Widget {
             let s = context.state
             let next = PrayerKind(rawValue: s.nextKey) ?? .asr
             return DynamicIsland {
+                // With "Dynamic Island'da göster" off, the expanded view stays empty as well.
                 DynamicIslandExpandedRegion(.leading) {
-                    Label(next.name, systemImage: next.symbol).font(.headline).foregroundStyle(Theme.gold)
+                    if s.showIsland {
+                        Label(next.name, systemImage: next.symbol).font(.headline).foregroundStyle(Theme.gold)
+                    }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Countdown(to: s.nextDate).font(.headline).foregroundStyle(Theme.gold).frame(maxWidth: 90)
+                    if s.showIsland {
+                        Countdown(to: s.nextDate).font(.headline).foregroundStyle(Theme.gold).frame(maxWidth: 90)
+                    }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    Text(verbatim: "\(context.attributes.city) · \(next.name) \(Fmt.time(s.nextDate))").font(.caption).foregroundStyle(Theme.goldText)
+                    if s.showIsland {
+                        Text(verbatim: "\(context.attributes.city) · \(next.name) \(Fmt.time(s.nextDate))").font(.caption).foregroundStyle(Theme.goldText)
+                    }
                 }
             } compactLeading: {
                 // "Dynamic Island'da göster" off: the island stays empty; the countdown is only on the lock screen.
@@ -541,6 +548,43 @@ struct PrayerLiveActivity: Widget {
                 }
             } minimal: {
                 if s.showIsland { Image(systemName: "clock").foregroundStyle(Theme.gold) }
+            }
+        }
+    }
+}
+
+/// Shows the widget, or — while the location is unknown — a short "choose your city" note instead of
+/// times for the example city. Tapping it opens the app.
+struct LocatedOr<Content: View>: View {
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.widgetFamily) private var family
+    let entry: PrayerEntry
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        if entry.located {
+            content()
+        } else {
+            switch family {
+            case .accessoryCircular:
+                Image(systemName: "location.slash").font(.title3)
+                    .containerBackground(for: .widget) { Color.clear }
+            case .accessoryRectangular, .accessoryInline:
+                Label(Loc.s("Şehir Seç"), systemImage: "location.slash")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .containerBackground(for: .widget) { Color.clear }
+            default:
+                let p = WidgetPalette(scheme)
+                VStack(alignment: .leading, spacing: 6) {
+                    Image(systemName: "location.slash.fill").font(.title2).foregroundStyle(p.gold)
+                    Spacer(minLength: 0)
+                    Text(Loc.s("Konumun Bilinmiyor")).font(.subheadline.weight(.bold)).foregroundStyle(p.ink)
+                    Text(Loc.s("Vakitler için uygulamada şehrini seç.")).font(.caption).foregroundStyle(p.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .brandBackground()
             }
         }
     }
