@@ -55,16 +55,17 @@ enum NotificationService {
     nonisolated(unsafe) private static var lastRun: Task<Void, Never>?
 
     static func reschedule(place: Place, settings: NotifSettings, special: SpecialReminders) async {
-        chainLock.lock()
-        let previous = lastRun
-        let gen = nextGeneration()
-        let run = Task.detached(priority: .utility) {
-            await previous?.value
-            guard isCurrent(gen) else { return }
-            await schedule(gen: gen, place: place, settings: settings, special: special)
+        let run: Task<Void, Never> = chainLock.withLock {
+            let previous = lastRun
+            let gen = nextGeneration()
+            let task = Task.detached(priority: .utility) {
+                await previous?.value
+                guard isCurrent(gen) else { return }
+                await schedule(gen: gen, place: place, settings: settings, special: special)
+            }
+            lastRun = task
+            return task
         }
-        lastRun = run
-        chainLock.unlock()
         await run.value
     }
 
