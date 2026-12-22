@@ -7,3 +7,7 @@
   sonra Xcode'da Run ile kullanıcının iPhone'una yükle.
 - Sürüm numaraları iki haneli: 1.2, 1.3 …
 - Yeni projeye başlayan araç önce BURADAN-DEVAM.md'yi okumalı.
+
+## Kalıcı çalışma kuralı (20 Ara 2026)
+- Her değişiklik, kullanıcı ayrıca söylemese de ÖNCE Masaüstündeki ilgili proje klasörüne kaydedilir, SONRA kullanıcının iPhone'una (Apple TV projelerinde Apple TV'ye) yüklenir.
+- Geçerli projeler: Remotech IPTV (iPhone + Apple TV), Namaz Vakti, Notendar.

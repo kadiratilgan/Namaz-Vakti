@@ -65,19 +65,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wir nutzen deinen Standort, um Gebetszeiten und die Qibla-Richtung für deinen Ort zu berechnen. Dein Standort verlässt dein Gerät nicht."
+            "value" : "Wir nutzen deinen Standort, um Gebetszeiten und Qibla auf deinem Gerät zu berechnen. Für Ortsnamen und nahe Moscheen können Apple-Dienste genutzt werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We use your location to calculate prayer times and the Qibla direction for where you are. Your location never leaves your device."
+            "value" : "We use your location to calculate prayer times and Qibla on your device. Apple services may be used for city names and nearby mosques."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Namaz vakitlerini ve kıble yönünü bulunduğun yere göre hesaplamak için konumunu kullanırız. Konumun cihazından çıkmaz."
+            "value" : "Konumunu cihazında namaz vakitlerini ve kıble yönünü hesaplamak için kullanırız. Şehir adı ve yakın camiler için Apple hizmetleri kullanılabilir."
           }
         }
       }

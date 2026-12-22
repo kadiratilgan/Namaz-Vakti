@@ -10,7 +10,22 @@ final class AppState: ObservableObject {
     @Published var place: Place = SharedStore.place
     @Published var language: String { didSet { d.set(language, forKey: K.language); afterChange() } }
     @Published var theme: String { didSet { d.set(theme, forKey: K.theme) } }
-    @Published var autoLocation: Bool { didSet { d.set(autoLocation, forKey: K.autoLocation); if autoLocation { location.requestOnce() } } }
+    @Published var autoLocation: Bool {
+        didSet {
+            d.set(autoLocation, forKey: K.autoLocation)
+            if autoLocation {
+                requestAutomaticLocation()
+            } else {
+                locationRequest = UUID()
+                geocoder.cancelGeocode()
+                locationCurrent = false
+                locationStatus = nil
+            }
+        }
+    }
+    @Published private(set) var locationStatus: String?
+    @Published private(set) var locationCurrent = false
+    @Published private(set) var notificationIssue = NotificationService.lastIssue
     @Published var notif: NotifSettings { didSet { NotifSettings.stored = notif; reschedule() } }
     @Published var special: SpecialReminders { didSet { SpecialReminders.stored = special; reschedule() } }
     @Published var liveActivity: Bool { didSet { d.set(liveActivity, forKey: K.liveActivity); syncLiveActivity() } }
@@ -29,6 +44,9 @@ final class AppState: ObservableObject {
     @Published var prayed: [String: [String]] { didSet { SharedStore.set(prayed, for: K.prayed) } }
 
     let location = LocationService()
+    private let geocoder = CLGeocoder()
+    private var locationRequest = UUID()
+    private var notificationObserver: NSObjectProtocol?
 
     /// Days are counted in the chosen city's time zone, like the prayer times themselves.
     private func trackerKey(_ day: Date) -> String { SharedStore.dayKey(day, calendar: place.calendar) }
@@ -38,6 +56,7 @@ final class AppState: ObservableObject {
     }
 
     func togglePrayed(_ kind: PrayerKind, on day: Date) {
+        guard SharedStore.placeIsSet, kind.isFard else { return }
         let key = trackerKey(day)
         var list = prayed[key] ?? []
         if let i = list.firstIndex(of: kind.rawValue) {
@@ -104,6 +123,26 @@ final class AppState: ObservableObject {
         location.onLocation = { [weak self] loc in
             Task { @MainActor in self?.handle(location: loc) }
         }
+        location.onAuthorization = { [weak self] status in
+            Task { @MainActor in self?.authorizationChanged(status) }
+        }
+        location.onFailure = { [weak self] in
+            Task { @MainActor in
+                guard let self, self.autoLocation else { return }
+                self.locationCurrent = false
+                self.locationStatus = "Konum güncellenemedi. Konumunu kontrol et veya şehrini elle seç."
+            }
+        }
+        if autoLocation, location.authorization == .denied || location.authorization == .restricted {
+            authorizationChanged(location.authorization)
+        }
+        notificationObserver = NotificationCenter.default.addObserver(forName: NotificationService.issueChanged, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.notificationIssue = NotificationService.lastIssue }
+        }
+    }
+
+    deinit {
+        if let notificationObserver { NotificationCenter.default.removeObserver(notificationObserver) }
     }
 
     // MARK: Derived values
@@ -124,28 +163,65 @@ final class AppState: ObservableObject {
 
     // MARK: Location
 
-    func setManualPlace(_ p: Place) {
+    @discardableResult
+    func setManualPlace(_ p: Place) -> Bool {
+        guard p.isUsable else { return false }
         autoLocation = false
+        locationCurrent = false
         apply(place: p)
+        return true
+    }
+
+    func requestAutomaticLocation() {
+        locationCurrent = false
+        if location.authorization == .denied || location.authorization == .restricted {
+            authorizationChanged(location.authorization)
+            return
+        }
+        locationStatus = "Konum güncelleniyor…"
+        location.requestOnce()
+    }
+
+    private func authorizationChanged(_ status: CLAuthorizationStatus) {
+        guard autoLocation else { return }
+        if status == .denied || status == .restricted {
+            autoLocation = false
+            locationCurrent = false
+            locationStatus = "Konum izni yok. Şehrini elle seç veya Ayarlar’dan izin ver."
+        }
     }
 
     private func apply(place p: Place) {
+        guard p.isUsable else { return }
         place = p
         SharedStore.place = p
         afterChange()
     }
 
-    /// With automatic location on, the city is updated whenever the user has moved more than 3 km.
     private func handle(location loc: CLLocation) {
-        guard autoLocation else { return }
-        let km = PrayerEngine.distance(from: place, toLat: loc.coordinate.latitude, lon: loc.coordinate.longitude)
-        guard !SharedStore.placeIsSet || km >= 3 else { return }
-        CLGeocoder().reverseGeocodeLocation(loc, preferredLocale: Loc.locale) { [weak self] marks, _ in
+        guard autoLocation, location.isAuthorized, LocationService.usableFix(loc) else { return }
+        let request = UUID()
+        locationRequest = request
+        geocoder.cancelGeocode()
+        geocoder.reverseGeocodeLocation(loc, preferredLocale: Loc.locale) { [weak self] marks, _ in
             let city = marks?.first?.locality ?? marks?.first?.administrativeArea
                 ?? String(format: "%.2f, %.2f", loc.coordinate.latitude, loc.coordinate.longitude)
             let tz = marks?.first?.timeZone?.identifier
             Task { @MainActor in
-                self?.apply(place: Place(lat: loc.coordinate.latitude, lon: loc.coordinate.longitude, city: city, tz: tz))
+                guard let self, self.autoLocation, self.location.isAuthorized, self.locationRequest == request else { return }
+                let candidate = Place(lat: loc.coordinate.latitude, lon: loc.coordinate.longitude, city: city, tz: tz)
+                guard candidate.isUsable else {
+                    self.locationCurrent = false
+                    self.locationStatus = "Şehrin saat dilimi belirlenemedi. Şehri tekrar seç veya yeniden dene."
+                    return
+                }
+                self.locationCurrent = true
+                self.locationStatus = nil
+                let km = PrayerEngine.distance(from: self.place, toLat: candidate.lat, lon: candidate.lon)
+                // Geocode before deciding whether to reuse the city; nearby borders may change timezone.
+                if !SharedStore.placeIsSet || km >= 3 || candidate.tz != self.place.tz || candidate.city != self.place.city {
+                    self.apply(place: candidate)
+                }
             }
         }
     }
@@ -181,17 +257,26 @@ final class AppState: ObservableObject {
     }
 
     func reschedule() {
-        let p = place, n = notif, s = special
-        Task.detached(priority: .utility) { await NotificationService.reschedule(place: p, settings: n, special: s) }
+        Task { await NotificationService.reschedule() }
     }
 
     func syncLiveActivity() {
         // No lock-screen countdown for the example city while the location is unknown.
-        LiveActivityService.sync(enabled: liveActivity && SharedStore.placeIsSet, island: dynamicIsland, place: place)
+        Task { @MainActor in
+            await LiveActivityService.sync(enabled: liveActivity && SharedStore.placeIsSet, island: dynamicIsland, place: place)
+        }
     }
 
     func refreshAll() {
-        if autoLocation { location.refreshIfAuthorized() }
+        if autoLocation {
+            locationCurrent = false
+            if location.isAuthorized {
+                locationStatus = "Konum güncelleniyor…"
+                location.refreshIfAuthorized()
+            } else {
+                authorizationChanged(location.authorization)
+            }
+        }
         afterChange(delay: 2)
     }
 }

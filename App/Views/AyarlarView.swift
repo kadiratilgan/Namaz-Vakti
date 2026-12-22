@@ -1,5 +1,6 @@
 import SwiftUI
 import MapKit
+import CoreLocation
 
 struct AyarlarView: View {
     @EnvironmentObject private var state: AppState
@@ -49,9 +50,13 @@ struct AyarlarView: View {
                 Card(padding: 0) {
                     VStack(spacing: 0) {
                         ToggleRow(title: Loc.s("Otomatik konum"), subtitle: Loc.s("Vakitler bulunduğun yere göre güncellenir"), isOn: $state.autoLocation)
+                        if let status = state.locationStatus {
+                            Text(Loc.s(status)).font(.footnote).foregroundStyle(Theme.muted)
+                                .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 8)
+                        }
                         RowDivider()
-                        linkRow(Loc.s("Manuel konum"), value: state.place.city,
-                                subtitle: Loc.s(state.autoLocation ? "Otomatik konum kapalıyken kullanılır" : "Şu an bu konum kullanılıyor")) { KonumView() }
+                        linkRow(Loc.s("Manuel konum"), value: SharedStore.placeIsSet ? state.place.city : nil,
+                                subtitle: Loc.s(!SharedStore.placeIsSet ? "Konumun Bilinmiyor" : state.autoLocation ? "Otomatik konum kapalıyken kullanılır" : "Şu an bu konum kullanılıyor")) { KonumView() }
                         RowDivider()
                         linkRow(Loc.s("Hesaplama yöntemi"), value: nil,
                                 subtitle: state.calcMethod.name + " · " + Loc.s(state.asrMethod.nameKey)) { HesaplamaView() }
@@ -66,6 +71,9 @@ struct AyarlarView: View {
                 Card(padding: 0) {
                     VStack(spacing: 0) {
                         ToggleRow(title: Loc.s("Vakit bildirimleri"), isOn: $state.notif.master)
+                        if let issue = state.notificationIssue {
+                            Text(Loc.s(issue)).font(.footnote).foregroundStyle(Theme.muted)
+                        }
                         RowDivider()
                         linkRow(Loc.s("Vakit bazlı bildirimler"),
                                 value: "\(PrayerKind.allCases.filter { state.notif.setting($0).on }.count)/6",
@@ -241,6 +249,13 @@ struct KonumView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
     @State private var results: [MKMapItem] = []
+    @State private var resultQuery = ""
+    @State private var searchFailed = false
+    @State private var searchRetry = 0
+    private struct CitySearchID: Equatable { let query: String; let retry: Int }
+    @State private var resolving = false
+    @State private var selectionTask: Task<Void, Never>?
+    @State private var selectionError = false
     @State private var naming = false
     @State private var label = ""
 
@@ -250,16 +265,24 @@ struct KonumView: View {
             Section {
                 Button {
                     state.autoLocation = true
-                    dismiss()
                 } label: {
                     Label(Loc.s("Bulunduğum konumu kullan"), systemImage: "location.fill")
+                }
+                if let status = state.locationStatus {
+                    Text(Loc.s(status)).font(.footnote).foregroundStyle(Theme.muted)
+                }
+                if state.locationCurrent && state.autoLocation {
+                    Text(Loc.f("Konum: %@", state.place.city)).font(.footnote)
+                    Button(Loc.s("Tamam")) { dismiss() }
+                }
+                Button(Loc.s("Ayarları Aç")) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                 }
             }
             Section {
                 ForEach(state.savedPlaces) { sp in
                     Button {
-                        state.setManualPlace(sp.place)
-                        dismiss()
+                        beginSelection(sp.place)
                     } label: {
                         HStack {
                             VStack(alignment: .leading) {
@@ -274,7 +297,7 @@ struct KonumView: View {
                     }
                 }
                 .onDelete { state.savedPlaces.remove(atOffsets: $0) }
-                if !state.savedPlaces.contains(where: { $0.place == state.place }) {
+                if SharedStore.placeIsSet && !state.savedPlaces.contains(where: { $0.place == state.place }) {
                     Button {
                         label = ""
                         naming = true
@@ -299,14 +322,21 @@ struct KonumView: View {
                             .buttonStyle(.plain)
                     }
                 }
-                if query.count >= 2 && results.isEmpty {
-                    Text(Loc.s("Sonuç bulunamadı")).font(.footnote).foregroundStyle(Theme.muted)
+                if query.count >= 2 {
+                    if resultQuery != query || resolving {
+                        ProgressView()
+                    } else if searchFailed {
+                        Text(Loc.s("Arama yapılamadı. İnternet bağlantını kontrol edip tekrar dene.")).font(.footnote)
+                        Button(Loc.s("Tekrar dene")) { searchRetry += 1 }
+                    } else if results.isEmpty {
+                        Text(Loc.s("Sonuç bulunamadı")).font(.footnote).foregroundStyle(Theme.muted)
+                    }
                 }
-                ForEach(results, id: \.self) { item in
+                ForEach(resultQuery == query ? results : [], id: \.self) { item in
                     Button {
                         let c = item.placemark.coordinate
-                        state.setManualPlace(Place(lat: c.latitude, lon: c.longitude, city: item.name ?? item.placemark.locality ?? "", tz: item.timeZone?.identifier))
-                        dismiss()
+                        let p = Place(lat: c.latitude, lon: c.longitude, city: item.name ?? item.placemark.locality ?? "", tz: item.timeZone?.identifier)
+                        beginSelection(p)
                     } label: {
                         VStack(alignment: .leading) {
                             Text(verbatim: item.name ?? "").foregroundStyle(Theme.text)
@@ -321,17 +351,34 @@ struct KonumView: View {
             .foregroundStyle(Theme.text)
         }
         .themedList()
-        .task(id: query) {
-            guard query.count >= 2 else { results = []; return }
-            try? await Task.sleep(nanoseconds: 300_000_000)
-            let request = MKLocalSearch.Request()
-            request.naturalLanguageQuery = query
-            request.resultTypes = [.address, .pointOfInterest]
-            let items = (try? await MKLocalSearch(request: request).start().mapItems) ?? []
-            guard !Task.isCancelled else { return }
-            results = items
+        .disabled(resolving)
+        .task(id: CitySearchID(query: query, retry: searchRetry)) {
+            let searched = query
+            results = []
+            resultQuery = ""
+            searchFailed = false
+            guard searched.count >= 2 else { return }
+            do {
+                try await Task.sleep(nanoseconds: 300_000_000)
+                let request = MKLocalSearch.Request()
+                request.naturalLanguageQuery = searched
+                request.resultTypes = [.address, .pointOfInterest]
+                let items = try await MKLocalSearch(request: request).start().mapItems
+                guard !Task.isCancelled, query == searched else { return }
+                results = items
+                resultQuery = searched
+            } catch {
+                guard !Task.isCancelled, query == searched else { return }
+                let e = error as NSError
+                searchFailed = !(e.domain == MKErrorDomain && e.code == MKError.Code.placemarkNotFound.rawValue)
+                resultQuery = searched
+            }
+        }
+        .alert(Loc.s("Şehrin saat dilimi belirlenemedi. Şehri tekrar seç veya yeniden dene."), isPresented: $selectionError) {
+            Button(Loc.s("Tamam"), role: .cancel) {}
         }
         .navigationTitle(Loc.s("Manuel konum"))
+        .onDisappear { selectionTask?.cancel() }
         .alert(Loc.s("Konuma bir ad ver"), isPresented: $naming) {
             TextField(Loc.s("Ev, İş, Memleket…"), text: $label)
             Button(Loc.s("Kaydet")) {
@@ -340,6 +387,26 @@ struct KonumView: View {
             }
             Button(Loc.s("Vazgeç"), role: .cancel) {}
         }
+    }
+
+    private func beginSelection(_ place: Place) {
+        selectionTask?.cancel()
+        selectionTask = Task { await select(place) }
+    }
+
+    private func select(_ place: Place) async {
+        guard !resolving else { return }
+        resolving = true
+        defer { resolving = false }
+        var p = place
+        if !p.hasValidTimeZone {
+            let loc = CLLocation(latitude: p.lat, longitude: p.lon)
+            let marks = try? await CLGeocoder().reverseGeocodeLocation(loc, preferredLocale: Loc.locale)
+            p.tz = marks?.first?.timeZone?.identifier
+        }
+        guard !Task.isCancelled else { return }
+        guard state.setManualPlace(p) else { selectionError = true; return }
+        dismiss()
     }
 }
 
@@ -358,7 +425,7 @@ struct LegalView: View {
             switch kind {
             case .privacy:
                 ScreenTitle(title: Loc.s("Gizlilik politikası"))
-                Text(Loc.s("Namaz Vakti kişisel veri toplamaz. Konumun namaz vakitlerini ve kıble yönünü hesaplamak için kullanılır; son konumun, internet olmadan da vakitleri gösterebilmek için yalnızca cihazında saklanır ve hiçbir sunucuya gönderilmez. Namaz takibi kayıtların ve ayarların da yalnızca cihazında kalır. Uygulamada reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvimine eklemeni istediğinde kullanılır; uygulama takvimindeki diğer etkinlikleri okumaz. Yakındaki camiler Apple Haritalar ile aranır; bu arama Apple'ın gizlilik koşullarına tabidir. Bağışlar Apple üzerinden ödenir; ödeme bilgilerini görmeyiz."))
+                Text(Loc.s("Namaz Vakti geliştiricinin sunucularına kişisel veri göndermez. Namaz vakitleri ve kıble cihazında hesaplanır; son konumun çevrimdışı kullanım için cihazında saklanır. Şehir adı, saat dilimi ve yakın camiler için Apple konum ve harita hizmetlerine konum veya arama bilgisi gönderilebilir; bu işlemler Apple'ın gizlilik koşullarına tabidir. Namaz takibi kayıtların ve ayarların cihazında kalır. Reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvime eklemek istediğinde kullanılır; seçtiğin takvim hesabı bu etkinlikleri eşitleyebilir. Bağışlar Apple üzerinden ödenir; ödeme bilgilerini görmeyiz."))
             }
         }
         .foregroundStyle(Theme.text)

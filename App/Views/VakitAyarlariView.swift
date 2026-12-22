@@ -47,7 +47,7 @@ struct VakitAyarlariView: View {
             } header: {
                 Text(Loc.s("Dakika düzeltmesi"))
             } footer: {
-                Text(Loc.s("Vakitleri camindeki takvimle birebir eşitlemek için her vakte dakika ekle ya da çıkar."))
+                Text(Loc.s("Vakitleri camindeki takvimle birebir eşitlemek için her vakte dakika ekle ya da çıkar.") + " " + Loc.s("Vakit sırası bozulacaksa düzeltmeler sınırlandırılır."))
             }
 
             Section {
@@ -153,26 +153,31 @@ struct CumaView: View {
 struct TakvimeEkleView: View {
     @EnvironmentObject private var state: AppState
     @State private var syncing = CalendarExport.isSyncing
+    @State private var hasCalendar = CalendarExport.hasSavedCalendar
+    @State private var working = false
     @State private var message: String?
     @State private var shareFile: SharedFile?
 
     var body: some View {
         List {
             Group {
+            if !SharedStore.placeIsSet {
+                Section { NavigationLink(destination: KonumView()) { Label(Loc.s("Şehir Seç"), systemImage: "location.slash") } }
+            }
             Section {
                 Button {
                     Task { await addToCalendar() }
                 } label: {
                     Label(Loc.s(syncing ? "Takvimi şimdi güncelle" : "iPhone Takvimi'ne ekle"), systemImage: "calendar.badge.plus")
                 }
-                if syncing {
+                .disabled(!SharedStore.placeIsSet || working)
+                if syncing || hasCalendar {
                     Button(role: .destructive) {
-                        try? CalendarExport.remove()
-                        syncing = false
-                        message = Loc.s("Namaz Vakti takvimi silindi.")
+                        Task { await removeCalendar() }
                     } label: {
                         Label(Loc.s("Takvimden kaldır"), systemImage: "calendar.badge.minus")
                     }
+                    .disabled(working)
                 }
             } footer: {
                 Text(Loc.s("Önümüzdeki 30 günün beş vakti, ayrı bir “Namaz Vakti” takvimine eklenir ve uygulama her açıldığında güncellenir. iCloud ya da Exchange hesabındaysa Mac'inde ve iş takviminde de görünür."))
@@ -180,10 +185,12 @@ struct TakvimeEkleView: View {
 
             Section {
                 Button {
-                    if let url = try? CalendarExport.icsFile(place: state.place) { shareFile = SharedFile(url: url) }
+                    do { shareFile = SharedFile(url: try CalendarExport.icsFile(place: state.place)) }
+                    catch { message = Loc.s("Takvim dosyası oluşturulamadı. Lütfen tekrar dene.") }
                 } label: {
                     Label(Loc.s("Takvim dosyası paylaş (.ics)"), systemImage: "square.and.arrow.up")
                 }
+                .disabled(!SharedStore.placeIsSet)
             } footer: {
                 Text(Loc.s("Outlook, Google Takvim ya da başka bir takvime içe aktarmak için. Dosya 30 günlüktür; ay bitince yeniden paylaşman gerekir."))
             }
@@ -204,16 +211,33 @@ struct TakvimeEkleView: View {
     }
 
     private func addToCalendar() async {
+        guard SharedStore.placeIsSet, !working else { return }
+        working = true
+        defer { working = false; syncing = CalendarExport.isSyncing; hasCalendar = CalendarExport.hasSavedCalendar }
         guard await CalendarExport.requestAccess() else {
             message = Loc.s("Takvim izni verilmedi. Ayarlar › Namaz Vakti › Takvimler'den tam erişime izin verebilirsin.")
             return
         }
         do {
-            let n = try CalendarExport.sync(place: state.place)
-            syncing = true
-            message = Loc.f("%lld vakit takvime eklendi.", n)
+            let place = state.place
+            let n = try await Task.detached(priority: .utility) { try CalendarExport.sync(place: place) }.value
+            message = n > 0 ? Loc.f("%lld vakit takvime eklendi.", n) : Loc.s("Takvime eklenemedi. Lütfen tekrar dene.")
         } catch {
             message = Loc.s("Takvime eklenemedi. Lütfen tekrar dene.")
         }
     }
+    private func removeCalendar() async {
+        guard !working else { return }
+        working = true
+        defer { working = false; syncing = CalendarExport.isSyncing; hasCalendar = CalendarExport.hasSavedCalendar }
+        do {
+            try await Task.detached(priority: .utility) { try CalendarExport.remove() }.value
+            message = Loc.s("Namaz Vakti takvimi silindi.")
+        } catch CalendarExport.ExportError.noAccess {
+            message = Loc.s("Takvim silinemedi. Ayarlar’dan takvimlere tam erişim ver ve tekrar dene.")
+        } catch {
+            message = Loc.s("Takvim silinemedi. Lütfen tekrar dene.")
+        }
+    }
+
 }

@@ -32,16 +32,16 @@ struct PrayerProvider: TimelineProvider {
         let now = Date()
         var dates: [Date] = [now]
         let place = SharedStore.place
-        for offset in 0...1 {
-            guard let day = Calendar.current.date(byAdding: .day, value: offset, to: now),
-                  let t = PrayerEngine.times(for: day, place: place) else { continue }
+        for day in PrayerEngine.dayAnchors(from: now, place: place, offsets: -1...1) {
+            guard let t = PrayerEngine.times(for: day, place: place) else { continue }
             dates += PrayerKind.allCases.map { t.time($0).addingTimeInterval(1) }.filter { $0 > now }
-            if let midnight = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: day)) {
-                dates.append(midnight.addingTimeInterval(1))
+            if let midnight = place.calendar.date(byAdding: .day, value: 1, to: day) {
+                let update = midnight.addingTimeInterval(1)
+                if update > now { dates.append(update) }
             }
         }
         let entries = Array(Set(dates)).sorted().prefix(16).map { PrayerEntry.make(at: $0) }
-        let refresh = Calendar.current.date(byAdding: .hour, value: 6, to: now) ?? now
+        let refresh = now.addingTimeInterval(6 * 3600)
         completion(Timeline(entries: Array(entries), policy: .after(min(refresh, entries.last?.date ?? refresh))))
     }
 }
@@ -52,7 +52,8 @@ struct PrayerProvider: TimelineProvider {
 struct Countdown: View {
     let to: Date
     var body: some View {
-        Text(timerInterval: Date()...max(Date(), to), countsDown: true)
+        let now = Date()
+        Text(timerInterval: now...max(now, to), countsDown: true)
             .monospacedDigit()
     }
 }
@@ -81,7 +82,7 @@ struct AccessoryCircularView: View {
                 } currentValueLabel: {
                     VStack(spacing: 0) {
                         Text(verbatim: "\(Fmt.minutes(m.nextDate.timeIntervalSince(entry.date)))").font(.system(.body, design: .rounded).bold())
-                        Text(verbatim: m.next.name.prefix(3).uppercased()).font(.system(size: 8, weight: .bold))
+                        Text(verbatim: m.estimatePrefix + m.next.name.prefix(3).uppercased()).font(.system(size: 8, weight: .bold))
                     }
                 }
                 .progressViewStyle(.circular)
@@ -96,7 +97,7 @@ struct AccessoryRectangularView: View {
     var body: some View {
         if let m = entry.moment {
             VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: "\(m.next.name.uppercased(with: Loc.locale)) \(Fmt.time(m.nextDate))")
+                Text(verbatim: "\(m.next.name.uppercased(with: Loc.locale)) \(m.estimatePrefix + Fmt.time(m.nextDate, in: entry.place.timeZone))")
                     .font(.headline).widgetAccentable()
                 Countdown(to: m.nextDate).font(.body)
                 ProgressView(value: m.progress(at: entry.date)).tint(Theme.gold)
@@ -110,7 +111,7 @@ struct AccessoryInlineView: View {
     let entry: PrayerEntry
     var body: some View {
         if let m = entry.moment {
-            Text(verbatim: "\(m.next.name) \(Fmt.time(m.nextDate))")
+            Text(verbatim: "\(m.next.name) \(m.estimatePrefix + Fmt.time(m.nextDate, in: entry.place.timeZone))")
         }
     }
 }

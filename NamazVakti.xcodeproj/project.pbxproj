@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F380FFB8595A47D8B461FA0B /* QiblaCompass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CA329E5A4224142B1782172 /* QiblaCompass.swift */; };
 		05A5DC4A132771B89C0A56C4 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FD1B38DAF318BAE3C5D236 /* SharedStore.swift */; };
 		067FCD4765E7E1A9D1ED4404 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DCD93CCDA44C846BC782A93 /* WidgetKit.framework */; };
 		07C94DC607196EABE83EDF10 /* PrayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 576B093DDA9E2E8A25867C24 /* PrayerEngine.swift */; };
@@ -73,7 +74,6 @@
 		E9239D3F9538BC0811FB8B9E /* AyarlarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F60E7EF74253EEEC8885EF59 /* AyarlarView.swift */; };
 		EC9D73570987E96F86942FD7 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4F7E90545769C219FF9815 /* Components.swift */; };
 		EEC9D14730277D25F53225F9 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3DED1073E23E9BF19B0DB015 /* Localizable.xcstrings */; };
-		FEEE179E6244584F2085AB03 /* NamazVaktiWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = E619C2DFAD56336DE43DFD26 /* NamazVaktiWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -98,13 +98,6 @@
 			remoteGlobalIDString = FAA826E284FE168F97B3F1CA;
 			remoteInfo = NamazVaktiWatchWidgets;
 		};
-		49FEE07F9885B032B3C4D07A /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 985DF4FB1BBE579CF2E8F4CC /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 6B83723699B2A266FC020126;
-			remoteInfo = NamazVaktiWatch;
-		};
 		BBB31D5B27C3E2F8654558B9 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 985DF4FB1BBE579CF2E8F4CC /* Project object */;
@@ -126,17 +119,6 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		430ADD693329755CDD6DA6E6 /* Embed Watch Content */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
-			dstSubfolderSpec = 16;
-			files = (
-				FEEE179E6244584F2085AB03 /* NamazVaktiWatch.app in Embed Watch Content */,
-			);
-			name = "Embed Watch Content";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		7E7D8DBC1CF7CF0F17F5492F /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -151,6 +133,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		6CA329E5A4224142B1782172 /* QiblaCompass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiblaCompass.swift; sourceTree = "<group>"; };
 		04B7FB3CD8A46E1C5FF3D330 /* TimeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeSettings.swift; sourceTree = "<group>"; };
 		0BEBCC785BFD8831F81D316B /* NamazVaktiWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = NamazVaktiWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		0E966C7CE0323E4F2FB62AB5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -342,6 +325,7 @@
 				40536E2B70C1F04F01B155E0 /* CalendarExport.swift */,
 				8AB992E199E990B456236907 /* LiveActivityService.swift */,
 				B83C451AF14AEAD5E7549252 /* LocationService.swift */,
+				6CA329E5A4224142B1782172 /* QiblaCompass.swift */,
 				E33B1C48EC6CB781A4D5B69A /* NotificationService.swift */,
 				86303ABCA00E0532EC2CB2F6 /* TipStore.swift */,
 			);
@@ -400,13 +384,11 @@
 				129E75A5669AB08959DDAB87 /* Resources */,
 				9389DF427958D15D875CEC0F /* Frameworks */,
 				7E7D8DBC1CF7CF0F17F5492F /* Embed Foundation Extensions */,
-				430ADD693329755CDD6DA6E6 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				8939476A7D7FB9BE6FC2941D /* PBXTargetDependency */,
-				052E1839AA3F6AE31BB69EAC /* PBXTargetDependency */,
 			);
 			name = NamazVakti;
 			packageProductDependencies = (
@@ -685,6 +667,7 @@
 				655E62B49C40B3E0912CFCB1 /* KibleView.swift in Sources */,
 				644E7DC325E7F2FC7BF7BA3C /* LiveActivityService.swift in Sources */,
 				4C0CC94572AD62755D825294 /* LocationService.swift in Sources */,
+				F380FFB8595A47D8B461FA0B /* QiblaCompass.swift in Sources */,
 				447944989A99DFBDCAAD5BD2 /* NamazVaktiApp.swift in Sources */,
 				DE870D616E6C96EDE7959F68 /* NotificationService.swift in Sources */,
 				CD7C04E1A2AA953E7C453412 /* PrayerActivity.swift in Sources */,
@@ -712,11 +695,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		052E1839AA3F6AE31BB69EAC /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 6B83723699B2A266FC020126 /* NamazVaktiWatch */;
-			targetProxy = 49FEE07F9885B032B3C4D07A /* PBXContainerItemProxy */;
-		};
 		2F189543ADC8A96E3A9E68D6 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 51EED641D30DA55751C4CF41 /* NamazVakti */;
@@ -856,7 +834,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 11;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 4T6TNR635C;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -871,7 +849,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.5;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -952,7 +930,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 11;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 4T6TNR635C;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -973,7 +951,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.5;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

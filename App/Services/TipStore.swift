@@ -8,13 +8,12 @@ final class TipStore: ObservableObject {
         let id: String
         let titleKey: String
         let symbol: String
-        let fallbackPrice: String
     }
 
     static let tips: [Tip] = [
-        Tip(id: "com.kadiratilgan.namazvakti.tip.coffee", titleKey: "Küçük Destek", symbol: "heart.fill", fallbackPrice: "4,99 €"),
-        Tip(id: "com.kadiratilgan.namazvakti.tip.meal", titleKey: "Orta Destek", symbol: "gift.fill", fallbackPrice: "13,99 €"),
-        Tip(id: "com.kadiratilgan.namazvakti.tip.develop", titleKey: "Süper Destek", symbol: "crown.fill", fallbackPrice: "29,99 €")
+        Tip(id: "com.kadiratilgan.namazvakti.tip.coffee", titleKey: "Küçük Destek", symbol: "heart.fill"),
+        Tip(id: "com.kadiratilgan.namazvakti.tip.meal", titleKey: "Orta Destek", symbol: "gift.fill"),
+        Tip(id: "com.kadiratilgan.namazvakti.tip.develop", titleKey: "Süper Destek", symbol: "crown.fill")
     ]
 
     @Published private(set) var products: [String: Product] = [:]
@@ -45,9 +44,10 @@ final class TipStore: ObservableObject {
         for p in list { products[p.id] = p }
     }
 
-    func price(_ tip: Tip) -> String { products[tip.id]?.displayPrice ?? tip.fallbackPrice }
+    func price(_ tip: Tip) -> String { products[tip.id]?.displayPrice ?? Loc.s("Fiyat alınamadı") }
 
     func buy(_ tip: Tip) async {
+        guard purchasing == nil else { return }
         purchasing = tip.id
         defer { purchasing = nil }
         if products[tip.id] == nil { await load() }   // e.g. the screen was opened while offline
@@ -57,8 +57,7 @@ final class TipStore: ObservableObject {
             case .success(.verified(let t)):
                 await t.finish()
                 thanked = true
-            case .success(.unverified(let t, _)):
-                await t.finish()
+            case .success(.unverified):
                 failed = true
             default:
                 break   // cancelled or pending
@@ -89,8 +88,12 @@ struct SupportCard: View {
                 ForEach(TipStore.tips) { tip in
                     Button { Task { await store.buy(tip) } } label: { tile(tip) }
                         .buttonStyle(.plain)
-                        .disabled(store.purchasing != nil)
+                        .disabled(store.purchasing != nil || store.products[tip.id] == nil)
                 }
+            }
+            if store.products.count < TipStore.tips.count {
+                Button(Loc.s("Fiyatları tekrar yükle")) { Task { await store.load() } }
+                    .font(.footnote.weight(.semibold))
             }
           }
         }

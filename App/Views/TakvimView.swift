@@ -22,6 +22,12 @@ struct TakvimView: View {
                     Button(Loc.s("Bugün")) { selected = Date(); monthAnchor = Date() }
                         .font(.subheadline.weight(.semibold))
                 }
+                if !SharedStore.placeIsSet {
+                    NavigationLink(destination: KonumView()) {
+                        Label(Loc.s("Aşağıdaki vakitler İstanbul içindir. Doğru vakitler için şehrini seç veya konum izni ver."), systemImage: "exclamationmark.triangle")
+                            .font(.footnote).foregroundStyle(Theme.goldInk)
+                    }
+                }
                 Picker("", selection: $mode) {
                     Text(Loc.s("Haftalık")).tag(0)
                     Text(Loc.s("Aylık")).tag(1)
@@ -72,6 +78,9 @@ struct TakvimView: View {
                     }
                     .font(.system(size: 10, weight: .bold)).foregroundStyle(Theme.muted)
                     .padding(.vertical, 6).padding(.horizontal, 6)
+                    if days.contains(where: { state.times(onDay: $0)?.isEstimated == true }) {
+                        Text(Loc.s("~ Tahmini vakitler; yerel cami takvimini kontrol et.")).font(.caption).foregroundStyle(Theme.muted)
+                    }
                     ForEach(days, id: \.self) { day in
                         let today = cal.isDateInToday(day)
                         let t = state.times(onDay: day)
@@ -82,7 +91,7 @@ struct TakvimView: View {
                             }
                             .frame(width: 44, alignment: .leading)
                             ForEach(PrayerKind.allCases) { k in
-                                Text(t.map { Fmt.time($0.time(k)) } ?? "–")
+                                Text(t.map { $0.formattedTime(k) } ?? "–")
                                     .font(.system(.footnote, design: .rounded)).monospacedDigit()
                                     .lineLimit(1).minimumScaleFactor(0.8)
                                     .frame(maxWidth: .infinity)
@@ -144,13 +153,14 @@ struct TakvimView: View {
             Card {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(Fmt.longDate(selected)).font(.headline).foregroundStyle(Theme.text)
-                    Text(PrayerEngine.hijriString(selected)).font(.footnote).foregroundStyle(Theme.muted)
+                    Text(PrayerEngine.hijriString(selected, place: state.place)).font(.footnote).foregroundStyle(Theme.muted)
                     if let t = state.times(onDay: selected) {
+                        if t.isEstimated { Text(Loc.s("~ Tahmini vakitler; yerel cami takvimini kontrol et.")).font(.caption).foregroundStyle(Theme.muted) }
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
                             ForEach(PrayerKind.allCases) { k in
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(k.name).font(.caption.weight(.semibold)).foregroundStyle(Theme.muted).lineLimit(1).minimumScaleFactor(0.7)
-                                    Text(Fmt.time(t.time(k))).font(.system(.headline, design: .rounded)).monospacedDigit().foregroundStyle(Theme.text)
+                                    Text(t.formattedTime(k)).font(.system(.headline, design: .rounded)).monospacedDigit().foregroundStyle(Theme.text)
                                 }
                                 .padding(10).frame(maxWidth: .infinity, alignment: .leading)
                                 .background(Theme.background, in: RoundedRectangle(cornerRadius: 12))
@@ -178,6 +188,9 @@ struct TakvimView: View {
                     Text(Loc.s("AKŞAM")).frame(width: 56, alignment: .trailing)
                 }
                 .font(.system(size: 10, weight: .bold)).foregroundStyle(Theme.muted).padding(.bottom, 8)
+                if months.contains(where: { state.times(onDay: $0)?.isEstimated == true }) {
+                    Text(Loc.s("~ Tahmini vakitler; yerel cami takvimini kontrol et.")).font(.caption).foregroundStyle(Theme.muted)
+                }
                 ForEach(months, id: \.self) { m in
                     let t = state.times(onDay: m)
                     let rise = t?.time(.sunrise) ?? m, set = t?.time(.maghrib) ?? m
@@ -185,7 +198,7 @@ struct TakvimView: View {
                     let isCurrent = cal.component(.month, from: m) == currentMonth && cal.component(.year, from: m) == cal.component(.year, from: Date())
                     RowDivider()
                     HStack {
-                        Text(m.formatted(.dateTime.month(.wide).locale(Loc.locale))).font(.subheadline.weight(isCurrent ? .bold : .medium))
+                        Text(Fmt.monthName(m, in: state.place.timeZone)).font(.subheadline.weight(isCurrent ? .bold : .medium))
                             .frame(width: 84, alignment: .leading)
                         GeometryReader { g in
                             Capsule().fill(Theme.line)
@@ -194,8 +207,8 @@ struct TakvimView: View {
                                 }
                         }
                         .frame(height: 8)
-                        Text(Fmt.time(rise)).frame(width: 56, alignment: .trailing)
-                        Text(Fmt.time(set)).frame(width: 56, alignment: .trailing)
+                        Text(t?.formattedTime(.sunrise) ?? "–").frame(width: 56, alignment: .trailing)
+                        Text(t?.formattedTime(.maghrib) ?? "–").frame(width: 56, alignment: .trailing)
                     }
                     .font(.system(.subheadline, design: .rounded)).monospacedDigit()
                     .foregroundStyle(Theme.text)
@@ -234,11 +247,11 @@ struct ImportantDay: Identifiable {
 enum ImportantDays {
     /// Religious days from the hijri calendar (with the user's hijri correction). Holy nights are listed on the
     /// evening they begin, as in the Diyanet calendar.
-    private static func religious(on day: Date, calendar cal: Calendar) -> [ImportantDay] {
-        let h = PrayerEngine.hijriCalendar
-        let today = h.dateComponents([.month, .day], from: PrayerEngine.hijriDate(day))
+    private static func religious(on day: Date, place: Place, calendar cal: Calendar) -> [ImportantDay] {
+        let h = PrayerEngine.hijriCalendar(for: place)
+        let today = h.dateComponents([.month, .day], from: PrayerEngine.hijriDate(day, place: place))
         guard let next = cal.date(byAdding: .day, value: 1, to: day) else { return [] }
-        let tomorrow = h.dateComponents([.month, .day], from: PrayerEngine.hijriDate(next))
+        let tomorrow = h.dateComponents([.month, .day], from: PrayerEngine.hijriDate(next, place: place))
         var out: [ImportantDay] = []
         func add(_ k: ImportantDay.Kind, _ tr: String, _ en: String, _ de: String) {
             out.append(ImportantDay(date: day, kind: k, tr: tr, en: en, de: de))
@@ -333,7 +346,7 @@ enum ImportantDays {
         var out: [ImportantDay] = []
         for offset in 0..<400 where out.count < count + 6 {
             guard let day = cal.date(byAdding: .day, value: offset, to: start) else { break }
-            out += religious(on: day, calendar: cal)
+            out += religious(on: day, place: place, calendar: cal)
         }
         let y = cal.component(.year, from: start)
         let tz = place.tz ?? TimeZone.current.identifier

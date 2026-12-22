@@ -78,7 +78,7 @@ struct NextPrayerView: View {
             if let m = entry.moment {
                 HStack(spacing: 4) {
                     Image(systemName: "location.fill").font(.system(size: 9, weight: .bold))
-                    Text(verbatim: entry.place.city).font(.caption2.weight(.semibold)).lineLimit(1)
+                    Text(verbatim: entry.place.city + (entry.moment?.isEstimated == true || entry.times?.isEstimated == true ? " · " + Loc.s("Tahmini") : "")).font(.caption2.weight(.semibold)).lineLimit(1)
                 }
                 .foregroundStyle(p.sub)
                 Spacer(minLength: 0)
@@ -101,7 +101,7 @@ struct NextPrayerView: View {
                     Image(systemName: m.next.symbol).font(.caption.weight(.semibold)).foregroundStyle(p.gold)
                     Text(m.next.name).font(.subheadline.weight(.bold)).lineLimit(1).minimumScaleFactor(0.8)
                     Spacer(minLength: 4)
-                    Text(Fmt.time(m.nextDate)).font(.system(.subheadline, design: .rounded).weight(.bold)).monospacedDigit()
+                    Text(m.estimatePrefix + Fmt.time(m.nextDate, in: entry.place.timeZone)).font(.system(.subheadline, design: .rounded).weight(.bold)).monospacedDigit()
                 }
                 .foregroundStyle(p.ink)
             }
@@ -115,7 +115,7 @@ struct NextPrayerView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(spacing: 4) {
                         Image(systemName: "location.fill").font(.system(size: 9, weight: .bold))
-                        Text(verbatim: entry.place.city).font(.system(size: 11, weight: .semibold)).lineLimit(1)
+                        Text(verbatim: entry.place.city + (entry.moment?.isEstimated == true || entry.times?.isEstimated == true ? " · " + Loc.s("Tahmini") : "")).font(.system(size: 11, weight: .semibold)).lineLimit(1)
                     }
                     .foregroundStyle(p.sub)
                     Spacer(minLength: 4)
@@ -151,20 +151,20 @@ struct NextPrayerView: View {
     /// After Isha the list switches to tomorrow, so the highlighted Imsak matches the countdown.
     private var shownTimes: DayTimes? {
         guard let m = entry.moment, let t = entry.times else { return entry.times }
-        if m.nextDate > t.time(.isha), let tomorrow = PrayerEngine.times(for: m.nextDate, place: entry.place) { return tomorrow }
+        if m.nextDay != t.day, let tomorrow = PrayerEngine.times(for: m.nextDay, place: entry.place) { return tomorrow }
         return t
     }
 
     private func listRow(_ k: PrayerKind, _ t: DayTimes) -> some View {
-        let isNext = k == entry.moment?.next
-        let isToday = Calendar.current.isDate(t.day, inSameDayAs: entry.date) || t.day <= entry.date
+        let isNext = k == entry.moment?.next && t.day == entry.moment?.nextDay
+        let isToday = entry.place.calendar.isDate(t.day, inSameDayAs: entry.date) || t.day <= entry.date
         let passed = isToday && t.time(k) < entry.date && k != entry.moment?.current
         return HStack(spacing: 6) {
             Image(systemName: k.symbol).font(.system(size: 10, weight: .semibold)).frame(width: 14)
                 .foregroundStyle(isNext ? p.gold : p.sub)
             Text(k.name).font(.system(size: 12, weight: isNext ? .bold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
             Spacer(minLength: 2)
-            Text(Fmt.time(t.time(k))).font(.system(size: 12, weight: .bold, design: .rounded)).monospacedDigit()
+            Text(t.formattedTime(k, in: entry.place.timeZone)).font(.system(size: 12, weight: .bold, design: .rounded)).monospacedDigit()
                 .foregroundStyle(isNext ? p.gold : p.ink)
         }
         .opacity(passed ? 0.45 : 1)
@@ -176,7 +176,7 @@ struct NextPrayerView: View {
             HStack {
                 Text(Loc.s("Namaz Vakti")).font(.subheadline.bold())
                 Spacer()
-                Text(verbatim: entry.place.city).font(.caption).foregroundStyle(p.sub)
+                Text(verbatim: entry.place.city + (entry.moment?.isEstimated == true || entry.times?.isEstimated == true ? " · " + Loc.s("Tahmini") : "")).font(.caption).foregroundStyle(p.sub)
             }
             if let m = entry.moment {
                 HStack(alignment: .bottom) {
@@ -193,18 +193,18 @@ struct NextPrayerView: View {
                 }
                 ProgressView(value: m.progress(at: entry.date)).tint(p.gold)
             }
-            if let t = entry.times {
+            if let t = shownTimes {
                 VStack(spacing: 2) {
                     ForEach(PrayerKind.allCases) { k in
                         HStack {
                             Text(k.name)
                             Spacer()
-                            Text(Fmt.time(t.time(k))).monospacedDigit().fontWeight(.bold)
+                            Text(t.formattedTime(k, in: entry.place.timeZone)).monospacedDigit().fontWeight(.bold)
                         }
                         .font(.subheadline)
                         .foregroundStyle(k == entry.moment?.next ? p.accent : p.ink)
                         .padding(.horizontal, 10).frame(height: 28)
-                        .background(k == entry.moment?.current ? p.gold.opacity(0.16) : Color.clear, in: RoundedRectangle(cornerRadius: 8))
+                        .background(k == entry.moment?.current && t.day == entry.moment?.currentDay ? p.gold.opacity(0.16) : Color.clear, in: RoundedRectangle(cornerRadius: 8))
                     }
                 }
             }
@@ -216,7 +216,7 @@ struct NextPrayerView: View {
         HStack {
             Text(k.name).lineLimit(1).minimumScaleFactor(0.7)
             Spacer(minLength: 4)
-            Text(Fmt.time(t.time(k))).monospacedDigit().fontWeight(.bold)
+            Text(t.formattedTime(k, in: entry.place.timeZone)).monospacedDigit().fontWeight(.bold)
         }
         .font(.caption)
         .foregroundStyle(k == entry.moment?.next ? p.accent : p.ink)
@@ -245,7 +245,7 @@ struct SixTimesView: View {
     /// After Isha the list switches to tomorrow, so the highlighted Imsak matches the countdown.
     private var shown: DayTimes? {
         guard let m = entry.moment, let t = entry.times else { return entry.times }
-        if m.nextDate > t.time(.isha), let tomorrow = PrayerEngine.times(for: m.nextDate, place: entry.place) {
+        if m.nextDay != t.day, let tomorrow = PrayerEngine.times(for: m.nextDay, place: entry.place) {
             return tomorrow
         }
         return t
@@ -255,7 +255,7 @@ struct SixTimesView: View {
         let full = mode == .fullColor
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 4) {
-                Text(verbatim: entry.place.city).font(.caption2.weight(.bold)).lineLimit(1)
+                Text(verbatim: entry.place.city + (entry.moment?.isEstimated == true || entry.times?.isEstimated == true ? " · " + Loc.s("Tahmini") : "")).font(.caption2.weight(.bold)).lineLimit(1)
                     .foregroundStyle(full ? p.sub : .primary)
                 Spacer(minLength: 2)
                 if let m = entry.moment {
@@ -277,16 +277,16 @@ struct SixTimesView: View {
     }
 
     private func row(_ k: PrayerKind, _ t: DayTimes, full: Bool) -> some View {
-        let isNext = k == entry.moment?.next
-        let isToday = Calendar.current.isDate(t.day, inSameDayAs: entry.date) || t.day <= entry.date
-        let isNow = isToday && k == entry.moment?.current
+        let isNext = k == entry.moment?.next && t.day == entry.moment?.nextDay
+        let isToday = entry.place.calendar.isDate(t.day, inSameDayAs: entry.date) || t.day <= entry.date
+        let isNow = k == entry.moment?.current && t.day == entry.moment?.currentDay
         let passed = isToday && t.time(k) < entry.date && !isNow
         let shape = RoundedRectangle(cornerRadius: 6, style: .continuous)
         return HStack(spacing: 5) {
             Circle().fill(isNow ? (full ? p.gold : Color.primary) : Color.clear).frame(width: 4, height: 4)
             Text(k.name).font(.system(size: 12, weight: isNext ? .bold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
             Spacer(minLength: 2)
-            Text(Fmt.time(t.time(k))).font(.system(size: 12, weight: .bold, design: .rounded)).monospacedDigit()
+            Text(t.formattedTime(k, in: entry.place.timeZone)).font(.system(size: 12, weight: .bold, design: .rounded)).monospacedDigit()
         }
         .foregroundStyle(full ? (isNext ? p.accent : p.ink) : Color.primary)
         .opacity(passed ? 0.45 : 1)
@@ -313,7 +313,7 @@ struct LockNextCircular: View {
             } currentValueLabel: {
                 VStack(spacing: -1) {
                     Image(systemName: m.next.symbol).font(.system(size: 11, weight: .semibold)).widgetAccentable()
-                    Text(Fmt.time(m.nextDate)).font(.system(size: 13, weight: .bold, design: .rounded)).monospacedDigit()
+                    Text(m.estimatePrefix + Fmt.time(m.nextDate, in: entry.place.timeZone)).font(.system(size: 13, weight: .bold, design: .rounded)).monospacedDigit()
                         .minimumScaleFactor(0.6)
                 }
             }
@@ -332,7 +332,7 @@ struct LockNextRectangular: View {
                     Image(systemName: m.next.symbol).font(.system(size: 13, weight: .semibold)).widgetAccentable()
                     Text(m.next.name).font(.system(size: 15, weight: .bold)).lineLimit(1)
                     Spacer(minLength: 2)
-                    Text(Fmt.time(m.nextDate)).font(.system(size: 15, weight: .bold, design: .rounded)).monospacedDigit()
+                    Text(m.estimatePrefix + Fmt.time(m.nextDate, in: entry.place.timeZone)).font(.system(size: 15, weight: .bold, design: .rounded)).monospacedDigit()
                 }
                 Countdown(to: m.nextDate).font(.system(size: 22, weight: .semibold, design: .rounded))
                     .lineLimit(1).minimumScaleFactor(0.7)
@@ -354,7 +354,7 @@ struct LockNextInline: View {
     var body: some View {
         if let m = entry.moment {
             Label {
-                Text(verbatim: "\(m.next.name) \(Fmt.time(m.nextDate)) · \(Fmt.inRelative(m.nextDate.timeIntervalSince(entry.date)))")
+                Text(verbatim: "\(m.next.name) \(m.estimatePrefix + Fmt.time(m.nextDate, in: entry.place.timeZone)) · \(Fmt.inRelative(m.nextDate.timeIntervalSince(entry.date)))")
             } icon: {
                 Image(systemName: m.next.symbol)
             }
@@ -378,7 +378,7 @@ struct LockTimesView: View {
     let entry: PrayerEntry
     private var shown: DayTimes? {
         guard let m = entry.moment, let t = entry.times else { return entry.times }
-        if m.nextDate > t.time(.isha), let tomorrow = PrayerEngine.times(for: m.nextDate, place: entry.place) { return tomorrow }
+        if m.nextDay != t.day, let tomorrow = PrayerEngine.times(for: m.nextDay, place: entry.place) { return tomorrow }
         return t
     }
     var body: some View {
@@ -395,11 +395,11 @@ struct LockTimesView: View {
         }
     }
     private func cell(_ k: PrayerKind, _ t: DayTimes) -> some View {
-        let next = k == entry.moment?.next
+        let next = k == entry.moment?.next && t.day == entry.moment?.nextDay
         return HStack(spacing: 3) {
             Text(k.name).font(.system(size: 12, weight: next ? .heavy : .medium)).lineLimit(1).minimumScaleFactor(0.7)
             Spacer(minLength: 2)
-            Text(Fmt.time(t.time(k))).font(.system(size: 12, weight: next ? .heavy : .semibold, design: .rounded)).monospacedDigit()
+            Text(t.formattedTime(k, in: entry.place.timeZone)).font(.system(size: 12, weight: next ? .heavy : .semibold, design: .rounded)).monospacedDigit()
         }
         .padding(.horizontal, next ? 3 : 0)
         .background { if next { RoundedRectangle(cornerRadius: 4).stroke(.primary, lineWidth: 1) } }
@@ -435,11 +435,11 @@ struct LockHijriWidget: Widget {
 struct LockHijriView: View {
     @Environment(\.widgetFamily) private var family
     let entry: PrayerEntry
-    private var cal: Calendar { PrayerEngine.hijriCalendar }
-    private var hDate: Date { PrayerEngine.hijriDate(entry.date) }
+    private var cal: Calendar { PrayerEngine.hijriCalendar(for: entry.place) }
+    private var hDate: Date { PrayerEngine.hijriDate(entry.date, place: entry.place) }
     private var day: Int { cal.component(.day, from: hDate) }
     private var month: String {
-        let f = DateFormatter(); f.calendar = cal; f.locale = Loc.locale; f.dateFormat = "MMM"
+        let f = DateFormatter(); f.locale = Loc.locale; f.calendar = cal; f.timeZone = entry.place.timeZone; f.dateFormat = "MMM"
         return f.string(from: hDate)
     }
     var body: some View {
@@ -454,21 +454,21 @@ struct LockHijriView: View {
                 }
             }
         case .accessoryInline:
-            Label(PrayerEngine.hijriString(entry.date), systemImage: "moon.stars")
+            Label(PrayerEngine.hijriString(entry.date, place: entry.place), systemImage: "moon.stars")
         default:
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 4) {
                     Image(systemName: "moon.stars.fill").font(.system(size: 12)).widgetAccentable()
-                    Text(PrayerEngine.hijriString(entry.date)).font(.system(size: 14, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(PrayerEngine.hijriString(entry.date, place: entry.place)).font(.system(size: 14, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
                 }
-                if let rd = PrayerEngine.ramadanDay(entry.date), let t = entry.times {
+                if let rd = PrayerEngine.ramadanDay(entry.date, place: entry.place), let t = entry.times {
                     Text(Loc.f("Ramazan'ın %d. günü", rd)).font(.system(size: 12, weight: .medium))
-                    Text(verbatim: "\(PrayerKind.fajr.name) \(Fmt.time(t.time(.fajr))) · \(Loc.s("İftar")) \(Fmt.time(t.time(.maghrib)))")
+                    Text(verbatim: "\(PrayerKind.fajr.name) \(t.formattedTime(.fajr, in: entry.place.timeZone)) · \(Loc.s("İftar")) \(t.formattedTime(.maghrib, in: entry.place.timeZone))")
                         .font(.system(size: 12, weight: .semibold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                 } else {
                     Text(Fmt.longDate(entry.date)).font(.system(size: 12, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7)
                     if let m = entry.moment {
-                        Text(verbatim: "\(m.next.name) \(Fmt.time(m.nextDate))").font(.system(size: 12, weight: .semibold, design: .rounded))
+                        Text(verbatim: "\(m.next.name) \(m.estimatePrefix + Fmt.time(m.nextDate, in: entry.place.timeZone))").font(.system(size: 12, weight: .semibold, design: .rounded))
                             .monospacedDigit()
                     }
                 }
@@ -486,35 +486,39 @@ struct PrayerLiveActivity: Widget {
             let s = context.state
             let current = PrayerKind(rawValue: s.currentKey) ?? .dhuhr
             let next = PrayerKind(rawValue: s.nextKey) ?? .asr
+            let stale = context.isStale || s.nextDate <= Date()
+            let zone = s.timeZoneID.flatMap(TimeZone.init(identifier:)) ?? SharedStore.place.timeZone
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 12) {
                     AppBadge(size: 40)
                     VStack(alignment: .leading, spacing: 2) {
-                        if context.isStale {
-                            // The next prayer has started but iOS has not let the app update yet.
+                        if stale {
                             Text(verbatim: context.attributes.city).font(.caption).foregroundStyle(Theme.goldText)
-                            Text(Loc.f("%@ vakti girdi", next.name)).font(.headline).foregroundStyle(Theme.cream)
+                            Text(Loc.s("Güncellemek için uygulamayı aç.")).font(.headline).foregroundStyle(Theme.cream)
                         } else {
                             Text(Loc.f("%@ vakti devam ediyor", current.name)).font(.caption).foregroundStyle(Theme.goldText)
                             Text(Loc.s(next.untilKey)).font(.headline).foregroundStyle(Theme.cream)
                         }
                     }
                     Spacer()
-                    if !context.isStale {
+                    if !stale {
                         Countdown(to: s.nextDate).font(.system(size: 28, weight: .bold, design: .rounded)).foregroundStyle(Theme.gold)
                             .multilineTextAlignment(.trailing).frame(maxWidth: 110)
                     }
                 }
+                if !stale {
                 ProgressView(timerInterval: s.currentStart...max(s.currentStart.addingTimeInterval(1), s.nextDate), countsDown: false) {
                     EmptyView()
                 } currentValueLabel: { EmptyView() }
                 .tint(Theme.gold)
                 HStack {
-                    Text(verbatim: "\(current.name) \(Fmt.time(s.currentStart))")
+                    Text(verbatim: "\(current.name) \(Fmt.time(s.currentStart, in: zone))")
                     Spacer()
-                    Text(verbatim: "\(next.name) \(Fmt.time(s.nextDate))")
+                    Text(verbatim: "\(next.name) \((s.isEstimated == true ? "~" : "") + Fmt.time(s.nextDate, in: zone))")
                 }
                 .font(.caption).foregroundStyle(Theme.goldText)
+                if s.isEstimated == true { Text(Loc.s("Tahmini Vakitler")).font(.caption2).foregroundStyle(Theme.goldText) }
+                }
             }
             .padding(16)
             .activityBackgroundTint(Color(hex: 0x14090B))
@@ -522,32 +526,36 @@ struct PrayerLiveActivity: Widget {
         } dynamicIsland: { context in
             let s = context.state
             let next = PrayerKind(rawValue: s.nextKey) ?? .asr
+            let stale = context.isStale || s.nextDate <= Date()
+            let zone = s.timeZoneID.flatMap(TimeZone.init(identifier:)) ?? SharedStore.place.timeZone
             return DynamicIsland {
                 // With "Dynamic Island'da göster" off, the expanded view stays empty as well.
                 DynamicIslandExpandedRegion(.leading) {
                     if s.showIsland {
-                        Label(next.name, systemImage: next.symbol).font(.headline).foregroundStyle(Theme.gold)
+                        if stale { Image(systemName: "arrow.clockwise").foregroundStyle(Theme.gold) }
+                        else { Label(next.name, systemImage: next.symbol).font(.headline).foregroundStyle(Theme.gold) }
                     }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    if s.showIsland {
+                    if s.showIsland && !stale {
                         Countdown(to: s.nextDate).font(.headline).foregroundStyle(Theme.gold).frame(maxWidth: 90)
                     }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     if s.showIsland {
-                        Text(verbatim: "\(context.attributes.city) · \(next.name) \(Fmt.time(s.nextDate))").font(.caption).foregroundStyle(Theme.goldText)
+                        if stale { Text(Loc.s("Güncellemek için uygulamayı aç.")).font(.caption).foregroundStyle(Theme.goldText) }
+                        else { Text(verbatim: "\(context.attributes.city) · \(next.name) \((s.isEstimated == true ? "~" : "") + Fmt.time(s.nextDate, in: zone))").font(.caption).foregroundStyle(Theme.goldText) }
                     }
                 }
             } compactLeading: {
                 // "Dynamic Island'da göster" off: the island stays empty; the countdown is only on the lock screen.
-                if s.showIsland { Image(systemName: next.symbol).foregroundStyle(Theme.gold) }
+                if s.showIsland { Image(systemName: stale ? "arrow.clockwise" : s.isEstimated == true ? "exclamationmark.triangle" : next.symbol).foregroundStyle(Theme.gold) }
             } compactTrailing: {
-                if s.showIsland {
+                if s.showIsland && !stale {
                     Countdown(to: s.nextDate).font(.caption.bold()).foregroundStyle(Theme.gold).frame(maxWidth: 56)
                 }
             } minimal: {
-                if s.showIsland { Image(systemName: "clock").foregroundStyle(Theme.gold) }
+                if s.showIsland { Image(systemName: stale ? "arrow.clockwise" : "clock").foregroundStyle(Theme.gold) }
             }
         }
     }

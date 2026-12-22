@@ -12,7 +12,13 @@ struct Place: Codable, Equatable, Hashable {
     static let fallback = Place(lat: 41.0082, lon: 28.9784, city: "İstanbul", tz: "Europe/Istanbul")
 
     /// Prayer times are shown in the place's own time zone (e.g. a manually chosen city abroad).
-    var timeZone: TimeZone { tz.flatMap(TimeZone.init(identifier:)) ?? .current }
+    var hasValidTimeZone: Bool { tz.flatMap(TimeZone.init(identifier:)) != nil }
+    var isUsable: Bool {
+        lat.isFinite && lon.isFinite && (-90...90).contains(lat) && (-180...180).contains(lon)
+            && hasValidTimeZone
+    }
+    // A legacy or invalid place is never treated as configured by SharedStore.
+    var timeZone: TimeZone { tz.flatMap(TimeZone.init(identifier:)) ?? TimeZone(secondsFromGMT: 0)! }
 
     var calendar: Calendar {
         var c = Calendar(identifier: .gregorian)
@@ -60,11 +66,22 @@ enum SharedStore {
 
     // MARK: Place
     static var place: Place {
-        get { get(Key.place, as: Place.self) ?? .fallback }
-        set { set(newValue, for: Key.place); defaults.set(true, forKey: Key.placeIsSet) }
+        get {
+            guard placeIsSet, let p = get(Key.place, as: Place.self), p.isUsable else { return .fallback }
+            return p
+        }
+        set {
+            guard newValue.isUsable else { return }
+            set(newValue, for: Key.place)
+            defaults.set(true, forKey: Key.placeIsSet)
+        }
     }
 
-    static var placeIsSet: Bool { defaults.bool(forKey: Key.placeIsSet) }
+    static var placeIsSet: Bool {
+        guard let p = get(Key.place, as: Place.self), p.isUsable else { return false }
+        // Older versions may have a saved valid city but no explicit flag.
+        return bool(Key.placeIsSet, default: true)
+    }
 
     // MARK: Day keys
     static func dayKey(_ date: Date, calendar: Calendar = .current) -> String {
@@ -138,16 +155,19 @@ enum Loc {
         return ["tr", "en", "de"].contains(v) ? v : nil
     }
 
-    private static var cachedBundle: (String, Bundle)?
+    private static let bundleLock = NSLock()
+    nonisolated(unsafe) private static var cachedBundle: (String, Bundle)?
 
     static var bundle: Bundle {
         guard let lang = override else { return .main }
-        if let c = cachedBundle, c.0 == lang { return c.1 }
-        if let path = Bundle.main.path(forResource: lang, ofType: "lproj"), let b = Bundle(path: path) {
-            cachedBundle = (lang, b)
-            return b
+        return bundleLock.withLock {
+            if let c = cachedBundle, c.0 == lang { return c.1 }
+            if let path = Bundle.main.path(forResource: lang, ofType: "lproj"), let b = Bundle(path: path) {
+                cachedBundle = (lang, b)
+                return b
+            }
+            return .main
         }
-        return .main
     }
 
     /// The language actually in use (for "Otomatik · currently …").

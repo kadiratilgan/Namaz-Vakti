@@ -27,12 +27,15 @@ struct NamazVaktiApp: App {
         }
         .backgroundTask(.appRefresh(Self.refreshTaskID)) {
             // Await the work itself: the system may suspend the app as soon as this closure returns.
-            await NotificationService.reschedule(place: SharedStore.place, settings: NotifSettings.stored,
-                                                 special: SpecialReminders.stored)
-            await MainActor.run {
-                AppState().syncLiveActivity()
-                SharedStore.reloadWidgets()
-                if CalendarExport.isSyncing { _ = try? CalendarExport.sync(place: SharedStore.place, onlyIfEnabled: true) }
+            await NotificationService.reschedule()
+            await LiveActivityService.sync(
+                enabled: SharedStore.placeIsSet && SharedStore.bool(SharedStore.Key.liveActivity, default: true),
+                island: SharedStore.bool(SharedStore.Key.dynamicIsland, default: true),
+                place: SharedStore.place, allowStart: false)
+            await MainActor.run { SharedStore.reloadWidgets() }
+            if CalendarExport.isSyncing {
+                let p = SharedStore.place
+                _ = try? await Task.detached(priority: .utility) { try CalendarExport.sync(place: p, onlyIfEnabled: true) }.value
             }
             Self.scheduleRefresh()
         }
@@ -68,11 +71,13 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
         switch response.actionIdentifier {
         case NotificationService.Action.snooze:
-            NotificationService.snooze(response.notification.request.content)
+            Task {
+                await NotificationService.snooze(response.notification.request.content)
+                completionHandler()
+            }
         default:
-            break
+            completionHandler()
         }
-        completionHandler()
     }
 
 }
@@ -113,7 +118,7 @@ struct OnboardingView: View {
                 Text(Loc.s("Namaz Vakti")).font(.largeTitle.bold()).foregroundStyle(Theme.cream)
                 Group {
                     if step == 0 {
-                        Text(Loc.s("Vakitleri ve kıbleyi bulunduğun yere göre hesaplamak için konumuna ihtiyacımız var. Konumun cihazından çıkmaz."))
+                        Text(Loc.s("Vakitleri ve kıbleyi cihazında hesaplamak için konumuna ihtiyacımız var. Şehir adı ve yakın camiler için Apple hizmetleri kullanılabilir."))
                     } else {
                         Text(Loc.s("Vakit girdiğinde ve vakit çıkmadan önce haber verebilmemiz için bildirimlere izin ver."))
                     }

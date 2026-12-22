@@ -44,6 +44,7 @@ final class WatchModel: NSObject, ObservableObject, CLLocationManagerDelegate {
             let city = marks?.first?.locality ?? self.place.city
             DispatchQueue.main.async {
                 let p = Place(lat: loc.coordinate.latitude, lon: loc.coordinate.longitude, city: city, tz: marks?.first?.timeZone?.identifier)
+                guard p.isUsable else { return }
                 self.place = p
                 SharedStore.place = p
                 WidgetCenter.shared.reloadAllTimelines()
@@ -64,26 +65,27 @@ struct WatchRootView: View {
             let times = PrayerEngine.times(for: now, place: model.place)
             let m = PrayerEngine.moment(at: now, place: model.place)
             List {
-                if let m {
+                if !SharedStore.placeIsSet { Text(Loc.s("Konumun Bilinmiyor")) }
+                if let m, SharedStore.placeIsSet {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(Loc.s(m.next.untilKey)).font(.caption2).foregroundStyle(Theme.goldText)
                         Text(Fmt.countdown(m.nextDate.timeIntervalSince(now)))
                             .font(.system(.title2, design: .rounded).bold()).monospacedDigit().foregroundStyle(Theme.gold)
-                        Text(verbatim: model.place.city).font(.caption2).foregroundStyle(.secondary)
+                        Text(verbatim: model.place.city + (m.isEstimated ? " · " + Loc.s("Tahmini") : "")).font(.caption2).foregroundStyle(.secondary)
                     }
                     .listRowBackground(RoundedRectangle(cornerRadius: 12).fill(Theme.heroGradient))
                 }
-                if let times {
+                if let times, SharedStore.placeIsSet {
                     ForEach(PrayerKind.allCases) { k in
                             HStack {
                                 Image(systemName: k.symbol).foregroundStyle(Theme.gold)
                                 Text(k.name)
                                 Spacer()
-                                Text(Fmt.time(times.time(k))).monospacedDigit().fontWeight(.semibold)
+                                Text(times.formattedTime(k, in: model.place.timeZone)).monospacedDigit().fontWeight(.semibold)
                             }
                             .foregroundStyle(k == m?.next ? Theme.gold : .white)
                             .accessibilityElement(children: .combine)
-                            .accessibilityLabel(k.name + " " + Fmt.time(times.time(k)))
+                            .accessibilityLabel(k.name + " " + times.formattedTime(k, in: model.place.timeZone))
                     }
                 }
             }

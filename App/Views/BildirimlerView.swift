@@ -5,12 +5,20 @@ struct BildirimlerView: View {
     @State private var open: PrayerKind? = .asr
     @State private var tested = false
     @State private var blocked = false
+    @State private var testing = false
+    @State private var testFailed = false
 
     var body: some View {
         ScreenScroll {
             ScreenTitle(title: Loc.s("Bildirimler"),
                         subtitle: Loc.f("%lld vakit açık · %@ saatine göre", PrayerKind.allCases.filter { state.notif.setting($0).on }.count, state.place.city))
 
+            if let issue = state.notificationIssue {
+                Card {
+                    Text(Loc.s(issue)).font(.footnote).foregroundStyle(Theme.muted)
+                    Button(Loc.s("Tekrar dene")) { state.reschedule() }
+                }
+            }
             SectionTitle(key: "VAKİTLER")
             ForEach(PrayerKind.allCases) { kind in prayerCard(kind) }
 
@@ -39,19 +47,29 @@ struct BildirimlerView: View {
             }
             Button {
                 Task {
-                    // Only claim success when iOS actually allows notifications for the app.
-                    guard await NotificationService.isAllowed() else { blocked = true; tested = false; return }
-                    NotificationService.sendNow(title: Loc.f("%@ vakti girdi", PrayerKind.asr.name), body: "\(state.place.city) · " + Loc.s("Test bildirimi"))
+                    guard !testing else { return }
+                    testing = true
+                    defer { testing = false }
+                    tested = false
+                    testFailed = false
+                    guard await NotificationService.isAllowed() else { blocked = true; return }
                     blocked = false
-                    tested = true
+                    do {
+                        try await NotificationService.sendNow(title: Loc.s("Namaz Vakti"), body: Loc.s("Test bildirimi"))
+                        tested = true
+                    } catch { testFailed = true }
                 }
             } label: {
-                Text(Loc.s(tested ? "Test bildirimi gönderildi ✓" : "Test bildirimi gönder"))
+                Text(Loc.s(tested ? "Test bildirimi planlandı ✓" : "Test bildirimi gönder"))
                     .font(.headline).frame(maxWidth: .infinity, minHeight: 50)
                     .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.accent, lineWidth: 1))
                     .foregroundStyle(Theme.accent)
             }
             .buttonStyle(.plain)
+            .disabled(testing)
+            if testFailed {
+                Text(Loc.s("Test bildirimi planlanamadı. Lütfen tekrar dene.")).font(.footnote).foregroundStyle(Theme.muted)
+            }
             if blocked {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(Loc.s("Bildirimler kapalı. Namaz Vakti'nin bildirim göndermesine iPhone Ayarlar'ından izin ver."))

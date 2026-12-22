@@ -15,33 +15,57 @@ struct KibleView: View {
 private struct KibleContent: View {
     @EnvironmentObject private var state: AppState
     @ObservedObject var location: LocationService
-    @State private var lastAligned = false
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var visible = false
+    @State private var correctedPlace: Place?
+    @State private var declination: Double?
 
     var body: some View {
         let qibla = PrayerEngine.qibla(state.place)
-        let heading = location.heading
-        let diff: Double? = heading.map { ((qibla - $0 + 540).truncatingRemainder(dividingBy: 360)) - 180 }
-        // The compass reading is only trusted when iOS reports a usable accuracy (negative = invalid).
-        let acc = location.headingAccuracy
-        let needsCalibration = heading != nil && (acc < 0 || acc > 25)
-        let aligned = !needsCalibration && (diff.map { abs($0) <= 3 } ?? false)
+        let verified = SharedStore.placeIsSet && location.verifies(state.place)
+        let guidance = QiblaGuidance(reading: location.compassReading, qibla: qibla,
+                                     declination: correctedPlace == state.place ? declination : nil,
+                                     supported: location.headingSupported, locationVerified: verified)
+        let aligned = SharedStore.placeIsSet && guidance.isNear
 
         ScreenScroll {
             ScreenTitle(title: Loc.s("Kıble"),
-                        subtitle: "\(state.place.city) · " + Loc.s(state.autoLocation ? "Otomatik konum açık" : "Manuel konum"))
+                        subtitle: SharedStore.placeIsSet ? "\(state.place.city) · " + Loc.s(state.autoLocation && state.locationCurrent ? "Otomatik konum açık" : "Seçili konum") : Loc.s("Konumun Bilinmiyor"))
+            if let status = state.locationStatus {
+                Card { Text(Loc.s(status)).font(.footnote).foregroundStyle(Theme.muted) }
+            }
+            if !SharedStore.placeIsSet {
+                Card {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(Loc.s("Kıble için bulunduğun şehri seç.")).foregroundStyle(Theme.muted)
+                        NavigationLink(destination: KonumView()) { Text(Loc.s("Şehir Seç")).font(.headline) }
+                    }
+                }
+            } else {
             Card(padding: 18) {
                 VStack(spacing: 14) {
-                    Compass(heading: heading ?? 0, qibla: qibla)
+                    if let heading = guidance.heading {
+                    Compass(heading: heading, qibla: qibla)
                         .frame(width: 290, height: 290)
                         .frame(maxWidth: .infinity)
                         .accessibilityElement()
                         .accessibilityLabel(Loc.f("Kıble açısı %lld derece", Int(qibla.rounded())))
+                    } else {
+                        Image(systemName: "location.north.circle").font(.system(size: 90)).foregroundStyle(Theme.muted)
+                            .frame(maxWidth: .infinity, minHeight: 160)
+                    }
                     Group {
-                        if let diff {
-                            Text(aligned ? Loc.s("Kıble yönündesiniz")
+                        if let diff = guidance.difference {
+                            Text(abs(diff) <= 3
+                                 ? Loc.s(aligned ? "Kıbleye yakınsınız" : "Yaklaşık kıble yönü")
                                  : Loc.f(diff > 0 ? "%lld° sağa çevirin" : "%lld° sola çevirin", Int(abs(diff).rounded())))
                         } else {
-                            Text(Loc.s("Pusula bekleniyor…"))
+                            switch guidance.quality {
+                            case .unavailable: Text(Loc.s("Bu cihazda pusula yok"))
+                            case .calibration: Text(Loc.s("Pusulayı kalibre edin"))
+                            case .correctionUnavailable: Text(Loc.s("Gerçek kuzey tespit edilemiyor"))
+                            default: Text(Loc.s("Pusula bekleniyor…"))
+                            }
                         }
                     }
                     .font(.headline)
@@ -49,11 +73,24 @@ private struct KibleContent: View {
                     .background(aligned ? Theme.gold : Theme.soft, in: Capsule())
                     .foregroundStyle(aligned ? Theme.deep : Theme.accent)
                     .accessibilityAddTraits(.updatesFrequently)
-                    if needsCalibration {
-                        Label(Loc.s("Pusula hassas değil. Telefonu havada 8 çizerek birkaç kez çevir ve metal eşyalardan uzak tut."),
-                              systemImage: "exclamationmark.triangle.fill")
-                            .font(.footnote).foregroundStyle(Theme.goldInk)
-                            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    if !verified {
+                        compassNotice(Loc.s("Bulunduğun yer doğrulanamadı. Kıble seçili şehre göre yaklaşık gösteriliyor."))
+                    }
+                    if guidance.quality == .calibration {
+                        compassNotice(Loc.s("Pusula hassas değil. Telefonu havada 8 çizerek birkaç kez çevir ve metal eşyalardan uzak tut."))
+                    } else if guidance.quality == .approximate, let accuracy = guidance.accuracy {
+                        compassNotice(Loc.f("Yaklaşık yön · pusula hata payı %lld°", Int(ceil(accuracy))))
+                        if guidance.usedMagneticCorrection {
+                            compassNotice(Loc.s("Manyetik kuzey seçili şehre göre düzeltildi. Bulunduğunuz şehri seçtiğinizden emin olun."))
+                        }
+                        if accuracy > 10 {
+                            compassNotice(Loc.s("Daha hassas yön için telefonu kalibre edin ve metal eşyalardan uzak tutun."))
+                        }
+                    } else if guidance.quality == .correctionUnavailable {
+                        compassNotice(Loc.s("Manyetik sapma hesaplanamadı. Doğru pusula yönü için konum izni verin. Kıble açısı aşağıda gösterilir."))
+                    } else if guidance.quality == .good, let accuracy = guidance.accuracy {
+                        Text(Loc.f("Pusula hata payı %lld°", Int(ceil(accuracy))))
+                            .font(.footnote).foregroundStyle(Theme.muted)
                     }
                 }
             }
@@ -62,10 +99,38 @@ private struct KibleContent: View {
                 info(Loc.s("Kâbe'ye uzaklık"), Fmt.km(PrayerEngine.distanceToKaaba(state.place)))
             }
             NearbyMosques(place: state.place)
+            }
         }
-        .onAppear { location.startHeading() }
-        .onDisappear { location.stopHeading() }
+        .onAppear {
+            visible = true
+            updateDeclination()
+            if scenePhase == .active { location.startHeading() }
+        }
+        .onChange(of: state.place) { _, _ in updateDeclination() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active && visible { location.startHeading() }
+            else { location.stopHeading() }
+        }
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            while !Task.isCancelled {
+                do { try await Task.sleep(nanoseconds: 1_000_000_000) } catch { return }
+                location.expireHeading()
+            }
+        }
+        .onDisappear { visible = false; location.stopHeading() }
         .sensoryFeedback(.success, trigger: aligned) { _, new in new }
+    }
+
+    private func updateDeclination() {
+        correctedPlace = state.place
+        declination = MagneticDeclination.degrees(latitude: state.place.lat, longitude: state.place.lon)
+    }
+
+    private func compassNotice(_ message: String) -> some View {
+        Label(message, systemImage: "exclamationmark.triangle.fill")
+            .font(.footnote).foregroundStyle(Theme.goldInk)
+            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
     }
 
     private func info(_ title: String, _ value: String) -> some View {
@@ -117,7 +182,7 @@ private struct Compass: View {
                 .rotationEffect(.degrees(qibla))
             }
             .rotationEffect(.degrees(-heading))
-            .animation(.easeOut(duration: 0.25), value: heading)
+            // Avoid a full-turn interpolation when heading wraps between 359° and 0°. 
 
             Image(systemName: "arrowtriangle.down.fill").font(.system(size: 16)).foregroundStyle(Theme.accent).offset(y: -150)
             Group {
@@ -125,7 +190,7 @@ private struct Compass: View {
                 else { Circle().fill(Theme.heroGradient) }
             }
             .frame(width: 60, height: 60)
-                .overlay(Text(verbatim: "\(Int(heading.rounded()))°").font(.system(.headline, design: .rounded)).foregroundStyle(Theme.cream))
+                .overlay(Text(verbatim: "\(Int(heading.rounded()) % 360)°").font(.system(.headline, design: .rounded)).foregroundStyle(Theme.cream))
         }
     }
 }
@@ -149,6 +214,10 @@ private struct NearbyMosques: View {
     let place: Place
     @State private var mosques: [Mosque] = []
     @State private var loading = true
+    @State private var loadedPlace: Place?
+    @State private var failed = false
+    @State private var retry = 0
+    private struct SearchID: Equatable { let place: Place; let retry: Int }
 
     /// Apple Maps has no "mosque" category, so we search by name in several languages and keep only real matches.
     private static let queries = ["mosque", "Moschee", "cami", "mosquée", "moskee", "masjid"]
@@ -159,8 +228,13 @@ private struct NearbyMosques: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             SectionTitle(key: "YAKINDAKİ CAMİLER")
-            if loading {
+            if loading || loadedPlace != place {
                 Card { HStack { ProgressView(); Text(Loc.s("Camiler aranıyor…")).foregroundStyle(Theme.muted) } }
+            } else if failed {
+                Card {
+                    Text(Loc.s("Camiler aranamadı. İnternet bağlantını kontrol et.")).foregroundStyle(Theme.muted)
+                    Button(Loc.s("Tekrar dene")) { retry += 1 }
+                }
             } else if mosques.isEmpty {
                 Card { Text(Loc.s("Yakında cami bulunamadı.")).foregroundStyle(Theme.muted) }
             } else {
@@ -175,7 +249,7 @@ private struct NearbyMosques: View {
                 }
             }
         }
-        .task(id: place) { await search() }
+        .task(id: SearchID(place: place, retry: retry)) { await search() }
     }
 
     private func row(_ m: Mosque) -> some View {
@@ -203,21 +277,31 @@ private struct NearbyMosques: View {
 
     private func search() async {
         loading = true
+        failed = false
+        mosques = []
+        let requestedPlace = place
         let center = CLLocationCoordinate2D(latitude: place.lat, longitude: place.lon)
         let here = CLLocation(latitude: place.lat, longitude: place.lon)
         let region = MKCoordinateRegion(center: center, latitudinalMeters: 15_000, longitudinalMeters: 15_000)
         var found: [String: Mosque] = [:]
-        await withTaskGroup(of: [MKMapItem].self) { group in
+        var successes = 0
+        await withTaskGroup(of: [MKMapItem]?.self) { group in
             for q in Self.queries {
                 group.addTask {
                     let r = MKLocalSearch.Request()
                     r.naturalLanguageQuery = q
                     r.region = region
                     r.resultTypes = .pointOfInterest
-                    return (try? await MKLocalSearch(request: r).start().mapItems) ?? []
+                    do { return try await MKLocalSearch(request: r).start().mapItems }
+                    catch {
+                        if (error as NSError).domain == MKErrorDomain && (error as NSError).code == MKError.Code.placemarkNotFound.rawValue { return [] }
+                        return nil
+                    }
                 }
             }
-            for await items in group {
+            for await result in group {
+                guard let items = result else { continue }
+                successes += 1
                 for item in items {
                     let name = (item.name ?? "").lowercased()
                     guard Self.keywords.contains(where: { name.contains($0) }) else { continue }
@@ -229,6 +313,9 @@ private struct NearbyMosques: View {
                 }
             }
         }
+        guard !Task.isCancelled else { return }
+        loadedPlace = requestedPlace
+        failed = successes == 0
         mosques = Array(found.values.sorted { $0.distance < $1.distance }.prefix(10))
         loading = false
     }

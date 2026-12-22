@@ -1,14 +1,26 @@
 # Namaz Vakti – Buradan devam
 
 Bu klasör, App Store'da yayında olan **Namaz Vakti** iPhone uygulamasının tüm kaynak kodudur
-(yayında 1.4, build 9 — 19 Ara 2026). Sonraki sürüm 1.5, build numarası 10 olmalı.
+(yayında 1.4, build 9 — 19 Ara 2026). Sonraki sürüm 1.5, build numarası 11 olarak hazırlanmıştır (henüz yayımlanmadı).
 Başka bir yapay zekâ aracıyla (Claude Code, Codex, Cursor vb.) devam ederken bu dosyayı ilk olarak okut.
+
+## 1.5 Build 11 (22 Ara 2026)
+- Build 10 kaynaklarının incelenmesiyle bildirilen 9 sorun için düzeltmeler: konum/izin ve saat dilimi doğrulaması, bildirim planlama ve test sonucu, takvim silme ve yeniden deneme, örnek şehirde takip engeli, kıble sensör güncelliği ve konum doğrulaması, eski Live Activity içeriği, iptal edilen harita aramaları ve gerçek StoreKit fiyatları.
+- Ek olarak, .ics dosya kimlikleri şehre özgü hale getirildi ve gizlilik metni Apple konum/harita hizmetleriyle uyumlu hale getirildi.
+- App Store'daki 1.4 sürümü değişmedi. Bundle ID, Team, App Group ve ürün kimlikleri değiştirilmedi.
+- 22 Ara: kullanıcı Xcode'da çalıştırdı, iPhone'da test etti ve 1.5 (11) için Archive yaptı. Apple'ın arka plan yenilemesi ve bildirim teslimi garanti değildir.
+- Sırada: Organizer › Distribute App ile App Store Connect'e yükleme, ASC'de 1.5 sürümü + Yenilikler (TR/EN/DE), build 11'i bağlama (sürümünü kontrol et), Submit for Review.
+
+## 1.5 Build 10 tarihsel notları (20 Ara 2026)
+- Gece yarısı sınırları, yüksek enlem tahmini ve dakika düzeltmeleri; bildirim öncelikleri ve erteleme; konum/kıble yarış durumları düzeltildi. Tahmini vakitler işaretlenir; resmî cami takvimiyle birebir doğrulama değildir.
+- iOS uygulaması, widget ve test kaynakları SDK tip kontrolünden geçti. Gerçek Adhan ile 54.379 gün/yöntem örneği ve 20 ayrı regresyon/planlayıcı kontrolü başarılı. Fiziksel iPhone testi kullanıcı tarafından Xcode Run ile yapılacak.
+- Sürüm 1.5, build 10 korunmuştur. Bu son düzeltmelerin GitHub'a gönderilmesi ve App Store yayın işlemi henüz yapılmadı.
 
 ## Proje
 - SwiftUI, iOS 17+. Xcode projesi: `NamazVakti.xcodeproj` (çift tıkla açılır).
 - `project.yml` XcodeGen tanımıdır; `NamazVakti.xcodeproj` ondan üretilir (GitHub Actions › "Generate Xcode project").
   Apple Watch uygulaması iPhone uygulamasına gömülmez (mağazada yok).
-- Kaynak kodun en güncel hâli GitHub'da: https://github.com/kadiratilgan/Namaz-Vakti
+- GitHub deposu (1.5 build 11 kodu gönderildi, 22 Ara): https://github.com/kadiratilgan/Namaz-Vakti
 - App Store: App ID 6842069547 · Bundle ID com.kadiratilgan.namazvakti · Team 4T6TNR635C
   · App Group group.com.kadiratilgan.namazvakti. Mağaza ana dili İngilizce (tr, de de var).
 - Bağış ürünleri (tüketilebilir, onaylı): `…tip.coffee` Küçük Destek 4,99 €, `…tip.meal` Orta Destek 13,99 €,

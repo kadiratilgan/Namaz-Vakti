@@ -18,10 +18,34 @@ struct VakitlerView: View {
         ScreenScroll {
             header
             if !SharedStore.placeIsSet { noLocationNotice }
+            if let status = state.locationStatus {
+                Card { Text(Loc.s(status)).font(.footnote).foregroundStyle(Theme.muted) }
+            }
+            if let issue = state.notificationIssue, state.notif.master {
+                Card {
+                    Text(Loc.s(issue)).font(.footnote).foregroundStyle(Theme.muted)
+                    Button(Loc.s("Tekrar dene")) { state.reschedule() }
+                }
+            }
             if let m = state.moment(at: now), let t = state.times(for: now) {
+                if t.isEstimated || m.isEstimated {
+                    Card {
+                        VStack(alignment: .leading, spacing: 5) {
+                            Label(Loc.s("Tahmini Vakitler"), systemImage: "exclamationmark.triangle.fill").font(.subheadline.bold())
+                            Text(Loc.s("Güneş koşulları nedeniyle en yakın geçerli enlem kullanılıyor. Yerel cami takvimini kontrol et."))
+                                .font(.footnote).foregroundStyle(Theme.muted)
+                        }
+                    }
+                }
+                if t.offsetsLimited {
+                    Text(Loc.s("Vakit sırasını korumak için dakika düzeltmeleri sınırlandı.")).font(.footnote).foregroundStyle(Theme.muted)
+                }
                 Hero(now: now, moment: m)
                 TimesList(now: now, times: t, moment: m)
-                PrayerTracker(now: now)
+                    .disabled(!SharedStore.placeIsSet)
+                if SharedStore.placeIsSet { PrayerTracker(now: now) }
+            } else {
+                Card { Text(Loc.s("Vakitler hesaplanamadı. Konum ve hesaplama ayarlarını kontrol et.")) }
             }
         }
     }
@@ -82,7 +106,7 @@ private struct Hero: View {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(Fmt.longDate(now)).font(.subheadline.weight(.semibold))
-                    Text(PrayerEngine.hijriString(now)).font(.caption).foregroundStyle(light ? Theme.goldInk : Theme.goldText)
+                    Text(PrayerEngine.hijriString(now, place: state.place)).font(.caption).foregroundStyle(light ? Theme.goldInk : Theme.goldText)
                 }
                 Spacer()
                 Menu {
@@ -184,8 +208,17 @@ private struct TimesList: View {
             Text(Loc.s("Bugünün vakitleri")).font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
                 .textCase(.uppercase).padding(.leading, 6)
             VStack(spacing: 0) {
+                if now < times.time(.fajr),
+                   let previousDay = state.place.calendar.date(byAdding: .day, value: -1, to: times.day),
+                   let previous = state.times(for: previousDay) {
+                    if moment.currentDay == previous.day && moment.current == .maghrib {
+                        row(.maghrib, dayTimes: previous, previous: true)
+                    }
+                    row(.isha, dayTimes: previous, previous: true)
+                    RowDivider()
+                }
                 ForEach(Array(PrayerKind.allCases.enumerated()), id: \.offset) { i, kind in
-                    row(kind)
+                    row(kind, dayTimes: times)
                     if i < PrayerKind.allCases.count - 1 {
                         Rectangle().fill(Theme.line.opacity(0.6)).frame(height: 0.5).padding(.leading, 44)
                     }
@@ -196,27 +229,26 @@ private struct TimesList: View {
         }
     }
 
-    private func row(_ kind: PrayerKind) -> some View {
-        let start = times.time(kind)
-        let isNow = kind == moment.current && state.place.calendar.isDate(moment.currentStart, inSameDayAs: now)
-        let isNext = kind == moment.next
+    private func row(_ kind: PrayerKind, dayTimes: DayTimes, previous: Bool = false) -> some View {
+        let start = dayTimes.time(kind)
+        let isNow = kind == moment.current && dayTimes.day == moment.currentDay
+        let isNext = kind == moment.next && dayTimes.day == moment.nextDay
+        let name = previous ? Loc.f("Dünkü %@", kind.name) : kind.name
         let passed = start < now && !isNow
         let notifOn = state.notif.setting(kind).on
         return HStack(spacing: 10) {
             Image(systemName: kind.symbol).font(.subheadline).foregroundStyle(isNow ? Theme.accent : Theme.goldInk).frame(width: 24)
-            Text(kind.name).font(.callout.weight(isNow || isNext ? .bold : .medium)).foregroundStyle(Theme.text)
+            Text(name).font(.callout.weight(isNow || isNext ? .bold : .medium)).lineLimit(1).minimumScaleFactor(0.7).foregroundStyle(Theme.text)
             if isNow {
                 Text(Loc.s("ŞİMDİ")).font(.system(size: 10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2)
                     .background(Theme.bordo, in: Capsule()).foregroundStyle(.white)
             }
             Spacer(minLength: 4)
-            Text(Fmt.time(start)).font(.system(.callout, design: .rounded).weight(.bold)).monospacedDigit().foregroundStyle(Theme.text)
+            Text(dayTimes.formattedTime(kind)).font(.system(.callout, design: .rounded).weight(.bold)).monospacedDigit().foregroundStyle(Theme.text)
             if kind != .sunrise {
-                // After midnight, before imsak, the yatsı being prayed belongs to the previous day.
-                let lateIsha = kind == .isha && now < times.time(.fajr)
-                let markDay = lateIsha ? state.place.calendar.date(byAdding: .day, value: -1, to: now) ?? now : now
+                let markDay = dayTimes.day
                 let done = state.isPrayed(kind, on: markDay)
-                let open = start <= now || lateIsha
+                let open = start <= now
                 Button {
                     withAnimation(.snappy) { state.togglePrayed(kind, on: markDay) }
                 } label: {
@@ -227,8 +259,8 @@ private struct TimesList: View {
                         .contentTransition(.symbolEffect(.replace))
                 }
                 .buttonStyle(.plain)
-                .disabled(!open && !done)
-                .accessibilityLabel(Loc.f("%@ kılındı", kind.name))
+                .disabled(!SharedStore.placeIsSet || (!open && !done))
+                .accessibilityLabel(Loc.f("%@ kılındı", name))
                 .accessibilityValue(Loc.s(done ? "açık" : "kapalı"))
             } else {
                 Color.clear.frame(width: 30, height: 32)
@@ -310,7 +342,7 @@ private struct PrayerTracker: View {
                                 }
                             }
                             .frame(maxWidth: 26)
-                            Text(day.formatted(Date.FormatStyle(locale: Loc.locale, timeZone: cal.timeZone).weekday(.narrow)))
+                            Text(Fmt.weekdayNarrow(day, in: state.place.timeZone))
                                 .font(.caption2.weight(isToday ? .bold : .medium))
                                 .foregroundStyle(isToday ? Theme.accent : Theme.muted)
                         }

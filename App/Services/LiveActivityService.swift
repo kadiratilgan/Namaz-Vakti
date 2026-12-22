@@ -1,27 +1,48 @@
 import ActivityKit
 import Foundation
+import UIKit
+import os
 
-/// Keeps one Live Activity showing the countdown to the next prayer.
-/// The countdown itself runs on its own (timer text); the app refreshes it on launch and in background refresh.
+/// Serialize activity updates; a background refresh can update/end but not start a Live Activity.
+@MainActor
 enum LiveActivityService {
-    static func sync(enabled: Bool, island: Bool, place: Place) {
+    private static var lastRun: Task<Void, Never>?
+    private static let logger = Logger(subsystem: "com.kadiratilgan.namazvakti", category: "LiveActivity")
+
+    static func sync(enabled: Bool, island: Bool, place: Place, allowStart: Bool = true) async {
+        let previous = lastRun
+        let run = Task { @MainActor in
+            await previous?.value
+            await update(enabled: enabled, island: island, place: place, allowStart: allowStart)
+        }
+        lastRun = run
+        await run.value
+    }
+
+    private static func update(enabled: Bool, island: Bool, place: Place, allowStart: Bool) async {
         let activities = Activity<PrayerActivityAttributes>.activities
-        guard enabled, ActivityAuthorizationInfo().areActivitiesEnabled,
+        guard enabled, place.isUsable, ActivityAuthorizationInfo().areActivitiesEnabled,
               let m = PrayerEngine.moment(at: Date(), place: place) else {
-            Task { for a in activities { await a.end(nil, dismissalPolicy: .immediate) } }
+            for a in activities { await a.end(nil, dismissalPolicy: .immediate) }
             return
         }
         let state = PrayerActivityAttributes.ContentState(
             currentKey: m.current.rawValue, nextKey: m.next.rawValue,
-            currentStart: m.currentStart, nextDate: m.nextDate, showIsland: island)
-        let content = ActivityContent(state: state, staleDate: m.nextDate.addingTimeInterval(60))
+            currentStart: m.currentStart, nextDate: m.nextDate, showIsland: island, isEstimated: m.isEstimated,
+            timeZoneID: place.timeZone.identifier)
+        let content = ActivityContent(state: state, staleDate: m.nextDate)
 
         if let existing = activities.first, existing.attributes.city == place.city {
-            Task { await existing.update(content) }
-            for extra in activities.dropFirst() { Task { await extra.end(nil, dismissalPolicy: .immediate) } }
+            await existing.update(content)
+            for extra in activities.dropFirst() { await extra.end(nil, dismissalPolicy: .immediate) }
         } else {
-            Task { for a in activities { await a.end(nil, dismissalPolicy: .immediate) } }
-            _ = try? Activity.request(attributes: PrayerActivityAttributes(city: place.city), content: content, pushType: nil)
+            for a in activities { await a.end(nil, dismissalPolicy: .immediate) }
+            guard allowStart, UIApplication.shared.applicationState == .active else { return }
+            do {
+                _ = try Activity.request(attributes: PrayerActivityAttributes(city: place.city), content: content, pushType: nil)
+            } catch {
+                logger.error("Live Activity request failed: \(error.localizedDescription, privacy: .public)")
+            }
         }
     }
 }

@@ -1,6 +1,926 @@
 {
   "sourceLanguage" : "tr",
   "strings" : {
+    "Konum güncelleniyor…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standort wird aktualisiert …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updating location…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum güncelleniyor…"
+          }
+        }
+      }
+    },
+    "Konum izni yok. Şehrini elle seç veya Ayarlar’dan izin ver.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Standortzugriff. Wähle deine Stadt manuell oder erlaube den Zugriff in den Einstellungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location access is unavailable. Choose your city manually or allow access in Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum izni yok. Şehrini elle seç veya Ayarlar’dan izin ver."
+          }
+        }
+      }
+    },
+    "Konum güncellenemedi. Konumunu kontrol et veya şehrini elle seç.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standort konnte nicht aktualisiert werden. Prüfe deinen Standort oder wähle deine Stadt manuell."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not update location. Check your location or choose your city manually."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum güncellenemedi. Konumunu kontrol et veya şehrini elle seç."
+          }
+        }
+      }
+    },
+    "Şehrin saat dilimi belirlenemedi. Şehri tekrar seç veya yeniden dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zeitzone der Stadt konnte nicht ermittelt werden. Wähle die Stadt erneut oder versuche es noch einmal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not determine the city’s time zone. Select the city again or retry."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şehrin saat dilimi belirlenemedi. Şehri tekrar seç veya yeniden dene."
+          }
+        }
+      }
+    },
+    "Bildirim izni yok. Ayarlar’dan izin ver.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen sind nicht erlaubt. Aktiviere sie in den Einstellungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are not allowed. Enable them in Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim izni yok. Ayarlar’dan izin ver."
+          }
+        }
+      }
+    },
+    "Bazı bildirimler planlanamadı. Uygulamayı yeniden aç veya tekrar dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Mitteilungen konnten nicht geplant werden. Öffne die App erneut oder versuche es noch einmal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some notifications could not be scheduled. Reopen the app or try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı bildirimler planlanamadı. Uygulamayı yeniden aç veya tekrar dene."
+          }
+        }
+      }
+    },
+    "Bildirim ertelenemedi. Lütfen tekrar dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Mitteilung konnte nicht verschoben werden. Bitte versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not snooze the notification. Please try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim ertelenemedi. Lütfen tekrar dene."
+          }
+        }
+      }
+    },
+    "Arama yapılamadı. İnternet bağlantını kontrol edip tekrar dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search failed. Check your internet connection and try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama yapılamadı. İnternet bağlantını kontrol edip tekrar dene."
+          }
+        }
+      }
+    },
+    "Bulunduğun yer doğrulanamadı. Kıble seçili şehre göre yaklaşık gösteriliyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein aktueller Standort konnte nicht bestätigt werden. Die ungefähre Qibla richtet sich nach der gewählten Stadt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your current location could not be verified. The approximate qibla is based on the selected city."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulunduğun yer doğrulanamadı. Kıble seçili şehre göre yaklaşık gösteriliyor."
+          }
+        }
+      }
+    },
+    "Camiler aranamadı. İnternet bağlantını kontrol et.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moscheen konnten nicht gesucht werden. Prüfe deine Internetverbindung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not search for mosques. Check your internet connection."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camiler aranamadı. İnternet bağlantını kontrol et."
+          }
+        }
+      }
+    },
+    "Fiyat alınamadı": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preis nicht verfügbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price unavailable"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyat alınamadı"
+          }
+        }
+      }
+    },
+    "Fiyatları tekrar yükle": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preise neu laden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload prices"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiyatları tekrar yükle"
+          }
+        }
+      }
+    },
+    "Güncellemek için uygulamayı aç.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App zum Aktualisieren öffnen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the app to update."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncellemek için uygulamayı aç."
+          }
+        }
+      }
+    },
+    "Takvim dosyası oluşturulamadı. Lütfen tekrar dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalenderdatei konnte nicht erstellt werden. Bitte versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not create the calendar file. Please try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim dosyası oluşturulamadı. Lütfen tekrar dene."
+          }
+        }
+      }
+    },
+    "Takvim silinemedi. Ayarlar’dan takvimlere tam erişim ver ve tekrar dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender konnte nicht gelöscht werden. Erlaube in den Einstellungen den vollständigen Kalenderzugriff und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not delete the calendar. Allow full calendar access in Settings and try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim silinemedi. Ayarlar’dan takvimlere tam erişim ver ve tekrar dene."
+          }
+        }
+      }
+    },
+    "Takvim silinemedi. Lütfen tekrar dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender konnte nicht gelöscht werden. Bitte versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not delete the calendar. Please try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim silinemedi. Lütfen tekrar dene."
+          }
+        }
+      }
+    },
+    "Tekrar dene": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar dene"
+          }
+        }
+      }
+    },
+    "Test bildirimi planlanamadı. Lütfen tekrar dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testmitteilung konnte nicht geplant werden. Bitte versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not schedule the test notification. Please try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test bildirimi planlanamadı. Lütfen tekrar dene."
+          }
+        }
+      }
+    },
+    "Test bildirimi planlandı ✓": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testmitteilung geplant ✓"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test notification scheduled ✓"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test bildirimi planlandı ✓"
+          }
+        }
+      }
+    },
+    "Seçili konum": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gewählter Standort"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected location"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili konum"
+          }
+        }
+      }
+    },
+    "Namaz Vakti geliştiricinin sunucularına kişisel veri göndermez. Namaz vakitleri ve kıble cihazında hesaplanır; son konumun çevrimdışı kullanım için cihazında saklanır. Şehir adı, saat dilimi ve yakın camiler için Apple konum ve harita hizmetlerine konum veya arama bilgisi gönderilebilir; bu işlemler Apple'ın gizlilik koşullarına tabidir. Namaz takibi kayıtların ve ayarların cihazında kalır. Reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvime eklemek istediğinde kullanılır; seçtiğin takvim hesabı bu etkinlikleri eşitleyebilir. Bağışlar Apple üzerinden ödenir; ödeme bilgilerini görmeyiz.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz Vakti sendet keine personenbezogenen Daten an Server des Entwicklers. Gebetszeiten und Qibla werden auf dem Gerät berechnet; der letzte Standort wird für die Offline-Nutzung auf dem Gerät gespeichert. Zur Ermittlung der Stadt, Zeitzone und nahe gelegener Moscheen können Standort- oder Suchdaten an Apples Standort- und Kartendienste gesendet werden; dabei gelten Apples Datenschutzbedingungen. Gebetsaufzeichnungen und Einstellungen bleiben auf dem Gerät. Es gibt keine Werbung, Analyse- oder Tracking-Tools. Kalenderzugriff wird nur verwendet, wenn du Gebetszeiten hinzufügen möchtest; das gewählte Kalenderkonto kann diese Termine synchronisieren. Trinkgelder werden über Apple abgewickelt; wir sehen keine Zahlungsinformationen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz Vakti does not send personal data to the developer’s servers. Prayer times and qibla are calculated on the device; your last location is stored on the device for offline use. Location or search information may be sent to Apple’s location and map services to determine the city, time zone and nearby mosques; these operations are subject to Apple’s privacy terms. Prayer tracking records and settings remain on your device. There are no ads, analytics or tracking tools. Calendar access is used only when you choose to add prayer times; the selected calendar account may sync these events. Tips are processed by Apple; we do not see payment information."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namaz Vakti geliştiricinin sunucularına kişisel veri göndermez. Namaz vakitleri ve kıble cihazında hesaplanır; son konumun çevrimdışı kullanım için cihazında saklanır. Şehir adı, saat dilimi ve yakın camiler için Apple konum ve harita hizmetlerine konum veya arama bilgisi gönderilebilir; bu işlemler Apple'ın gizlilik koşullarına tabidir. Namaz takibi kayıtların ve ayarların cihazında kalır. Reklam, analiz veya takip aracı yoktur. Takvim erişimi yalnızca vakitleri takvime eklemek istediğinde kullanılır; seçtiğin takvim hesabı bu etkinlikleri eşitleyebilir. Bağışlar Apple üzerinden ödenir; ödeme bilgilerini görmeyiz."
+          }
+        }
+      }
+    },
+    "Kıbleye yakınsınız" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bist nahe an der Qibla-Richtung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are close to the Qibla direction"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kıbleye yakınsınız"
+          }
+        }
+      }
+    },
+    "Yaklaşık kıble yönü" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungefähre Qibla-Richtung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approximate Qibla direction"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaklaşık kıble yönü"
+          }
+        }
+      }
+    },
+    "Bu cihazda pusula yok" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Gerät ist kein Kompass verfügbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compass unavailable on this device"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu cihazda pusula yok"
+          }
+        }
+      }
+    },
+    "Pusulayı kalibre edin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalibriere deinen Kompass"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calibrate your compass"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pusulayı kalibre edin"
+          }
+        }
+      }
+    },
+    "Yaklaşık yön · pusula hata payı %lld°" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungefähre Richtung · Kompassabweichung %lld°"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approximate direction · compass uncertainty %lld°"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaklaşık yön · pusula hata payı %lld°"
+          }
+        }
+      }
+    },
+    "Manyetik kuzey seçili şehre göre düzeltildi. Bulunduğunuz şehri seçtiğinizden emin olun." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magnetisch Nord wurde für die gewählte Stadt korrigiert. Wähle die Stadt, in der du dich befindest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magnetic north corrected for the selected city. Make sure it is your current city."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manyetik kuzey seçili şehre göre düzeltildi. Bulunduğunuz şehri seçtiğinizden emin olun."
+          }
+        }
+      }
+    },
+    "Daha hassas yön için telefonu kalibre edin ve metal eşyalardan uzak tutun." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalibriere dein Telefon für eine genauere Richtung und halte es von Metallgegenständen fern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For greater accuracy, calibrate your phone and keep it away from metal objects."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha hassas yön için telefonu kalibre edin ve metal eşyalardan uzak tutun."
+          }
+        }
+      }
+    },
+    "Manyetik sapma hesaplanamadı. Doğru pusula yönü için konum izni verin. Kıble açısı aşağıda gösterilir." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magnetische Deklination nicht verfügbar. Erlaube den Standortzugriff für geografisch Nord. Der Qibla-Winkel wird unten angezeigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magnetic declination is unavailable. Allow location access for the compass to use true north. The Qibla bearing is shown below."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manyetik sapma hesaplanamadı. Doğru pusula yönü için konum izni verin. Kıble açısı aşağıda gösterilir."
+          }
+        }
+      }
+    },
+    "Pusula hata payı %lld°" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompassabweichung %lld°"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compass uncertainty %lld°"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pusula hata payı %lld°"
+          }
+        }
+      }
+    },
+    "Tahmini" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschätzt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimated"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tahmini"
+          }
+        }
+      }
+    },
+    "Tahmini Vakitler" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschätzte Gebetszeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimated prayer times"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tahmini Vakitler"
+          }
+        }
+      }
+    },
+    "Güneş koşulları nedeniyle en yakın geçerli enlem kullanılıyor. Yerel cami takvimini kontrol et." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufgrund der Sonnenverhältnisse wird der nächstgelegene geeignete Breitengrad verwendet. Prüfe den Gebetskalender deiner Moschee."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Due to the solar conditions, the nearest valid latitude is used. Check your local mosque’s timetable."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güneş koşulları nedeniyle en yakın geçerli enlem kullanılıyor. Yerel cami takvimini kontrol et."
+          }
+        }
+      }
+    },
+    "Vakit sırasını korumak için dakika düzeltmeleri sınırlandı." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Minutenkorrekturen wurden begrenzt, damit die Gebetszeiten in der richtigen Reihenfolge bleiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minute adjustments were limited to keep prayer times in order."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vakit sırasını korumak için dakika düzeltmeleri sınırlandı."
+          }
+        }
+      }
+    },
+    "Vakitler hesaplanamadı. Konum ve hesaplama ayarlarını kontrol et." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebetszeiten konnten nicht berechnet werden. Prüfe Standort und Berechnungseinstellungen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prayer times could not be calculated. Check the location and calculation settings."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vakitler hesaplanamadı. Konum ve hesaplama ayarlarını kontrol et."
+          }
+        }
+      }
+    },
+    "Dünkü %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestern: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yesterday’s %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dünkü %@"
+          }
+        }
+      }
+    },
+    "Kıble için bulunduğun şehri seç." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle für die Qibla deinen aktuellen Ort."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose your current city for the Qibla."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kıble için bulunduğun şehri seç."
+          }
+        }
+      }
+    },
+    "Gerçek kuzey tespit edilemiyor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geografischer Norden nicht ermittelbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "True north is not available"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerçek kuzey tespit edilemiyor"
+          }
+        }
+      }
+    },
+    "~ Tahmini vakitler; yerel cami takvimini kontrol et." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~ Geschätzte Zeiten; prüfe den Kalender deiner Moschee."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~ Estimated times; check your local mosque’s timetable."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~ Tahmini vakitler; yerel cami takvimini kontrol et."
+          }
+        }
+      }
+    },
+    "Vakit sırası bozulacaksa düzeltmeler sınırlandırılır." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korrekturen werden begrenzt, wenn sich die Reihenfolge der Gebetszeiten ändern würde."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjustments are limited if they would change the order of prayer times."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vakit sırası bozulacaksa düzeltmeler sınırlandırılır."
+          }
+        }
+      }
+    },
     "" : {},
     "${prayer} ne zaman?" : {
       "extractionState" : "manual",
@@ -9018,25 +9938,25 @@
         }
       }
     },
-    "Vakitleri ve kıbleyi bulunduğun yere göre hesaplamak için konumuna ihtiyacımız var. Konumun cihazından çıkmaz." : {
+    "Vakitleri ve kıbleyi cihazında hesaplamak için konumuna ihtiyacımız var. Şehir adı ve yakın camiler için Apple hizmetleri kullanılabilir." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wir brauchen deinen Standort, um Gebetszeiten und Qibla für deinen Ort zu berechnen. Dein Standort verlässt dein Gerät nicht."
+            "value" : "Wir benötigen deinen Standort, um Gebetszeiten und Qibla auf deinem Gerät zu berechnen. Für Ortsnamen und nahe Moscheen können Apple-Dienste genutzt werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We need your location to calculate prayer times and the Qibla for where you are. Your location never leaves your device."
+            "value" : "We need your location to calculate prayer times and the Qibla on your device. Apple services may be used for city names and nearby mosques."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vakitleri ve kıbleyi bulunduğun yere göre hesaplamak için konumuna ihtiyacımız var. Konumun cihazından çıkmaz."
+            "value" : "Vakitleri ve kıbleyi cihazında hesaplamak için konumuna ihtiyacımız var. Şehir adı ve yakın camiler için Apple hizmetleri kullanılabilir."
           }
         }
       }

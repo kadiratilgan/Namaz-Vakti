@@ -9,8 +9,8 @@ options:
 
 settings:
   base:
-    MARKETING_VERSION: "1.4"
-    CURRENT_PROJECT_VERSION: "9"
+    MARKETING_VERSION: "1.5"
+    CURRENT_PROJECT_VERSION: "11"
     SWIFT_VERSION: "5.0"
     CODE_SIGN_STYLE: Automatic
     # Apple Developer hesabındaki Team ID'yi buraya yaz (Xcode › Settings › Accounts).
@@ -53,7 +53,7 @@ targets:
           UIColorName: LaunchBackground
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSSupportsLiveActivities: true
-        NSLocationWhenInUseUsageDescription: "Namaz vakitlerini ve kıble yönünü bulunduğun yere göre hesaplamak için konumunu kullanırız. Konumun cihazından çıkmaz."
+        NSLocationWhenInUseUsageDescription: "Konumunu cihazında namaz vakitlerini ve kıble yönünü hesaplamak için kullanırız. Şehir adı ve yakın camiler için Apple hizmetleri kullanılabilir."
         ITSAppUsesNonExemptEncryption: false
         NSCalendarsFullAccessUsageDescription: "Namaz vakitlerini, istediğin zaman ayrı bir “Namaz Vakti” takvimine eklemek ve güncel tutmak için."
         UIBackgroundModes: [fetch]

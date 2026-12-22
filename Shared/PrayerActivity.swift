@@ -10,6 +10,8 @@ struct PrayerActivityAttributes: ActivityAttributes {
         var currentStart: Date
         var nextDate: Date
         var showIsland: Bool
+        var isEstimated: Bool? = nil
+        var timeZoneID: String? = nil
     }
 
     var city: String

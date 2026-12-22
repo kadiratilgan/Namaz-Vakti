@@ -9,18 +9,18 @@ struct RamazanImsakiye: View {
     private var days: [Date] {
         let cal = state.place.calendar
         var day = cal.startOfDay(for: Date())
-        if let d = PrayerEngine.ramadanDay(day) {
+        if let d = PrayerEngine.ramadanDay(day, place: state.place) {
             day = cal.date(byAdding: .day, value: -(d - 1), to: day) ?? day
         } else {
             for _ in 0..<400 {
                 guard let next = cal.date(byAdding: .day, value: 1, to: day) else { break }
                 day = next
-                if PrayerEngine.ramadanDay(day) == 1 { break }
+                if PrayerEngine.ramadanDay(day, place: state.place) == 1 { break }
             }
         }
         var list: [Date] = []
         var d = day
-        while PrayerEngine.isRamadan(d) && list.count < 30 {
+        while PrayerEngine.isRamadan(d, place: state.place) && list.count < 30 {
             list.append(d)
             guard let next = cal.date(byAdding: .day, value: 1, to: d) else { break }
             d = next
@@ -33,10 +33,10 @@ struct RamazanImsakiye: View {
         VStack(alignment: .leading, spacing: 12) {
             if let first = list.first, let last = list.last {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(Loc.f("Ramazan %@", String(PrayerEngine.hijriYear(first)))).font(.title3.bold())
+                    Text(Loc.f("Ramazan %@", String(PrayerEngine.hijriYear(first, place: state.place)))).font(.title3.bold())
                     Text(verbatim: "\(Fmt.shortDate(first)) – \(Fmt.shortDate(last)) · \(state.place.city)")
                         .font(.footnote).foregroundStyle(scheme == .light ? Theme.goldInk : Theme.goldText)
-                    if !PrayerEngine.isRamadan(Date()) {
+                    if !PrayerEngine.isRamadan(Date(), place: state.place) {
                         let n = state.place.calendar.dateComponents([.day], from: state.place.calendar.startOfDay(for: Date()), to: first).day ?? 0
                         Text(Loc.f("Ramazan'a %lld gün kaldı", n)).font(.subheadline.weight(.semibold)).foregroundStyle(scheme == .light ? Theme.bordo : Theme.gold)
                     }
@@ -45,7 +45,7 @@ struct RamazanImsakiye: View {
                 .padding(18).frame(maxWidth: .infinity, alignment: .leading)
                 .background { HeroBackground(cornerRadius: 22) }
 
-                FastCountdownCard()
+                if SharedStore.placeIsSet { FastCountdownCard() }
 
                 Button {
                     // Build the file first, on the main thread, then open the share sheet with a ready URL.
@@ -58,6 +58,7 @@ struct RamazanImsakiye: View {
                         .background(Theme.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.line, lineWidth: 1))
                 }
+                .disabled(!SharedStore.placeIsSet)
             }
             Card(padding: 8) {
                 VStack(spacing: 2) {
@@ -75,6 +76,9 @@ struct RamazanImsakiye: View {
                     }
                 }
             }
+            if list.contains(where: { state.times(onDay: $0)?.isEstimated == true }) {
+                Text(Loc.s("~ Tahmini vakitler; yerel cami takvimini kontrol et.")).font(.caption).foregroundStyle(Theme.muted)
+            }
             Text(Loc.s("Ramazan tarihleri Ümmü'l-Kurâ takvimine göre hesaplanır; Diyanet'in ilan ettiği tarihlerden bir gün farklı olabilir."))
                 .font(.caption).foregroundStyle(Theme.muted)
         }
@@ -88,14 +92,14 @@ struct RamazanImsakiye: View {
     }
 
     private func pdf(_ list: [Date]) -> ImsakiyePDF {
-        let year = list.first.map { String(PrayerEngine.hijriYear($0)) } ?? ""
+        let year = list.first.map { String(PrayerEngine.hijriYear($0, place: state.place)) } ?? ""
         let range = list.first.flatMap { f in list.last.map { "\(Fmt.shortDate(f)) – \(Fmt.shortDate($0))" } } ?? ""
         let wd = DateFormatter()
         wd.locale = Loc.locale; wd.timeZone = state.place.timeZone; wd.setLocalizedDateFormatFromTemplate("EEE")
         let rows: [[String]] = list.enumerated().map { i, day in
             let t = state.times(onDay: day)
             return ["\(i + 1)", "\(Fmt.shortDate(day)) \(wd.string(from: day))"]
-                + PrayerKind.allCases.map { k in t.map { Fmt.time($0.time(k)) } ?? "–" }
+                + PrayerKind.allCases.map { k in t.map { $0.formattedTime(k) } ?? "–" }
         }
         let header = [Loc.s("GÜN"), Loc.s("TARİH")] + PrayerKind.allCases.map { $0.name.uppercased(with: Loc.locale) }
         let city = state.place.city
@@ -106,7 +110,7 @@ struct RamazanImsakiye: View {
             header: header,
             rows: rows,
             notes: list.indices.map { i in note(i + 1, list.count).map { Loc.s($0) } ?? "" },
-            footer: Loc.s("Namaz Vakti uygulamasıyla hazırlandı.") + " " + Loc.s("Ramazan tarihleri Ümmü'l-Kurâ takvimine göre hesaplanır; Diyanet'in ilan ettiği tarihlerden bir gün farklı olabilir."),
+            footer: (list.contains { state.times(onDay: $0)?.isEstimated == true } ? Loc.s("~ Tahmini vakitler; yerel cami takvimini kontrol et.") + " " : "") + Loc.s("Namaz Vakti uygulamasıyla hazırlandı.") + " " + Loc.s("Ramazan tarihleri Ümmü'l-Kurâ takvimine göre hesaplanır; Diyanet'in ilan ettiği tarihlerden bir gün farklı olabilir."),
             fileName: "Imsakiye-\(year)-\(safeCity.isEmpty ? "Ramazan" : safeCity).pdf")
     }
 
@@ -121,8 +125,8 @@ struct RamazanImsakiye: View {
                 if let noteText { Text(Loc.s(noteText)).font(.caption2.bold()).foregroundStyle(isToday ? Theme.gold : Theme.goldInk) }
             }
             Spacer()
-            Text(t.map { Fmt.time($0.time(.fajr)) } ?? "–").frame(width: 60, alignment: .trailing)
-            Text(t.map { Fmt.time($0.time(.maghrib)) } ?? "–").frame(width: 60, alignment: .trailing)
+            Text(t.map { $0.formattedTime(.fajr) } ?? "–").frame(width: 60, alignment: .trailing)
+            Text(t.map { $0.formattedTime(.maghrib) } ?? "–").frame(width: 60, alignment: .trailing)
         }
         .font(.system(.subheadline, design: .rounded)).monospacedDigit()
         .padding(.horizontal, 8).frame(minHeight: 38)
@@ -243,13 +247,14 @@ private struct FastCountdownCard: View {
         let isIftar: Bool
         let date: Date
         let start: Date   // for the progress bar
+        let isEstimated: Bool
     }
 
     private func isRamadan(_ date: Date) -> Bool {
         #if DEBUG
         return true
         #else
-        return PrayerEngine.isRamadan(date)
+        return PrayerEngine.isRamadan(date, place: state.place)
         #endif
     }
 
@@ -260,14 +265,14 @@ private struct FastCountdownCard: View {
             if now < imsak {
                 let yesterday = state.place.calendar.date(byAdding: .day, value: -1, to: now) ?? now
                 let start = state.times(for: yesterday)?.time(.maghrib) ?? imsak.addingTimeInterval(-8 * 3600)
-                return Target(isIftar: false, date: imsak, start: start)
+                return Target(isIftar: false, date: imsak, start: start, isEstimated: today.isEstimated)
             }
-            if now < iftar { return Target(isIftar: true, date: iftar, start: imsak) }
+            if now < iftar { return Target(isIftar: true, date: iftar, start: imsak, isEstimated: today.isEstimated) }
         }
         // After iftar: suhoor for tomorrow, if tomorrow is still Ramadan (this also covers the first night).
         guard let tomorrow = state.place.calendar.date(byAdding: .day, value: 1, to: now), isRamadan(tomorrow),
               let next = state.times(for: tomorrow) else { return nil }
-        return Target(isIftar: false, date: next.time(.fajr), start: iftar)
+        return Target(isIftar: false, date: next.time(.fajr), start: iftar, isEstimated: next.isEstimated || today.isEstimated)
     }
 
     var body: some View {
@@ -281,7 +286,7 @@ private struct FastCountdownCard: View {
                         Text(Loc.s(t.isIftar ? "İftara Kalan" : "İmsaka Kalan"))
                             .font(.subheadline.weight(.semibold))
                         Spacer()
-                        Text(t.isIftar ? Loc.f("İftar %@", Fmt.time(t.date)) : Loc.f("İmsak vakti %@", Fmt.time(t.date)))
+                        Text(t.isIftar ? Loc.f("İftar %@", (t.isEstimated ? "~" : "") + Fmt.time(t.date)) : Loc.f("İmsak vakti %@", (t.isEstimated ? "~" : "") + Fmt.time(t.date)))
                             .font(.subheadline.weight(.semibold)).monospacedDigit()
                     }
                     .foregroundStyle(scheme == .light ? Theme.bordo : Theme.goldText)
