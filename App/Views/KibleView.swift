@@ -104,23 +104,16 @@ private struct KibleContent: View {
                         } else if !verified {
                             compassNotice(Loc.s("Konum hassasiyeti düşük. Gösterilen kıble yönü yaklaşıktır."))
                         }
-                        if angle != nil && !location.headingFresh {
-                            compassNotice(Loc.s("Son pusula ölçümü gösteriliyor. Telefonu yavaşça çevir veya pusulayı yeniden başlat."))
-                        }
-                        if guidance.quality == .calibration {
+                        // One short notice at most: none up to 15° sensor error (normal indoors),
+                        // a single "approximate" line up to 25°, the calibration hint above that.
+                        if guidance.quality == .calibration || (guidance.accuracy ?? 0) > 25 {
                             compassNotice(Loc.s("Pusula hassas değil. Telefonu havada 8 çizerek birkaç kez çevir ve metal eşyalardan uzak tut."))
-                        } else if guidance.quality == .approximate, let accuracy = guidance.accuracy {
+                        } else if let accuracy = guidance.accuracy, accuracy > 15 {
                             compassNotice(Loc.f("Yaklaşık yön · pusula hata payı %lld°", Int(ceil(accuracy))))
-                            if accuracy > 10 {
-                                compassNotice(Loc.s("Daha hassas yön için telefonu kalibre edin ve metal eşyalardan uzak tutun."))
-                            }
                         } else if guidance.quality == .correctionUnavailable {
                             compassNotice(Loc.s("Manyetik sapma hesaplanamadı. Doğru pusula yönü için konum izni verin. Kıble açısı aşağıda gösterilir."))
-                        } else if guidance.quality == .good, let accuracy = guidance.accuracy {
-                            Text(Loc.f("Pusula hata payı %lld°", Int(ceil(accuracy))))
-                                .font(.footnote).foregroundStyle(Theme.muted)
                         }
-                        if location.headingSupported && (angle == nil || !location.headingFresh || guidance.quality == .approximate) {
+                        if location.headingSupported && guidance.displayHeading == nil {
                             Button { location.retryHeading() } label: {
                                 Label(Loc.s("Pusulayı yeniden başlat"), systemImage: "arrow.clockwise")
                             }
