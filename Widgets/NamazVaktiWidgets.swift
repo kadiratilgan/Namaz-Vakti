@@ -81,7 +81,6 @@ struct NextPrayerView: View {
         VStack(alignment: .leading, spacing: 0) {
             if let m = entry.moment {
                 HStack(spacing: 4) {
-                    Image(systemName: "location.fill").font(.system(size: 9, weight: .bold))
                     Text(verbatim: entry.place.city + (entry.moment?.isEstimated == true || entry.times?.isEstimated == true ? " · " + Loc.s("Tahmini") : "")).font(.caption2.weight(.semibold)).lineLimit(1)
                 }
                 .foregroundStyle(p.sub)
@@ -118,7 +117,6 @@ struct NextPrayerView: View {
             if let m = entry.moment {
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(spacing: 4) {
-                        Image(systemName: "location.fill").font(.system(size: 9, weight: .bold))
                         Text(verbatim: entry.place.city + (entry.moment?.isEstimated == true || entry.times?.isEstimated == true ? " · " + Loc.s("Tahmini") : "")).font(.system(size: 11, weight: .semibold)).lineLimit(1)
                     }
                     .foregroundStyle(p.sub)
