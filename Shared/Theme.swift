@@ -42,26 +42,26 @@ enum AppTheme: String, CaseIterable, Identifiable {
                                 darkMosque: 0x8E2C45, iconLightA: 0x7A2438, iconLightB: 0x3E0F1C, iconMosque: 0xF3E3C3, iconGold: 0xE0A84B,
                                 lBackground: 0xF7EEEA, lText: 0x3E0F1C, lMuted: 0x745D62, lLine: 0xF1E6E2, lSoft: 0xF7E6E1, lSoftGold: 0xF8E8C8, lGoldInk: 0x8A5A12,
                                 dBackground: 0x1A0C10, dCard: 0x2A1519, dMuted: 0xBFA8AC, dLine: 0x3A2228, dSoft: 0x3A1A20, dSoftGold: 0x3A2A12,
-                                widgetA: 0x6E1229, widgetB: 0x2A040E, widgetSubDark: 0xC9677F, widgetAccentDark: 0xD9718A, activity: 0x14090B)
+                                widgetA: 0x6C1021, widgetB: 0x460F1C, widgetSubDark: 0xC9677F, widgetAccentDark: 0xD9718A, activity: 0x14090B)
         case .zumrut:
             return ThemePalette(primary: 0x0E5C49, deep: 0x05271F, lift: 0x2E8A70, cream: 0xF1E7CC, gold: 0xD9A441, goldText: 0xE3C98A,
                                 darkMosque: 0x1F7A61, iconLightA: 0x0E5C49, iconLightB: 0x05271F, iconMosque: 0xF1E7CC, iconGold: 0xD9A441,
                                 lBackground: 0xEEF4F0, lText: 0x05271F, lMuted: 0x56706A, lLine: 0xE1ECE6, lSoft: 0xE0EEE7, lSoftGold: 0xF5EACB, lGoldInk: 0x7A5510,
                                 dBackground: 0x0A1512, dCard: 0x13231E, dMuted: 0xA7BDB5, dLine: 0x22362F, dSoft: 0x17322A, dSoftGold: 0x2E2A14,
-                                widgetA: 0x0A4D3C, widgetB: 0x021A14, widgetSubDark: 0x5FB496, widgetAccentDark: 0x72C7A8, activity: 0x06110E)
+                                widgetA: 0x004832, widgetB: 0x0D271F, widgetSubDark: 0x5FB496, widgetAccentDark: 0x72C7A8, activity: 0x06110E)
         case .gece:
             return ThemePalette(primary: 0x1E3263, deep: 0x0A1431, lift: 0x4A63A8, cream: 0xEEE6D3, gold: 0xE3B45A, goldText: 0xE8CB8C,
                                 darkMosque: 0x3A5799, iconLightA: 0x1E3263, iconLightB: 0x0A1431, iconMosque: 0xEEE6D3, iconGold: 0xE3B45A,
                                 lBackground: 0xEEF1F7, lText: 0x0A1431, lMuted: 0x5A6380, lLine: 0xE2E6F0, lSoft: 0xE1E7F3, lSoftGold: 0xF7EBCD, lGoldInk: 0x7E5A14,
                                 dBackground: 0x0B1020, dCard: 0x151C33, dMuted: 0xAAB3CC, dLine: 0x263052, dSoft: 0x1E2A4C, dSoftGold: 0x2F2A17,
-                                widgetA: 0x172A57, widgetB: 0x050B20, widgetSubDark: 0x7F9BE0, widgetAccentDark: 0x9DB4F0, activity: 0x080C18)
+                                widgetA: 0x101E4C, widgetB: 0x121431, widgetSubDark: 0x7F9BE0, widgetAccentDark: 0x9DB4F0, activity: 0x080C18)
         case .firuze:
             // Coral lightened (0xFFB08A) so the countdown stays readable on turquoise.
             return ThemePalette(primary: 0x0F7479, deep: 0x053638, lift: 0x2FA3A8, cream: 0xF4EBDD, gold: 0xFFB08A, goldText: 0xF4C2A6,
                                 darkMosque: 0x1C9096, iconLightA: 0x0F7479, iconLightB: 0x053638, iconMosque: 0xF4EBDD, iconGold: 0xFFB08A,
                                 lBackground: 0xECF5F4, lText: 0x053638, lMuted: 0x4F6E6F, lLine: 0xDDECEB, lSoft: 0xDDEFEE, lSoftGold: 0xFBE6DA, lGoldInk: 0xA8432A,
                                 dBackground: 0x081617, dCard: 0x10262A, dMuted: 0xA3C2C2, dLine: 0x1F3A3D, dSoft: 0x143A3D, dSoftGold: 0x3A2219,
-                                widgetA: 0x0B6166, widgetB: 0x022326, widgetSubDark: 0x58C2C6, widgetAccentDark: 0x7FD6D9, activity: 0x061314)
+                                widgetA: 0x016062, widgetB: 0x0D3638, widgetSubDark: 0x58C2C6, widgetAccentDark: 0x7FD6D9, activity: 0x061314)
         case .kum:
             // Light gold (0xF2CF7E) so the countdown stands out on brown; ivory icon with a brown mosque.
             return ThemePalette(primary: 0x8A5A2B, deep: 0x4A2E14, lift: 0xB07A45, cream: 0xF6EBD3, gold: 0xF2CF7E, goldText: 0xF0D9A8,
