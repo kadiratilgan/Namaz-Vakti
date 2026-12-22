@@ -1,6 +1,190 @@
 {
   "sourceLanguage" : "tr",
   "strings" : {
+    "Cihaz konumu": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerätestandort"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device location"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihaz konumu"
+          }
+        }
+      }
+    },
+    "Konum hassasiyeti düşük. Gösterilen kıble yönü yaklaşıktır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Standortgenauigkeit ist gering. Die angezeigte Qibla ist nur ungefähr."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location accuracy is low. The displayed qibla is approximate."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konum hassasiyeti düşük. Gösterilen kıble yönü yaklaşıktır."
+          }
+        }
+      }
+    },
+    "Kâbe’ye çok yakınsın; yönü yerinde kontrol et.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du bist sehr nah an der Kaaba; prüfe die Richtung vor Ort."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are very close to the Kaaba; check the direction on site."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kâbe’ye çok yakınsın; yönü yerinde kontrol et."
+          }
+        }
+      }
+    },
+    "Kıble seçili şehre göre hesaplanıyor. Bulunduğun şehrin doğru olduğundan emin ol.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Qibla wird für die gewählte Stadt berechnet. Stelle sicher, dass du dich dort befindest."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The qibla is calculated for the selected city. Make sure it is your current city."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kıble seçili şehre göre hesaplanıyor. Bulunduğun şehrin doğru olduğundan emin ol."
+          }
+        }
+      }
+    },
+    "Kıble yönü hesaplanamıyor": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qibla-Richtung nicht verfügbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qibla direction unavailable"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kıble yönü hesaplanamıyor"
+          }
+        }
+      }
+    },
+    "Ok Kâbe’yi gösterir. Telefonu yatay tut ve oku ekranın üstüne getir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Pfeil zeigt zur Kaaba. Halte dein iPhone waagerecht und drehe dich, bis der Pfeil zur Bildschirmoberkante zeigt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The arrow points to the Kaaba. Hold your phone flat and turn until the arrow points to the top of the screen."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ok Kâbe’yi gösterir. Telefonu yatay tut ve oku ekranın üstüne getir."
+          }
+        }
+      }
+    },
+    "Pusulayı yeniden başlat": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kompass neu starten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart compass"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pusulayı yeniden başlat"
+          }
+        }
+      }
+    },
+    "Son pusula ölçümü gösteriliyor. Telefonu yavaşça çevir veya pusulayı yeniden başlat.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die letzte Kompassmessung wird angezeigt. Drehe das iPhone langsam oder starte den Kompass neu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing the last compass reading. Turn the phone slowly or restart the compass."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son pusula ölçümü gösteriliyor. Telefonu yavaşça çevir veya pusulayı yeniden başlat."
+          }
+        }
+      }
+    },
     "Konum güncelleniyor…": {
       "extractionState": "manual",
       "localizations": {

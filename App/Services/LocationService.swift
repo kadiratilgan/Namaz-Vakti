@@ -14,6 +14,9 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
     @Published private(set) var compassReading: CompassReading?
     @Published private(set) var compassLocation: CLLocation?
     private var headingTimestamp: Date?
+    private var lastHeadingRestart = Date.distantPast
+    private var headingSessionStart = Date.distantPast
+    @Published private(set) var headingFresh = false
     @Published var lastLocation: CLLocation?
 
     var onAuthorization: ((CLAuthorizationStatus) -> Void)?
@@ -26,8 +29,10 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyKilometer
         compassManager.delegate = self
-        compassManager.desiredAccuracy = kCLLocationAccuracyKilometer
+        // The compass runs only on its screen. Use a more precise fix for the actual Kaaba bearing.
+        compassManager.desiredAccuracy = kCLLocationAccuracyBest
         compassManager.distanceFilter = kCLDistanceFilterNone
+        compassManager.pausesLocationUpdatesAutomatically = false
         compassManager.headingFilter = kCLHeadingFilterNone
         compassManager.headingOrientation = .portrait
         authorization = manager.authorizationStatus
@@ -56,15 +61,23 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
         }
     }
 
+    private var compassAuthorized: Bool {
+        let status = compassManager.authorizationStatus
+        return status == .authorizedWhenInUse || status == .authorizedAlways
+    }
+
     func startHeading() {
+        guard headingSupported, !headingActive else { return }
+        headingActive = true
         compassReading = nil
         compassLocation = nil
         headingTimestamp = nil
-        guard headingSupported else { return }
-        headingActive = true
+        headingFresh = false
+        lastHeadingRestart = Date()
+        headingSessionStart = lastHeadingRestart
         // True north needs concurrent location updates; never ask for permission from the compass.
-        // The magnetic sensor and the selected city also work without location authorization.
-        if isAuthorized { compassManager.startUpdatingLocation() }
+        // The magnetic sensor and selected city still work without authorization.
+        if compassAuthorized { compassManager.startUpdatingLocation() }
         compassManager.startUpdatingHeading()
     }
 
@@ -75,6 +88,7 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
         compassReading = nil
         compassLocation = nil
         headingTimestamp = nil
+        headingFresh = false
     }
 
     static func usableFix(_ fix: CLLocation, now: Date = Date()) -> Bool {
@@ -82,19 +96,33 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
             && fix.horizontalAccuracy <= 10_000 && abs(now.timeIntervalSince(fix.timestamp)) <= 120
     }
 
-    func verifies(_ place: Place, now: Date = Date()) -> Bool {
-        guard isAuthorized, let fix = compassLocation, Self.usableFix(fix, now: now),
-              fix.horizontalAccuracy <= 3000 else { return false }
-        let target = CLLocation(latitude: place.lat, longitude: place.lon)
-        return fix.distance(from: target) + fix.horizontalAccuracy <= 5000
+    /// The actual device position for qibla only, never persisted as a manually selected prayer-time city.
+    var currentCompassFix: CLLocation? {
+        guard compassAuthorized, let fix = compassLocation, Self.usableFix(fix) else { return nil }
+        return fix
     }
 
-    func expireHeading(now: Date = Date()) {
-        if let timestamp = headingTimestamp, abs(now.timeIntervalSince(timestamp)) > 15 {
-            compassReading = nil
-            headingTimestamp = nil
+    func retryHeading() {
+        guard headingSupported else { return }
+        if !headingActive { startHeading(); return }
+        lastHeadingRestart = Date()
+        // Keep the last reading (marked approximate if stale) until a new reading arrives.
+        compassManager.stopUpdatingHeading()
+        if compassAuthorized { compassManager.startUpdatingLocation() }
+        compassManager.startUpdatingHeading()
+    }
+
+    func refreshCompassState(now: Date = Date()) {
+        guard headingActive else { return }
+        if let timestamp = headingTimestamp, abs(now.timeIntervalSince(timestamp)) > 30, headingFresh {
+            // Core Location may send only changed headings. Holding the phone still is NOT a failure.
+            // Retain the last direction but prohibit precise/haptic confirmation until refreshed.
+            headingFresh = false
         }
         if let fix = compassLocation, !Self.usableFix(fix, now: now) { compassLocation = nil }
+        if !headingFresh && now.timeIntervalSince(lastHeadingRestart) >= 20 {
+            retryHeading()
+        }
     }
 
     // MARK: CLLocationManagerDelegate
@@ -104,13 +132,12 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
         DispatchQueue.main.async {
             if manager === self.compassManager {
                 if self.headingActive {
-                    self.compassReading = nil
-                    self.compassLocation = nil
-                    self.headingTimestamp = nil
                     if status == .authorizedWhenInUse || status == .authorizedAlways {
                         self.compassManager.startUpdatingLocation()
                     } else {
                         self.compassManager.stopUpdatingLocation()
+                        self.compassLocation = nil
+                        self.compassReading = self.compassReading?.magneticOnly()
                     }
                 }
                 return
@@ -126,8 +153,8 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
         guard let loc = locations.last else { return }
         DispatchQueue.main.async {
             if manager === self.compassManager {
-                guard self.headingActive, self.isAuthorized else { return }
-                self.compassLocation = Self.usableFix(loc) ? loc : nil
+                guard self.headingActive, self.compassAuthorized else { return }
+                if Self.usableFix(loc) { self.compassLocation = loc }
                 return
             }
             guard manager === self.manager, self.isAuthorized else { return }
@@ -144,11 +171,11 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
         let accuracy = newHeading.headingAccuracy
         let timestamp = newHeading.timestamp
         DispatchQueue.main.async {
-            guard self.headingActive, abs(Date().timeIntervalSince(timestamp)) <= 15 else { return }
+            guard self.headingActive, abs(Date().timeIntervalSince(timestamp)) <= 30 else { return }
             self.headingTimestamp = timestamp
-            let status = self.compassManager.authorizationStatus
-            let authorized = status == .authorizedWhenInUse || status == .authorizedAlways
-            self.compassReading = CompassReading(trueHeading: authorized ? trueHeading : -1,
+            // A cached heading from just before opening the screen is only an approximate reading.
+            self.headingFresh = timestamp >= self.headingSessionStart
+            self.compassReading = CompassReading(trueHeading: self.compassAuthorized ? trueHeading : -1,
                                                  magneticHeading: magneticHeading, accuracy: accuracy)
         }
     }
@@ -156,9 +183,18 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         DispatchQueue.main.async {
             if manager === self.compassManager {
-                self.compassReading = nil
-                self.compassLocation = nil
-                self.headingTimestamp = nil
+                guard self.headingActive else { return }
+                let code = (error as? CLError)?.code
+                if code == .headingFailure {
+                    // A real heading failure is different from a GPS failure.
+                    self.compassReading = CompassReading(trueHeading: -1, magneticHeading: -1, accuracy: -1)
+                    self.headingTimestamp = nil
+                    self.headingFresh = false
+                } else if code == .denied || !self.compassAuthorized {
+                    self.compassLocation = nil
+                    self.compassReading = self.compassReading?.magneticOnly()
+                }
+                // locationUnknown/network errors do not erase a valid compass measurement.
             } else {
                 self.onFailure?()
             }

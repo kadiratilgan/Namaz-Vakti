@@ -6,9 +6,11 @@ struct CompassReading: Equatable {
     let heading: Double?
     let reference: Reference?
     let accuracy: Double
+    let magneticHeading: Double?
 
     init(trueHeading: Double, magneticHeading: Double, accuracy: Double) {
         self.accuracy = accuracy
+        self.magneticHeading = Self.valid(magneticHeading) ? Self.normalize(magneticHeading) : nil
         if Self.valid(trueHeading) {
             heading = Self.normalize(trueHeading)
             reference = .geographic
@@ -19,6 +21,11 @@ struct CompassReading: Equatable {
             heading = nil
             reference = nil
         }
+    }
+
+    /// Losing location authorization must not discard a valid magnetometer measurement.
+    func magneticOnly() -> CompassReading {
+        CompassReading(trueHeading: -1, magneticHeading: magneticHeading ?? -1, accuracy: accuracy)
     }
 
     private static func valid(_ value: Double) -> Bool { value.isFinite && (0...360).contains(value) }
@@ -36,6 +43,16 @@ struct QiblaGuidance {
     let difference: Double?
     let usedMagneticCorrection: Bool
     let accuracy: Double?
+    /// What the compass dial shows: always the best available direction, even while the sensor
+    /// still needs calibration (the 1.4 behaviour). Quality only decides the notices and the haptic.
+    let displayHeading: Double?
+    let displayDifference: Double?
+
+    /// Facing the qibla within 3° on the dial, as long as the sensor is not uncalibrated.
+    var isFacing: Bool {
+        guard quality != .calibration, let displayDifference else { return false }
+        return abs(displayDifference) <= 3
+    }
 
     /// Approximate magnetic estimates never trigger a precise alignment or haptic confirmation.
     var isNear: Bool {
@@ -43,20 +60,26 @@ struct QiblaGuidance {
         return abs(difference) <= 3 && abs(difference) + accuracy <= 10
     }
 
-    init(reading: CompassReading?, qibla: Double, declination: Double?, supported: Bool = true, locationVerified: Bool = true) {
+    /// Signed clockwise turn from the top of the phone to the Kaaba, never the north bearing.
+    static func turnAngle(qibla: Double, heading: Double) -> Double {
+        CompassReading.normalize(qibla - heading + 180) - 180
+    }
+
+    init(reading: CompassReading?, qibla: Double, declination: Double?, supported: Bool = true,
+         locationVerified: Bool = true, readingFresh: Bool = true) {
         var quality: Quality = supported ? .waiting : .unavailable
         var heading: Double?
         var difference: Double?
         var usedMagneticCorrection = false
         var accuracy: Double?
         if supported, let reading {
-            if !reading.accuracy.isFinite || !(0...25).contains(reading.accuracy) || reading.heading == nil || !qibla.isFinite {
+            if !reading.accuracy.isFinite || !(0...90).contains(reading.accuracy) || reading.heading == nil || !qibla.isFinite {
                 quality = .calibration
             } else if let raw = reading.heading {
                 accuracy = reading.accuracy
                 if reading.reference == .geographic {
                     heading = raw
-                    quality = reading.accuracy <= 10 && locationVerified ? .good : .approximate
+                    quality = reading.accuracy <= 10 && locationVerified && readingFresh ? .good : .approximate
                 } else if let declination, declination.isFinite {
                     // True bearing = magnetic bearing + east-positive declination.
                     heading = CompassReading.normalize(raw + declination)
@@ -67,10 +90,21 @@ struct QiblaGuidance {
                     quality = .correctionUnavailable
                 }
                 if let heading {
-                    difference = CompassReading.normalize(qibla - heading + 180) - 180
+                    difference = Self.turnAngle(qibla: qibla, heading: heading)
                 }
             }
         }
+        var displayHeading = heading
+        if displayHeading == nil, supported, let reading, let raw = reading.heading {
+            // Uncalibrated or uncorrected readings still turn the dial, as in 1.4.
+            if reading.reference == .magnetic, let declination, declination.isFinite {
+                displayHeading = CompassReading.normalize(raw + declination)
+            } else {
+                displayHeading = raw
+            }
+        }
+        self.displayHeading = displayHeading
+        self.displayDifference = qibla.isFinite ? displayHeading.map { Self.turnAngle(qibla: qibla, heading: $0) } : nil
         self.quality = quality
         self.heading = heading
         self.difference = difference

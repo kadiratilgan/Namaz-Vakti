@@ -20,21 +20,43 @@ private struct KibleContent: View {
     @State private var correctedPlace: Place?
     @State private var declination: Double?
 
+    // GPS, whenever available, is the origin of the qibla even if prayer times use another city.
+    // The chosen city is the offline/no-permission fallback. Never write these GPS fixes to settings.
+    private var target: Place? {
+        if let fix = location.currentCompassFix {
+            return Place(lat: fix.coordinate.latitude, lon: fix.coordinate.longitude,
+                         city: Loc.s("Cihaz konumu"), tz: state.place.timeZone.identifier)
+        }
+        return SharedStore.placeIsSet ? state.place : nil
+    }
+
     var body: some View {
-        let qibla = PrayerEngine.qibla(state.place)
-        let verified = SharedStore.placeIsSet && location.verifies(state.place)
-        let guidance = QiblaGuidance(reading: location.compassReading, qibla: qibla,
-                                     declination: correctedPlace == state.place ? declination : nil,
-                                     supported: location.headingSupported, locationVerified: verified)
-        let aligned = SharedStore.placeIsSet && guidance.isNear
+        let origin = target
+        let qibla = origin.map(PrayerEngine.qibla)
+        let distance = origin.map(PrayerEngine.distanceToKaaba)
+        let fix = location.currentCompassFix
+        // At the Kaaba, a coarse position may put it on either side of the phone. Do not confirm in that case.
+        let verified = fix.map { f in
+            let km = distance ?? 0
+            let baseline = min(km, max(0, Double.pi * 6371 - km))
+            return f.horizontalAccuracy <= 3000 && baseline > 0
+                && f.horizontalAccuracy / 1000 <= baseline * sin(Double.pi / 180)
+        } ?? false
+        let guidance = QiblaGuidance(
+            reading: location.compassReading,
+            qibla: qibla ?? .nan,
+            declination: correctedPlace == origin ? declination : nil,
+            supported: location.headingSupported,
+            locationVerified: verified,
+            readingFresh: location.headingFresh)
+        let tooClose = fix.map { (distance ?? .infinity) * 1000 <= max(2, $0.horizontalAccuracy) } ?? false
+        let angle = tooClose ? nil : guidance.displayDifference
+        let aligned = origin != nil && !tooClose && guidance.isFacing
 
         ScreenScroll {
             ScreenTitle(title: Loc.s("Kıble"),
-                        subtitle: SharedStore.placeIsSet ? "\(state.place.city) · " + Loc.s(state.autoLocation && state.locationCurrent ? "Otomatik konum açık" : "Seçili konum") : Loc.s("Konumun Bilinmiyor"))
-            if let status = state.locationStatus {
-                Card { Text(Loc.s(status)).font(.footnote).foregroundStyle(Theme.muted) }
-            }
-            if !SharedStore.placeIsSet {
+                        subtitle: origin?.city ?? Loc.s("Konumun Bilinmiyor"))
+            if origin == nil {
                 Card {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(Loc.s("Kıble için bulunduğun şehri seç.")).foregroundStyle(Theme.muted)
@@ -42,71 +64,86 @@ private struct KibleContent: View {
                     }
                 }
             } else {
-            Card(padding: 18) {
-                VStack(spacing: 14) {
-                    if let heading = guidance.heading {
-                    Compass(heading: heading, qibla: qibla)
-                        .frame(width: 290, height: 290)
-                        .frame(maxWidth: .infinity)
-                        .accessibilityElement()
-                        .accessibilityLabel(Loc.f("Kıble açısı %lld derece", Int(qibla.rounded())))
-                    } else {
-                        Image(systemName: "location.north.circle").font(.system(size: 90)).foregroundStyle(Theme.muted)
-                            .frame(maxWidth: .infinity, minHeight: 160)
-                    }
-                    Group {
-                        if let diff = guidance.difference {
-                            Text(abs(diff) <= 3
-                                 ? Loc.s(aligned ? "Kıbleye yakınsınız" : "Yaklaşık kıble yönü")
-                                 : Loc.f(diff > 0 ? "%lld° sağa çevirin" : "%lld° sola çevirin", Int(abs(diff).rounded())))
-                        } else {
-                            switch guidance.quality {
-                            case .unavailable: Text(Loc.s("Bu cihazda pusula yok"))
-                            case .calibration: Text(Loc.s("Pusulayı kalibre edin"))
-                            case .correctionUnavailable: Text(Loc.s("Gerçek kuzey tespit edilemiyor"))
-                            default: Text(Loc.s("Pusula bekleniyor…"))
+                Card(padding: 18) {
+                    VStack(spacing: 14) {
+                        Compass(heading: guidance.displayHeading ?? 0, qibla: qibla ?? 0)
+                            .frame(width: 290, height: 290)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityElement()
+                            .accessibilityLabel(Loc.f("Kıble açısı %lld derece", Int((qibla ?? 0).rounded())))
+                        if angle != nil {
+                            Text(Loc.s("Ok Kâbe’yi gösterir. Telefonu yatay tut ve oku ekranın üstüne getir."))
+                                .font(.footnote).foregroundStyle(Theme.muted)
+                                .multilineTextAlignment(.center)
+                        }
+                        Group {
+                            if tooClose {
+                                Text(Loc.s("Kâbe’ye çok yakınsın; yönü yerinde kontrol et."))
+                            } else if let diff = angle {
+                                Text(abs(diff) <= 3
+                                     ? Loc.s("Kıble yönündesiniz")
+                                     : Loc.f(diff > 0 ? "%lld° sağa çevirin" : "%lld° sola çevirin", Int(abs(diff).rounded())))
+                            } else {
+                                switch guidance.quality {
+                                case .unavailable: Text(Loc.s("Bu cihazda pusula yok"))
+                                case .calibration: Text(Loc.s("Pusulayı kalibre edin"))
+                                case .correctionUnavailable: Text(Loc.s("Kıble yönü hesaplanamıyor"))
+                                default: Text(Loc.s("Pusula bekleniyor…"))
+                                }
                             }
                         }
-                    }
-                    .font(.headline)
-                    .padding(.horizontal, 16).frame(minHeight: 40)
-                    .background(aligned ? Theme.gold : Theme.soft, in: Capsule())
-                    .foregroundStyle(aligned ? Theme.deep : Theme.accent)
-                    .accessibilityAddTraits(.updatesFrequently)
-                    if !verified {
-                        compassNotice(Loc.s("Bulunduğun yer doğrulanamadı. Kıble seçili şehre göre yaklaşık gösteriliyor."))
-                    }
-                    if guidance.quality == .calibration {
-                        compassNotice(Loc.s("Pusula hassas değil. Telefonu havada 8 çizerek birkaç kez çevir ve metal eşyalardan uzak tut."))
-                    } else if guidance.quality == .approximate, let accuracy = guidance.accuracy {
-                        compassNotice(Loc.f("Yaklaşık yön · pusula hata payı %lld°", Int(ceil(accuracy))))
-                        if guidance.usedMagneticCorrection {
-                            compassNotice(Loc.s("Manyetik kuzey seçili şehre göre düzeltildi. Bulunduğunuz şehri seçtiğinizden emin olun."))
+                        .font(.headline)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 16).padding(.vertical, 8).frame(minHeight: 40)
+                        .background(aligned ? Theme.gold : Theme.soft, in: Capsule())
+                        .foregroundStyle(aligned ? Theme.deep : Theme.accent)
+                        .accessibilityAddTraits(.updatesFrequently)
+
+                        if fix == nil {
+                            compassNotice(Loc.s("Kıble seçili şehre göre hesaplanıyor. Bulunduğun şehrin doğru olduğundan emin ol."))
+                        } else if !verified {
+                            compassNotice(Loc.s("Konum hassasiyeti düşük. Gösterilen kıble yönü yaklaşıktır."))
                         }
-                        if accuracy > 10 {
-                            compassNotice(Loc.s("Daha hassas yön için telefonu kalibre edin ve metal eşyalardan uzak tutun."))
+                        if angle != nil && !location.headingFresh {
+                            compassNotice(Loc.s("Son pusula ölçümü gösteriliyor. Telefonu yavaşça çevir veya pusulayı yeniden başlat."))
                         }
-                    } else if guidance.quality == .correctionUnavailable {
-                        compassNotice(Loc.s("Manyetik sapma hesaplanamadı. Doğru pusula yönü için konum izni verin. Kıble açısı aşağıda gösterilir."))
-                    } else if guidance.quality == .good, let accuracy = guidance.accuracy {
-                        Text(Loc.f("Pusula hata payı %lld°", Int(ceil(accuracy))))
-                            .font(.footnote).foregroundStyle(Theme.muted)
+                        if guidance.quality == .calibration {
+                            compassNotice(Loc.s("Pusula hassas değil. Telefonu havada 8 çizerek birkaç kez çevir ve metal eşyalardan uzak tut."))
+                        } else if guidance.quality == .approximate, let accuracy = guidance.accuracy {
+                            compassNotice(Loc.f("Yaklaşık yön · pusula hata payı %lld°", Int(ceil(accuracy))))
+                            if accuracy > 10 {
+                                compassNotice(Loc.s("Daha hassas yön için telefonu kalibre edin ve metal eşyalardan uzak tutun."))
+                            }
+                        } else if guidance.quality == .correctionUnavailable {
+                            compassNotice(Loc.s("Manyetik sapma hesaplanamadı. Doğru pusula yönü için konum izni verin. Kıble açısı aşağıda gösterilir."))
+                        } else if guidance.quality == .good, let accuracy = guidance.accuracy {
+                            Text(Loc.f("Pusula hata payı %lld°", Int(ceil(accuracy))))
+                                .font(.footnote).foregroundStyle(Theme.muted)
+                        }
+                        if location.headingSupported && (angle == nil || !location.headingFresh || guidance.quality == .approximate) {
+                            Button { location.retryHeading() } label: {
+                                Label(Loc.s("Pusulayı yeniden başlat"), systemImage: "arrow.clockwise")
+                            }
+                            .font(.footnote.weight(.semibold))
+                        }
                     }
                 }
-            }
-            HStack(spacing: 12) {
-                info(Loc.s("Kıble açısı"), "\(Int(qibla.rounded()))°")
-                info(Loc.s("Kâbe'ye uzaklık"), Fmt.km(PrayerEngine.distanceToKaaba(state.place)))
-            }
-            NearbyMosques(place: state.place)
+                if let qibla, qibla.isFinite, let distance, distance.isFinite {
+                    HStack(spacing: 12) {
+                        info(Loc.s("Kıble açısı"), "\(Int(CompassReading.normalize(qibla).rounded()) % 360)°")
+                        info(Loc.s("Kâbe'ye uzaklık"), Fmt.km(distance))
+                    }
+                }
+                // Do not launch MapKit searches for every live GPS change.
+                if SharedStore.placeIsSet { NearbyMosques(place: state.place) }
             }
         }
         .onAppear {
             visible = true
-            updateDeclination()
+            updateDeclination(origin)
             if scenePhase == .active { location.startHeading() }
         }
-        .onChange(of: state.place) { _, _ in updateDeclination() }
+        .onChange(of: origin) { _, value in updateDeclination(value) }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active && visible { location.startHeading() }
             else { location.stopHeading() }
@@ -115,16 +152,16 @@ private struct KibleContent: View {
             guard scenePhase == .active else { return }
             while !Task.isCancelled {
                 do { try await Task.sleep(nanoseconds: 1_000_000_000) } catch { return }
-                location.expireHeading()
+                location.refreshCompassState()
             }
         }
         .onDisappear { visible = false; location.stopHeading() }
         .sensoryFeedback(.success, trigger: aligned) { _, new in new }
     }
 
-    private func updateDeclination() {
-        correctedPlace = state.place
-        declination = MagneticDeclination.degrees(latitude: state.place.lat, longitude: state.place.lon)
+    private func updateDeclination(_ origin: Place?) {
+        correctedPlace = origin
+        declination = origin.flatMap { MagneticDeclination.degrees(latitude: $0.lat, longitude: $0.lon) }
     }
 
     private func compassNotice(_ message: String) -> some View {
@@ -143,6 +180,7 @@ private struct KibleContent: View {
     }
 }
 
+/// The 1.4 compass: the dial turns with the phone, the gold needle and Kaaba mark show the qibla.
 private struct Compass: View {
     @Environment(\.colorScheme) private var scheme
     let heading: Double
@@ -182,7 +220,6 @@ private struct Compass: View {
                 .rotationEffect(.degrees(qibla))
             }
             .rotationEffect(.degrees(-heading))
-            // Avoid a full-turn interpolation when heading wraps between 359° and 0°. 
 
             Image(systemName: "arrowtriangle.down.fill").font(.system(size: 16)).foregroundStyle(Theme.accent).offset(y: -150)
             Group {

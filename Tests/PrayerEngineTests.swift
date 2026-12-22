@@ -298,6 +298,38 @@ final class PrayerEngineTests: XCTestCase {
         }
     }
 
+    func testInvalidPlaceDoesNotBecomeConfigured() {
+        let missing = Place(lat: 52.52, lon: 13.405, city: "Berlin")
+        let invalid = Place(lat: 52.52, lon: 13.405, city: "Berlin", tz: "not/a/timezone")
+        XCTAssertFalse(missing.isUsable)
+        XCTAssertNil(PrayerEngine.times(for: Date(), place: missing))
+        XCTAssertTrue(NotificationService.plan(now: Date(), place: missing, settings: NotifSettings(), special: SpecialReminders(), prayed: [:]).isEmpty)
+        XCTAssertFalse(invalid.isUsable)
+        XCTAssertFalse(Place(lat: .nan, lon: 13.405, city: "Berlin", tz: "Europe/Berlin").isUsable)
+        XCTAssertTrue(berlin.isUsable)
+    }
+
+    func testICSExportsDifferentCityIdentifiers() throws {
+        let a = try String(contentsOf: CalendarExport.icsFile(place: berlin), encoding: .utf8)
+        let b = try String(contentsOf: CalendarExport.icsFile(place: tokyo), encoding: .utf8)
+        let idsA = Set(a.components(separatedBy: "\r\n").filter { $0.hasPrefix("UID:") })
+        let idsB = Set(b.components(separatedBy: "\r\n").filter { $0.hasPrefix("UID:") })
+        XCTAssertFalse(idsA.isEmpty)
+        XCTAssertFalse(idsB.isEmpty)
+        XCTAssertTrue(idsA.isDisjoint(with: idsB))
+    }
+
+    func testEndOnlyNotificationIsPrimary() throws {
+        try withCalculationDefaults {
+            let now = try XCTUnwrap(berlin.calendar.date(from: DateComponents(year: 2027, month: 3, day: 4)))
+            var settings = NotifSettings()
+            settings.perPrayer[PrayerKind.asr.rawValue] = .init(on: true, before: 0, beforeEnd: 15, atStart: false, sound: "bildirim")
+            let items = NotificationService.plan(now: now, place: berlin, settings: settings, special: SpecialReminders(), prayed: [:])
+            XCTAssertTrue(items.contains { $0.id.hasSuffix(".asr.end") && $0.priority == 0 })
+            XCTAssertFalse(items.contains { $0.id.hasSuffix(".asr.start") })
+        }
+    }
+
 }
 
 final class QiblaCompassTests: XCTestCase {
@@ -340,8 +372,13 @@ final class QiblaCompassTests: XCTestCase {
         XCTAssertFalse(reading(10.01).isNear)
         XCTAssertEqual(reading(25).quality, .approximate)
         XCTAssertFalse(reading(25).isNear)
-        XCTAssertEqual(reading(25.01).quality, .calibration)
-        XCTAssertNil(reading(25.01).heading)
+        XCTAssertEqual(reading(25.01).quality, .approximate)
+        XCTAssertEqual(reading(25.01).heading, 140)
+        XCTAssertFalse(reading(25.01).isNear)
+        XCTAssertEqual(reading(60).quality, .approximate)
+        XCTAssertFalse(reading(60).isNear)
+        XCTAssertEqual(reading(90.01).quality, .calibration)
+        XCTAssertNil(reading(90.01).heading)
         XCTAssertEqual(reading(-1).quality, .calibration)
         XCTAssertEqual(reading(.nan).quality, .calibration)
         XCTAssertEqual(reading(.infinity).quality, .calibration)
@@ -365,6 +402,20 @@ final class QiblaCompassTests: XCTestCase {
         XCTAssertNil(unknown.difference)
     }
 
+    func testDialKeepsTurningWhileUncalibrated() {
+        // 1.4 behaviour: the dial follows the sensor even when accuracy is poor or unknown.
+        let poor = QiblaGuidance(reading: CompassReading(trueHeading: 140, magneticHeading: 123, accuracy: 120), qibla: 142, declination: 5)
+        XCTAssertEqual(poor.quality, .calibration)
+        XCTAssertEqual(poor.displayHeading, 140)
+        XCTAssertEqual(poor.displayDifference, 2)
+        XCTAssertFalse(poor.isFacing)
+        let magnetic = QiblaGuidance(reading: CompassReading(trueHeading: -1, magneticHeading: 130, accuracy: 15), qibla: 140, declination: 5)
+        XCTAssertEqual(magnetic.displayHeading, 135)
+        XCTAssertEqual(magnetic.displayDifference, 5)
+        let facing = QiblaGuidance(reading: CompassReading(trueHeading: 139, magneticHeading: 130, accuracy: 15), qibla: 140, declination: 5)
+        XCTAssertTrue(facing.isFacing)
+    }
+
     func testMissingAndInvalidSensors() {
         let waiting = QiblaGuidance(reading: nil, qibla: 140, declination: nil)
         XCTAssertEqual(waiting.quality, .waiting)
@@ -375,16 +426,6 @@ final class QiblaCompassTests: XCTestCase {
         XCTAssertEqual(QiblaGuidance(reading: north, qibla: 1, declination: nil).difference, 2)
         XCTAssertEqual(QiblaGuidance(reading: north, qibla: .nan, declination: nil).quality, .calibration)
     }
-    func testInvalidPlaceDoesNotBecomeConfigured() {
-        let missing = Place(lat: 52.52, lon: 13.405, city: "Berlin")
-        let invalid = Place(lat: 52.52, lon: 13.405, city: "Berlin", tz: "not/a/timezone")
-        XCTAssertFalse(missing.isUsable)
-        XCTAssertNil(PrayerEngine.times(for: Date(), place: missing))
-        XCTAssertTrue(NotificationService.plan(now: Date(), place: missing, settings: NotifSettings(), special: SpecialReminders(), prayed: [:]).isEmpty)
-        XCTAssertFalse(invalid.isUsable)
-        XCTAssertFalse(Place(lat: .nan, lon: 13.405, city: "Berlin", tz: "Europe/Berlin").isUsable)
-        XCTAssertTrue(berlin.isUsable)
-    }
 
     func testUnverifiedCityCannotConfirmAlignment() {
         let reading = CompassReading(trueHeading: 140, magneticHeading: 123, accuracy: 3)
@@ -394,25 +435,55 @@ final class QiblaCompassTests: XCTestCase {
         XCTAssertEqual(result.difference, 0)
     }
 
-    func testICSExportsDifferentCityIdentifiers() throws {
-        let a = try String(contentsOf: CalendarExport.icsFile(place: berlin), encoding: .utf8)
-        let b = try String(contentsOf: CalendarExport.icsFile(place: tokyo), encoding: .utf8)
-        let idsA = Set(a.components(separatedBy: "\r\n").filter { $0.hasPrefix("UID:") })
-        let idsB = Set(b.components(separatedBy: "\r\n").filter { $0.hasPrefix("UID:") })
-        XCTAssertFalse(idsA.isEmpty)
-        XCTAssertFalse(idsB.isEmpty)
-        XCTAssertTrue(idsA.isDisjoint(with: idsB))
+
+
+    func testPointerTargetsKaabaNotNorth() throws {
+        let cases: [(Double, Double, Double)] = [
+            (136, 0, 136), (136, 90, 46), (136, 136, 0),
+            (136, 270, -134), (1, 359, 2), (359, 1, -2),
+            (293, 0, -67), (180, 0, -180)
+        ]
+        for (bearing, heading, expected) in cases {
+            let reading = CompassReading(trueHeading: heading, magneticHeading: heading, accuracy: 3)
+            let result = QiblaGuidance(reading: reading, qibla: bearing, declination: nil)
+            XCTAssertEqual(try XCTUnwrap(result.difference), expected, accuracy: 0.000001)
+        }
     }
 
-    func testEndOnlyNotificationIsPrimary() throws {
-        try withCalculationDefaults {
-            let now = try XCTUnwrap(berlin.calendar.date(from: DateComponents(year: 2027, month: 3, day: 4)))
-            var settings = NotifSettings()
-            settings.perPrayer[PrayerKind.asr.rawValue] = .init(on: true, before: 0, beforeEnd: 15, atStart: false, sound: "bildirim")
-            let items = NotificationService.plan(now: now, place: berlin, settings: settings, special: SpecialReminders(), prayed: [:])
-            XCTAssertTrue(items.contains { $0.id.hasSuffix(".asr.end") && $0.priority == 0 })
-            XCTAssertFalse(items.contains { $0.id.hasSuffix(".asr.start") })
+    func testBearingFromDifferentCities() throws {
+        // Independent great-circle initial bearings to the Kaaba.
+        let cities: [(Double, Double, Double)] = [
+            (47.999, 7.842, 124.774), (52.52, 13.405, 136.685),
+            (41.0082, 28.9784, 151.621), (40.7128, -74.006, 58.482),
+            (35.6762, 139.6503, 292.999), (-33.8688, 151.2093, 277.500)
+        ]
+        for (lat, lon, expected) in cities {
+            let place = Place(lat: lat, lon: lon, city: "Test", tz: "Etc/UTC")
+            let bearing = PrayerEngine.qibla(place)
+            XCTAssertEqual(bearing, expected, accuracy: 0.1)
+            XCTAssertEqual(QiblaGuidance.turnAngle(qibla: bearing, heading: bearing), 0, accuracy: 0.000001)
+            XCTAssertNotEqual(QiblaGuidance.turnAngle(qibla: bearing, heading: 0), 0)
         }
+    }
+
+    func testMagneticMeasurementSurvivesLossOfTrueNorth() throws {
+        let raw = CompassReading(trueHeading: 125, magneticHeading: 121, accuracy: 4)
+        let magnetic = raw.magneticOnly()
+        XCTAssertEqual(magnetic.reference, .magnetic)
+        XCTAssertEqual(magnetic.heading, 121)
+        let corrected = QiblaGuidance(reading: magnetic, qibla: 125, declination: 4)
+        XCTAssertEqual(try XCTUnwrap(corrected.difference), 0, accuracy: 0.000001)
+        XCTAssertFalse(corrected.isNear)
+    }
+
+    func testStaleReadingRetainsApproximateArrowButNotConfirmation() throws {
+        let raw = CompassReading(trueHeading: 125, magneticHeading: 121, accuracy: 4)
+        let stale = QiblaGuidance(reading: raw, qibla: 125, declination: nil, readingFresh: false)
+        XCTAssertEqual(stale.quality, .approximate)
+        XCTAssertEqual(try XCTUnwrap(stale.difference), 0, accuracy: 0.000001)
+        XCTAssertFalse(stale.isNear)
+        let fresh = QiblaGuidance(reading: raw, qibla: 125, declination: nil)
+        XCTAssertTrue(fresh.isNear)
     }
 
 }
