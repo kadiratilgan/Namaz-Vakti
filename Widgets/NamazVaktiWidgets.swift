@@ -259,8 +259,11 @@ struct SixTimesView: View {
                     .foregroundStyle(full ? p.sub : .primary)
                 Spacer(minLength: 2)
                 if let m = entry.moment {
-                    Text(Fmt.inRelative(m.nextDate.timeIntervalSince(entry.date)))
-                        .font(.system(size: 9, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                    // Live countdown, the same ticking clock as the other widgets (was a static "x sa y dk sonra"
+                    // computed when the timeline entry was made, so it lagged and was cut off).
+                    Countdown(to: m.nextDate)
+                        .font(.system(size: 10, weight: .bold, design: .rounded)).lineLimit(1)
+                        .multilineTextAlignment(.center).frame(width: 50)
                         .padding(.horizontal, 6).padding(.vertical, 2)
                         .background { if full { Capsule().fill(p.ink.opacity(0.14)) } }
                         .foregroundStyle(full ? p.ink : .primary)
