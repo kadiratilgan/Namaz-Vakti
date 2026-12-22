@@ -16,6 +16,7 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
    - Ürünler build ile birlikte incelemeye gönderilecek
 2. **Tasarlanmış mağaza görselleri** (TR/DE/EN): marka renkli arka plan, başlık, iPhone çerçevesi; 4–5 görsel, 1206×2622
 ## Sonraki sürüm (1.5, build 12) — hazırlananlar
+- 23 Ara açılış ekranı: iOS'un açılış ekranı (LaunchBackground) uygulama çalışmadan gösterildiği için temaya göre değiştirilemez; bordo yerine nötr renk yapıldı (açık #F4F2F0, koyu #101010), böylece hangi tema seçiliyse bordo görünmeden o temanın ekranı açılır. Ayarlar'da Tema / Renk Teması / Saat biçimi ayrı kartlarda.
 - 23 Ara RENK TEMALARI: Ayarlar › Görünüm › Renk Teması: Bordo (varsayılan), Zümrüt, Gece Mavisi, Firuze, Kum. Seçilen tema uygulama renklerini, widgetları ve ana ekran simgesini (alternatif simge; iOS kısa bir uyarı gösterir) birlikte değiştirir. Firuze'de mercan (#FFB08A) ve Kum'da altın (#F2CF7E) okunabilirlik için açıldı. Simgeler mevcut logonun renkleri değiştirilerek üretildi (AppIcon-Zumrut/Gece/Firuze/Kum). Kullanıcı cihazda denedi ve beğendi (23 Ara).
 - 23 Ara widget arka planı (açık mod) logodaki bordoya yaklaştırıldı: daha koyu ve doygun 0x6E1229→0x2A040E (iOS'un eklediği açık tonu dengeler).
 - 23 Ara widget arka planı (koyu mod) logodaki siyaha yaklaştırıldı: 0x1C1C1C→0x070707 yerine 0x0A0A0A→0x000000.
