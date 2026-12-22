@@ -37,7 +37,9 @@ private struct WidgetBackground: View {
         if scheme == .light {
             Theme.heroGradient
         } else {
-            LinearGradient(colors: [Color(hex: 0x1C1C1C), Color(hex: 0x070707)], startPoint: .top, endPoint: .bottom)
+            // iOS lightens the widget surface on the Home Screen, so start darker than the icon to end up
+            // at the icon's near-black (was 0x1C1C1C → 0x070707, which looked dark grey).
+            LinearGradient(colors: [Color(hex: 0x0A0A0A), Color(hex: 0x000000)], startPoint: .top, endPoint: .bottom)
         }
     }
 }
