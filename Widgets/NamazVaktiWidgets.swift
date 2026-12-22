@@ -35,7 +35,9 @@ private struct WidgetBackground: View {
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         if scheme == .light {
-            Theme.heroGradient
+            // Same reason as below: iOS adds a light haze, so use a deeper, more saturated bordo than the
+            // icon (Theme.heroGradient 0x7A2438 → 0x3E0F1C looked pinkish/washed out on the Home Screen).
+            LinearGradient(colors: [Color(hex: 0x6E1229), Color(hex: 0x2A040E)], startPoint: .topLeading, endPoint: .bottomTrailing)
         } else {
             // iOS lightens the widget surface on the Home Screen, so start darker than the icon to end up
             // at the icon's near-black (was 0x1C1C1C → 0x070707, which looked dark grey).
