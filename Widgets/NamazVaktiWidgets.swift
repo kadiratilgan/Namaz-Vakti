@@ -28,7 +28,8 @@ struct WidgetPalette {
     var ink: Color { Theme.cream }
     var sub: Color { light ? Theme.goldText : Color(hex: AppTheme.current.palette.widgetSubDark) }
     var gold: Color { Theme.gold }
-    var accent: Color { light ? Theme.gold : Color(hex: AppTheme.current.palette.widgetAccentDark) }
+    /// The next prayer is highlighted in gold in every widget, light or dark (like the countdown).
+    var accent: Color { Theme.gold }
 }
 
 private struct WidgetBackground: View {
