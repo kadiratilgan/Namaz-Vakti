@@ -39,9 +39,9 @@ private struct WidgetBackground: View {
             // icon (Theme.heroGradient 0x7A2438 → 0x3E0F1C looked pinkish/washed out on the Home Screen).
             LinearGradient(colors: [Color(hex: AppTheme.current.palette.widgetA), Color(hex: AppTheme.current.palette.widgetB)], startPoint: .topLeading, endPoint: .bottomTrailing)
         } else {
-            // iOS lightens the widget surface on the Home Screen, so start darker than the icon to end up
-            // at the icon's near-black (was 0x1C1C1C → 0x070707, which looked dark grey).
-            LinearGradient(colors: [Color(hex: 0x0A0A0A), Color(hex: 0x000000)], startPoint: .top, endPoint: .bottom)
+            // iOS adds its own top-lit sheen to Home Screen widgets (about +27 at the top, +12 at the bottom).
+            // Pure black underneath ends up at the icon's own near-black (measured ~26 → 10 on the icon).
+            Color.black
         }
     }
 }
@@ -261,18 +261,7 @@ struct SixTimesView: View {
             HStack(spacing: 4) {
                 Text(verbatim: entry.place.city + (entry.moment?.isEstimated == true || entry.times?.isEstimated == true ? " · " + Loc.s("Tahmini") : "")).font(.caption2.weight(.bold)).lineLimit(1)
                     .foregroundStyle(full ? p.sub : .primary)
-                Spacer(minLength: 2)
-                if let m = entry.moment {
-                    // Live countdown, the same ticking clock as the other widgets (was a static "x sa y dk sonra"
-                    // computed when the timeline entry was made, so it lagged and was cut off).
-                    Countdown(to: m.nextDate)
-                        .font(.system(size: 10, weight: .bold, design: .rounded)).lineLimit(1)
-                        .multilineTextAlignment(.center).frame(width: 50)
-                        .padding(.horizontal, 6).padding(.vertical, 2)
-                        .background { if full { Capsule().fill(p.ink.opacity(0.14)) } }
-                        .foregroundStyle(full ? p.ink : .primary)
-                        .widgetAccentable()
-                }
+                // Only the times here: no countdown, to keep this widget calm.
             }
             if let t = shown {
                 VStack(spacing: 1) {
