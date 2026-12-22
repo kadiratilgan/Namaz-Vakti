@@ -18,6 +18,7 @@ struct AyarlarView: View {
                 ScreenTitle(title: Loc.s("Ayarlar"))
 
                 SectionTitle(key: "GÖRÜNÜM")
+                // Three separate cards so each setting reads as its own row.
                 Card {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(Loc.s("Tema")).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
@@ -27,13 +28,21 @@ struct AyarlarView: View {
                             Text(Loc.s("Sistem")).tag("sistem")
                         }
                         .pickerStyle(.segmented)
-                        Text(Loc.s("Renk Teması")).font(.body.weight(.semibold)).foregroundStyle(Theme.text).padding(.top, 6)
+                    }
+                }
+                Card {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(Loc.s("Renk Teması")).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
                         HStack(spacing: 0) {
                             ForEach(AppTheme.allCases) { t in themeButton(t) }
                         }
                         Text(Loc.s("Uygulama renkleri, widgetlar ve ana ekran simgesi birlikte değişir."))
                             .font(.caption).foregroundStyle(Theme.muted)
-                        Text(Loc.s("Saat biçimi")).font(.body.weight(.semibold)).foregroundStyle(Theme.text).padding(.top, 6)
+                    }
+                }
+                Card {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(Loc.s("Saat biçimi")).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
                         Picker(Loc.s("Saat biçimi"), selection: $state.timeFormat) {
                             ForEach(TimeFormat.allCases) { Text(Loc.s($0.nameKey)).tag($0) }
                         }
