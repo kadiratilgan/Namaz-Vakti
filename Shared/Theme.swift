@@ -42,7 +42,7 @@ enum AppTheme: String, CaseIterable, Identifiable {
                                 darkMosque: 0x8E2C45, iconLightA: 0x7A2438, iconLightB: 0x3E0F1C, iconMosque: 0xF3E3C3, iconGold: 0xE0A84B,
                                 lBackground: 0xF7EEEA, lText: 0x3E0F1C, lMuted: 0x745D62, lLine: 0xF1E6E2, lSoft: 0xF7E6E1, lSoftGold: 0xF8E8C8, lGoldInk: 0x8A5A12,
                                 dBackground: 0x1A0C10, dCard: 0x2A1519, dMuted: 0xBFA8AC, dLine: 0x3A2228, dSoft: 0x3A1A20, dSoftGold: 0x3A2A12,
-                                widgetA: 0x6C1021, widgetB: 0x460F1C, widgetSubDark: 0xC9677F, widgetAccentDark: 0xD9718A, activity: 0x14090B)
+                                widgetA: 0x6C1021, widgetB: 0x460F1C, widgetSubDark: 0xC44660, widgetAccentDark: 0xCB4E67, activity: 0x14090B)
         case .zumrut:
             return ThemePalette(primary: 0x0E5C49, deep: 0x05271F, lift: 0x2E8A70, cream: 0xF1E7CC, gold: 0xD9A441, goldText: 0xE3C98A,
                                 darkMosque: 0x1F7A61, iconLightA: 0x0E5C49, iconLightB: 0x05271F, iconMosque: 0xF1E7CC, iconGold: 0xD9A441,

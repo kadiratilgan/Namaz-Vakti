@@ -16,6 +16,7 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
    - Ürünler build ile birlikte incelemeye gönderilecek
 2. **Tasarlanmış mağaza görselleri** (TR/DE/EN): marka renkli arka plan, başlık, iPhone çerçevesi; 4–5 görsel, 1206×2622
 ## Sonraki sürüm (1.5, build 12) — hazırlananlar
+- 23 Ara widget koyu mod: bordo yazılar pembemsi görünüyordu; logodaki bordoya yaklaştırıldı (şehir/alt yazı 0xC9677F→0xC44660, sıradaki vakit 0xD9718A→0xCB4E67). Logodaki koyu bordo siyah zeminde okunmadığı için okunabilir en koyu ton seçildi.
 - 23 Ara widget: şehir adının yanındaki konum simgesi kaldırıldı (sadece süstü; otomatik/elle konumdan bağımsız hep görünüyordu). Artık üç widgetta da aynı başlık, şehir adına daha çok yer.
 - 23 Ara widget açık mod: bordo logodaki bordoya göre ölçülerek ayarlandı (yukarıdan aşağı 0x6C1021→0x460F1C); Zümrüt/Gece/Firuze aynı yöntemle. Kum değişmedi.
 - 23 Ara widget: koyu arka plan saf siyah (iOS'un üstten parlaklığıyla logodaki siyaha denk geliyor; ölçüm: logo ~26→10, widget önce ~37→13); 6 vakitli kare widgetta üstteki geri sayım kaldırıldı, sadece vakitler.
