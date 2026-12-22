@@ -26,9 +26,9 @@ struct WidgetPalette {
     let light: Bool
     init(_ scheme: ColorScheme) { light = scheme == .light }
     var ink: Color { Theme.cream }
-    var sub: Color { light ? Theme.goldText : Color(hex: 0xC9677F) }
+    var sub: Color { light ? Theme.goldText : Color(hex: AppTheme.current.palette.widgetSubDark) }
     var gold: Color { Theme.gold }
-    var accent: Color { light ? Theme.gold : Color(hex: 0xD9718A) }
+    var accent: Color { light ? Theme.gold : Color(hex: AppTheme.current.palette.widgetAccentDark) }
 }
 
 private struct WidgetBackground: View {
@@ -37,7 +37,7 @@ private struct WidgetBackground: View {
         if scheme == .light {
             // Same reason as below: iOS adds a light haze, so use a deeper, more saturated bordo than the
             // icon (Theme.heroGradient 0x7A2438 → 0x3E0F1C looked pinkish/washed out on the Home Screen).
-            LinearGradient(colors: [Color(hex: 0x6E1229), Color(hex: 0x2A040E)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            LinearGradient(colors: [Color(hex: AppTheme.current.palette.widgetA), Color(hex: AppTheme.current.palette.widgetB)], startPoint: .topLeading, endPoint: .bottomTrailing)
         } else {
             // iOS lightens the widget surface on the Home Screen, so start darker than the icon to end up
             // at the icon's near-black (was 0x1C1C1C → 0x070707, which looked dark grey).
@@ -528,7 +528,7 @@ struct PrayerLiveActivity: Widget {
                 }
             }
             .padding(16)
-            .activityBackgroundTint(Color(hex: 0x14090B))
+            .activityBackgroundTint(Color(hex: AppTheme.current.palette.activity))
             .activitySystemActionForegroundColor(Theme.cream)
         } dynamicIsland: { context in
             let s = context.state

@@ -10,6 +10,8 @@ final class AppState: ObservableObject {
     @Published var place: Place = SharedStore.place
     @Published var language: String { didSet { d.set(language, forKey: K.language); afterChange() } }
     @Published var theme: String { didSet { d.set(theme, forKey: K.theme) } }
+    /// Colour theme (app colours, widgets and Home Screen icon together).
+    @Published var colorTheme: AppTheme { didSet { if colorTheme != oldValue { d.set(colorTheme.rawValue, forKey: K.colorTheme); applyColorTheme() } } }
     @Published var autoLocation: Bool {
         didSet {
             d.set(autoLocation, forKey: K.autoLocation)
@@ -92,6 +94,7 @@ final class AppState: ObservableObject {
         language = d.string(forKey: K.language) ?? "oto"
         prayed = SharedStore.get(K.prayed, as: [String: [String]].self) ?? [:]
         theme = d.string(forKey: K.theme) ?? "sistem"
+        colorTheme = AppTheme.current
         autoLocation = SharedStore.bool(K.autoLocation, default: true)
         notif = NotifSettings.stored
         special = SpecialReminders.stored
@@ -146,6 +149,16 @@ final class AppState: ObservableObject {
     }
 
     // MARK: Derived values
+
+    /// Widgets redraw with the new colours; the Home Screen icon follows the theme (iOS shows a short notice).
+    private func applyColorTheme() {
+        SharedStore.reloadWidgets()
+        let app = UIApplication.shared
+        guard app.supportsAlternateIcons, app.alternateIconName != colorTheme.iconName else { return }
+        app.setAlternateIconName(colorTheme.iconName) { error in
+            if let error { print("Alternate icon:", error.localizedDescription) }
+        }
+    }
 
     var colorScheme: ColorScheme? {
         switch theme {

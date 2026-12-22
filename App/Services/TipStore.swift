@@ -122,7 +122,7 @@ struct SupportCard: View {
             let tier = TipStore.tips.firstIndex { $0.id == tip.id } ?? 0
             let dark = scheme == .dark
             let base = dark ? Theme.gold : Theme.bordo
-            let lift = dark ? Color(hex: 0xF3D58A) : Color(hex: 0xB5475F)
+            let lift = dark ? Color(hex: 0xF3D58A) : Theme.lift
             let onSolid = dark ? Color(hex: 0x2A1A05) : Color.white
             ZStack {
                 switch tier {

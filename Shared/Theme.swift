@@ -3,42 +3,123 @@ import SwiftUI
 import UIKit
 #endif
 
-/// Brand colours from the chosen "Cami" icon: bordeaux, cream and gold.
-enum Theme {
-    static let bordo = Color(hex: 0x7A2438)
-    static let deep = Color(hex: 0x3E0F1C)
-    static let cream = Color(hex: 0xF3E3C3)
-    static let gold = Color(hex: 0xE0A84B)
-    static let goldText = Color(hex: 0xE9C78A)
+/// Colour themes chosen in Settings › Görünüm › Renk Teması. Each one changes the app colours, the widgets
+/// and the Home Screen icon together. The mosque shape stays the same. "bordo" is the original look.
+enum AppTheme: String, CaseIterable, Identifiable {
+    case bordo, zumrut, gece, firuze, kum
+    var id: String { rawValue }
 
-    static let heroGradient = LinearGradient(colors: [bordo, deep], startPoint: .topLeading, endPoint: .bottomTrailing)
+    var nameKey: String {
+        switch self {
+        case .bordo: return "Bordo"
+        case .zumrut: return "Zümrüt"
+        case .gece: return "Gece Mavisi"
+        case .firuze: return "Firuze"
+        case .kum: return "Kum"
+        }
+    }
+
+    /// Alternate icon set in Assets.xcassets (nil = the primary AppIcon).
+    var iconName: String? {
+        switch self {
+        case .bordo: return nil
+        case .zumrut: return "AppIcon-Zumrut"
+        case .gece: return "AppIcon-Gece"
+        case .firuze: return "AppIcon-Firuze"
+        case .kum: return "AppIcon-Kum"
+        }
+    }
+
+    /// Read from the App Group, so the app, the widgets and the watch agree.
+    static var current: AppTheme {
+        AppTheme(rawValue: SharedStore.defaults.string(forKey: SharedStore.Key.colorTheme) ?? "") ?? .bordo
+    }
+
+    var palette: ThemePalette {
+        switch self {
+        case .bordo:
+            return ThemePalette(primary: 0x7A2438, deep: 0x3E0F1C, lift: 0xB5475F, cream: 0xF3E3C3, gold: 0xE0A84B, goldText: 0xE9C78A,
+                                darkMosque: 0x8E2C45, iconLightA: 0x7A2438, iconLightB: 0x3E0F1C, iconMosque: 0xF3E3C3, iconGold: 0xE0A84B,
+                                lBackground: 0xF7EEEA, lText: 0x3E0F1C, lMuted: 0x745D62, lLine: 0xF1E6E2, lSoft: 0xF7E6E1, lSoftGold: 0xF8E8C8, lGoldInk: 0x8A5A12,
+                                dBackground: 0x1A0C10, dCard: 0x2A1519, dMuted: 0xBFA8AC, dLine: 0x3A2228, dSoft: 0x3A1A20, dSoftGold: 0x3A2A12,
+                                widgetA: 0x6E1229, widgetB: 0x2A040E, widgetSubDark: 0xC9677F, widgetAccentDark: 0xD9718A, activity: 0x14090B)
+        case .zumrut:
+            return ThemePalette(primary: 0x0E5C49, deep: 0x05271F, lift: 0x2E8A70, cream: 0xF1E7CC, gold: 0xD9A441, goldText: 0xE3C98A,
+                                darkMosque: 0x1F7A61, iconLightA: 0x0E5C49, iconLightB: 0x05271F, iconMosque: 0xF1E7CC, iconGold: 0xD9A441,
+                                lBackground: 0xEEF4F0, lText: 0x05271F, lMuted: 0x56706A, lLine: 0xE1ECE6, lSoft: 0xE0EEE7, lSoftGold: 0xF5EACB, lGoldInk: 0x7A5510,
+                                dBackground: 0x0A1512, dCard: 0x13231E, dMuted: 0xA7BDB5, dLine: 0x22362F, dSoft: 0x17322A, dSoftGold: 0x2E2A14,
+                                widgetA: 0x0A4D3C, widgetB: 0x021A14, widgetSubDark: 0x5FB496, widgetAccentDark: 0x72C7A8, activity: 0x06110E)
+        case .gece:
+            return ThemePalette(primary: 0x1E3263, deep: 0x0A1431, lift: 0x4A63A8, cream: 0xEEE6D3, gold: 0xE3B45A, goldText: 0xE8CB8C,
+                                darkMosque: 0x3A5799, iconLightA: 0x1E3263, iconLightB: 0x0A1431, iconMosque: 0xEEE6D3, iconGold: 0xE3B45A,
+                                lBackground: 0xEEF1F7, lText: 0x0A1431, lMuted: 0x5A6380, lLine: 0xE2E6F0, lSoft: 0xE1E7F3, lSoftGold: 0xF7EBCD, lGoldInk: 0x7E5A14,
+                                dBackground: 0x0B1020, dCard: 0x151C33, dMuted: 0xAAB3CC, dLine: 0x263052, dSoft: 0x1E2A4C, dSoftGold: 0x2F2A17,
+                                widgetA: 0x172A57, widgetB: 0x050B20, widgetSubDark: 0x7F9BE0, widgetAccentDark: 0x9DB4F0, activity: 0x080C18)
+        case .firuze:
+            // Coral lightened (0xFFB08A) so the countdown stays readable on turquoise.
+            return ThemePalette(primary: 0x0F7479, deep: 0x053638, lift: 0x2FA3A8, cream: 0xF4EBDD, gold: 0xFFB08A, goldText: 0xF4C2A6,
+                                darkMosque: 0x1C9096, iconLightA: 0x0F7479, iconLightB: 0x053638, iconMosque: 0xF4EBDD, iconGold: 0xFFB08A,
+                                lBackground: 0xECF5F4, lText: 0x053638, lMuted: 0x4F6E6F, lLine: 0xDDECEB, lSoft: 0xDDEFEE, lSoftGold: 0xFBE6DA, lGoldInk: 0xA8432A,
+                                dBackground: 0x081617, dCard: 0x10262A, dMuted: 0xA3C2C2, dLine: 0x1F3A3D, dSoft: 0x143A3D, dSoftGold: 0x3A2219,
+                                widgetA: 0x0B6166, widgetB: 0x022326, widgetSubDark: 0x58C2C6, widgetAccentDark: 0x7FD6D9, activity: 0x061314)
+        case .kum:
+            // Light gold (0xF2CF7E) so the countdown stands out on brown; ivory icon with a brown mosque.
+            return ThemePalette(primary: 0x8A5A2B, deep: 0x4A2E14, lift: 0xB07A45, cream: 0xF6EBD3, gold: 0xF2CF7E, goldText: 0xF0D9A8,
+                                darkMosque: 0xA8743E, iconLightA: 0xF6EBD3, iconLightB: 0xD9C39C, iconMosque: 0x6B3F22, iconGold: 0xA8741E,
+                                lBackground: 0xFAF5EA, lText: 0x3B2414, lMuted: 0x7A6552, lLine: 0xEFE5D2, lSoft: 0xF3E6CC, lSoftGold: 0xF7EBCB, lGoldInk: 0x7A5510,
+                                dBackground: 0x17110B, dCard: 0x241A12, dMuted: 0xC4B19B, dLine: 0x3A2C1F, dSoft: 0x3A2A1A, dSoftGold: 0x3A2A12,
+                                widgetA: 0x7A4C20, widgetB: 0x2E1A08, widgetSubDark: 0xD6A257, widgetAccentDark: 0xE8BE78, activity: 0x120D08)
+        }
+    }
+}
+
+struct ThemePalette {
+    let primary, deep, lift, cream, gold, goldText: UInt32
+    let darkMosque, iconLightA, iconLightB, iconMosque, iconGold: UInt32
+    let lBackground, lText, lMuted, lLine, lSoft, lSoftGold, lGoldInk: UInt32
+    let dBackground, dCard, dMuted, dLine, dSoft, dSoftGold: UInt32
+    let widgetA, widgetB, widgetSubDark, widgetAccentDark, activity: UInt32
+}
+
+/// Brand colours of the selected theme (bordo, cream and gold by default).
+enum Theme {
+    private static var p: ThemePalette { AppTheme.current.palette }
+    static var bordo: Color { Color(hex: p.primary) }
+    static var deep: Color { Color(hex: p.deep) }
+    /// A lighter shade of the primary colour, for gradients.
+    static var lift: Color { Color(hex: p.lift) }
+    static var cream: Color { Color(hex: p.cream) }
+    static var gold: Color { Color(hex: p.gold) }
+    static var goldText: Color { Color(hex: p.goldText) }
+
+    static var heroGradient: LinearGradient { LinearGradient(colors: [bordo, deep], startPoint: .topLeading, endPoint: .bottomTrailing) }
 
     #if os(iOS)
-    static let background = adaptive(light: 0xF7EEEA, dark: 0x1A0C10)
-    static let card = adaptive(light: 0xFFFFFF, dark: 0x2A1519)
-    static let text = adaptive(light: 0x3E0F1C, dark: 0xF3E3C3)
-    static let muted = adaptive(light: 0x745D62, dark: 0xBFA8AC)
-    static let line = adaptive(light: 0xF1E6E2, dark: 0x3A2228)
-    static let accent = adaptive(light: 0x7A2438, dark: 0xE0A84B)
-    static let onAccent = adaptive(light: 0xFFFFFF, dark: 0x1A0C10)
-    static let soft = adaptive(light: 0xF7E6E1, dark: 0x3A1A20)
-    static let softGold = adaptive(light: 0xF8E8C8, dark: 0x3A2A12)
-    static let goldInk = adaptive(light: 0x8A5A12, dark: 0xE0A84B)
+    static var background: Color { adaptive(light: p.lBackground, dark: p.dBackground) }
+    static var card: Color { adaptive(light: 0xFFFFFF, dark: p.dCard) }
+    static var text: Color { adaptive(light: p.lText, dark: p.cream) }
+    static var muted: Color { adaptive(light: p.lMuted, dark: p.dMuted) }
+    static var line: Color { adaptive(light: p.lLine, dark: p.dLine) }
+    static var accent: Color { adaptive(light: p.primary, dark: p.gold) }
+    static var onAccent: Color { adaptive(light: 0xFFFFFF, dark: p.dBackground) }
+    static var soft: Color { adaptive(light: p.lSoft, dark: p.dSoft) }
+    static var softGold: Color { adaptive(light: p.lSoftGold, dark: p.dSoftGold) }
+    static var goldInk: Color { adaptive(light: p.lGoldInk, dark: p.gold) }
 
     static func adaptive(light: UInt32, dark: UInt32) -> Color {
         Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
     }
     #else
     static let background = Color.black
-    static let card = Color(hex: 0x1C1416)
+    static var card: Color { Color(hex: p.dCard) }
     static let text = Color.white
-    static let muted = Color(hex: 0xB8A9AC)
-    static let line = Color(hex: 0x2A2427)
-    static let accent = Color(hex: 0xE0A84B)
-    static let onAccent = Color(hex: 0x1A0C10)
-    static let soft = Color(hex: 0x3A1A20)
-    static let softGold = Color(hex: 0x3A2A12)
-    static let goldInk = Color(hex: 0xE0A84B)
+    static var muted: Color { Color(hex: p.dMuted) }
+    static var line: Color { Color(hex: p.dLine) }
+    static var accent: Color { gold }
+    static var onAccent: Color { Color(hex: p.dBackground) }
+    static var soft: Color { Color(hex: p.dSoft) }
+    static var softGold: Color { Color(hex: p.dSoftGold) }
+    static var goldInk: Color { gold }
     #endif
 }
 
@@ -66,12 +147,13 @@ extension UIColor {
 /// The mosque mark from the app icon, drawn as a SwiftUI shape so it stays crisp at any size.
 struct MosqueMark: View {
     var bodyColor: Color = Theme.cream
+    var goldColor: Color = Theme.gold
     var body: some View {
         Canvas { ctx, size in
             let s = min(size.width, size.height) / 100
             func r(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> CGRect { CGRect(x: x * s, y: y * s, width: w * s, height: h * s) }
             let cream = GraphicsContext.Shading.color(bodyColor)
-            let gold = GraphicsContext.Shading.color(Theme.gold)
+            let gold = GraphicsContext.Shading.color(goldColor)
             var body = Path()
             body.addRoundedRect(in: r(15.5, 34, 7, 42), cornerSize: CGSize(width: s, height: s))
             body.addRoundedRect(in: r(77.5, 34, 7, 42), cornerSize: CGSize(width: s, height: s))
@@ -113,9 +195,9 @@ struct AppBadge: View {
         let dark = scheme == .dark
         RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
             .fill(dark ? AnyShapeStyle(LinearGradient(colors: [Color(hex: 0x1E1E1E), Color(hex: 0x070707)], startPoint: .top, endPoint: .bottom))
-                       : AnyShapeStyle(Theme.heroGradient))
+                       : AnyShapeStyle(LinearGradient(colors: [Color(hex: AppTheme.current.palette.iconLightA), Color(hex: AppTheme.current.palette.iconLightB)], startPoint: .topLeading, endPoint: .bottomTrailing)))
             .frame(width: size, height: size)
-            .overlay(MosqueMark(bodyColor: dark ? Color(hex: 0x8E2C45) : Theme.cream).padding(size * 0.08))
+            .overlay(MosqueMark(bodyColor: dark ? Color(hex: AppTheme.current.palette.darkMosque) : Color(hex: AppTheme.current.palette.iconMosque), goldColor: dark ? Theme.gold : Color(hex: AppTheme.current.palette.iconGold)).padding(size * 0.08))
             .overlay {
                 if dark { RoundedRectangle(cornerRadius: size * 0.28, style: .continuous).stroke(.white.opacity(0.08), lineWidth: 0.5) }
             }

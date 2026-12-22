@@ -997,6 +997,7 @@
 		F38A74BB63F80AAC2D7A1053 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Zumrut AppIcon-Gece AppIcon-Firuze AppIcon-Kum";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/NamazVakti.entitlements;
@@ -1033,6 +1034,7 @@
 		F8C7A429CC0425D66A664C37 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Zumrut AppIcon-Gece AppIcon-Firuze AppIcon-Kum";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/NamazVakti.entitlements;

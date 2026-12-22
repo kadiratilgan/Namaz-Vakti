@@ -97,7 +97,7 @@ private struct Hero: View {
     private var ink: Color { light ? Theme.deep : Theme.cream }
     private var label: Color { light ? Theme.bordo.opacity(0.75) : Theme.goldText }
     private var countdownStyle: AnyShapeStyle {
-        light ? AnyShapeStyle(LinearGradient(colors: [Theme.bordo, Color(hex: 0xB5475F)], startPoint: .leading, endPoint: .trailing))
+        light ? AnyShapeStyle(LinearGradient(colors: [Theme.bordo, Theme.lift], startPoint: .leading, endPoint: .trailing))
               : AnyShapeStyle(Theme.gold)
     }
 
@@ -150,7 +150,7 @@ private struct Hero: View {
         let progress = max(0.005, moment.progress(at: now))
         let lit = light ? Theme.bordo : Theme.gold
         let track = light ? Theme.bordo.opacity(0.10) : Theme.cream.opacity(0.14)
-        let grad = AngularGradient(colors: light ? [Color(hex: 0xB5475F), Theme.bordo] : [Theme.gold.opacity(0.55), Theme.gold],
+        let grad = AngularGradient(colors: light ? [Theme.lift, Theme.bordo] : [Theme.gold.opacity(0.55), Theme.gold],
                                    center: .center, startAngle: .degrees(0), endAngle: .degrees(360 * progress))
         return VStack(spacing: 6) {
             GeometryReader { g in

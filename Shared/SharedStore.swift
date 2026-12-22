@@ -40,6 +40,7 @@ enum SharedStore {
         static let autoLocation = "autoLocation"
         static let language = "appLanguage"      // "oto", "tr", "en", "de"
         static let theme = "theme"               // "sistem", "acik", "koyu"
+        static let colorTheme = "colorTheme"     // AppTheme.rawValue: "bordo", "zumrut", "gece", "firuze", "kum"
         static let prayed = "prayed"             // [dayKey: [PrayerKind.rawValue]]
         static let notif = "notifSettings"
         static let special = "specialReminders"

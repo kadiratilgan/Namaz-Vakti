@@ -17,7 +17,8 @@ struct NamazVaktiApp: App {
                 .environment(\.locale, Loc.locale)
                 .preferredColorScheme(state.colorScheme)
                 .tint(Theme.accent)
-                .id(state.language)
+                // A new colour theme or language redraws every screen.
+                .id(state.language + "-" + state.colorTheme.rawValue)
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {

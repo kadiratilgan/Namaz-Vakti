@@ -27,6 +27,12 @@ struct AyarlarView: View {
                             Text(Loc.s("Sistem")).tag("sistem")
                         }
                         .pickerStyle(.segmented)
+                        Text(Loc.s("Renk Teması")).font(.body.weight(.semibold)).foregroundStyle(Theme.text).padding(.top, 6)
+                        HStack(spacing: 0) {
+                            ForEach(AppTheme.allCases) { t in themeButton(t) }
+                        }
+                        Text(Loc.s("Uygulama renkleri, widgetlar ve ana ekran simgesi birlikte değişir."))
+                            .font(.caption).foregroundStyle(Theme.muted)
                         Text(Loc.s("Saat biçimi")).font(.body.weight(.semibold)).foregroundStyle(Theme.text).padding(.top, 6)
                         Picker(Loc.s("Saat biçimi"), selection: $state.timeFormat) {
                             ForEach(TimeFormat.allCases) { Text(Loc.s($0.nameKey)).tag($0) }
@@ -165,6 +171,27 @@ struct AyarlarView: View {
             .buttonStyle(.plain)
             .accessibilityAddTraits(state.language == id ? .isSelected : [])
         }
+    }
+
+    private func themeButton(_ t: AppTheme) -> some View {
+        let p = t.palette
+        let selected = state.colorTheme == t
+        return Button { state.colorTheme = t } label: {
+            VStack(spacing: 6) {
+                RoundedRectangle(cornerRadius: 13, style: .continuous)
+                    .fill(LinearGradient(colors: [Color(hex: p.iconLightA), Color(hex: p.iconLightB)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .frame(width: 50, height: 50)
+                    .overlay(MosqueMark(bodyColor: Color(hex: p.iconMosque), goldColor: Color(hex: p.iconGold)).padding(4))
+                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(selected ? Theme.accent : Color.clear, lineWidth: 2.5).padding(-4))
+                Text(Loc.s(t.nameKey)).font(.caption2.weight(selected ? .bold : .medium))
+                    .foregroundStyle(selected ? Theme.accent : Theme.muted).lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .frame(maxWidth: .infinity, minHeight: 78)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Loc.s(t.nameKey))
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private func linkRow<D: View>(_ title: String, value: String?, subtitle: String?, @ViewBuilder destination: @escaping () -> D) -> some View {
