@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Ramadan imsakiye shown in the calendar tab: the current Ramadan, or the next one.
 struct RamazanImsakiye: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @Environment(\.colorScheme) private var scheme
     @EnvironmentObject private var state: AppState
     @State private var shareFile: SharedFile?
@@ -29,6 +30,7 @@ struct RamazanImsakiye: View {
     }
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         let list = days
         VStack(alignment: .leading, spacing: 12) {
             if let first = list.first, let last = list.last {
@@ -181,6 +183,7 @@ struct ImsakiyePDF {
 }
 
 private struct ImsakiyePage: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     let pdf: ImsakiyePDF
     private let bordo = Color(hex: 0x7A2438)
     private let ink = Color(hex: 0x3E0F1C)
@@ -188,6 +191,7 @@ private struct ImsakiyePage: View {
     private let stripe = Color(hex: 0xF8F1EE)
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .center, spacing: 12) {
                 MosqueMark().frame(width: 34, height: 34)
@@ -240,6 +244,7 @@ private struct ImsakiyePage: View {
 /// During Ramadan: time left until iftar (daytime) or until imsak, the end of suhoor (night).
 /// Hidden outside Ramadan, and on the evening before Eid. In Debug builds it is always shown, for testing.
 private struct FastCountdownCard: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @Environment(\.colorScheme) private var scheme
     @EnvironmentObject private var state: AppState
 
@@ -276,6 +281,7 @@ private struct FastCountdownCard: View {
     }
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         TimelineView(.periodic(from: .now, by: 1)) { ctx in
             if let t = target(at: ctx.date) {
                 let total = max(t.date.timeIntervalSince(t.start), 1)

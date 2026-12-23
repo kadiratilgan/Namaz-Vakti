@@ -1,6 +1,98 @@
 {
   "sourceLanguage" : "tr",
   "strings" : {
+      "Ana ekran simgesi güncelleniyor…": {
+        "extractionState": "manual",
+        "localizations": {
+          "de": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Home-Bildschirmsymbol wird aktualisiert…"
+            }
+          },
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Updating Home Screen icon…"
+            }
+          },
+          "tr": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Ana ekran simgesi güncelleniyor…"
+            }
+          }
+        }
+      },
+      "Ana ekran simgesi değiştirilemedi. Renk teması kaydedildi.": {
+        "extractionState": "manual",
+        "localizations": {
+          "de": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Das Home-Bildschirmsymbol konnte nicht geändert werden. Dein Farbthema wurde gespeichert."
+            }
+          },
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "The Home Screen icon could not be changed. Your color theme is saved."
+            }
+          },
+          "tr": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Ana ekran simgesi değiştirilemedi. Renk teması kaydedildi."
+            }
+          }
+        }
+      },
+      "Simgeyi yeniden dene": {
+        "extractionState": "manual",
+        "localizations": {
+          "de": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Symbol erneut ändern"
+            }
+          },
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Retry icon change"
+            }
+          },
+          "tr": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Simgeyi yeniden dene"
+            }
+          }
+        }
+      },
+      "Bu cihazda ana ekran simgesi değiştirilemiyor. Renk teması kaydedildi.": {
+        "extractionState": "manual",
+        "localizations": {
+          "de": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Auf diesem Gerät kann das Home-Bildschirmsymbol nicht geändert werden. Dein Farbthema wurde gespeichert."
+            }
+          },
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "This device does not allow the Home Screen icon to change. Your color theme is saved."
+            }
+          },
+          "tr": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Bu cihazda ana ekran simgesi değiştirilemiyor. Renk teması kaydedildi."
+            }
+          }
+        }
+      },
     "Renk Teması": {
       "extractionState": "manual",
       "localizations": {

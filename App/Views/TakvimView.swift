@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct TakvimView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
     @State private var mode = 0
     @State private var selected = Date()
@@ -15,6 +16,7 @@ struct TakvimView: View {
     }
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         NavigationStack {
             ScreenScroll {
                 HStack(alignment: .bottom) {
@@ -358,9 +360,11 @@ enum ImportantDays {
 
 /// One row with the next three important days.
 struct UpcomingDaysCard: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     let place: Place
 
     var body: some View {
+        let _ = appColorTheme
         let cal = place.calendar
         let today = cal.startOfDay(for: Date())
         VStack(alignment: .leading, spacing: 8) {

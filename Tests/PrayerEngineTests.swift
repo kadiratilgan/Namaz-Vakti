@@ -2,6 +2,51 @@ import XCTest
 @testable import NamazVakti
 
 final class PrayerEngineTests: XCTestCase {
+    func testWidgetPaletteContrast() {
+        func luminance(_ rgb: UInt32) -> Double {
+            func linear(_ channel: UInt32) -> Double {
+                let v = Double(channel & 255) / 255
+                return v <= 0.04045 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4)
+            }
+            return 0.2126 * linear(rgb >> 16) + 0.7152 * linear(rgb >> 8) + 0.0722 * linear(rgb)
+        }
+        func ratio(_ a: UInt32, _ b: UInt32) -> Double {
+            let x = luminance(a), y = luminance(b)
+            return (max(x, y) + 0.05) / (min(x, y) + 0.05)
+        }
+        // Raw background and a conservative model of the Home Screen sheen.
+        for theme in AppTheme.allCases {
+            let p = theme.palette
+            for base in [p.widgetA, p.widgetB] {
+                let red = min((base >> 16) + 27, 255)
+                let green = min(((base >> 8) & 255) + 27, 255)
+                let blue = min((base & 255) + 27, 255)
+                let sheen = (red << 16) | (green << 8) | blue
+                for background in [base, sheen] {
+                    for color in [p.cream, p.widgetSubLight, p.widgetGoldLight] {
+                        XCTAssertGreaterThanOrEqual(ratio(color, background), 4.5, "\(theme.rawValue) light widget")
+                    }
+                }
+            }
+            for color in [p.cream, p.widgetSubDark, p.gold] {
+                XCTAssertGreaterThanOrEqual(ratio(color, 0x1B1B1B), 4.5, "\(theme.rawValue) dark widget")
+            }
+        }
+    }
+
+    func testLiveActivityThemeStateIsBackwardCompatible() throws {
+        let state = PrayerActivityAttributes.ContentState(currentKey: "fajr", nextKey: "sunrise",
+            currentStart: Date(), nextDate: Date(), showIsland: true, colorThemeID: "firuze")
+        let data = try JSONEncoder().encode(state)
+        XCTAssertEqual(try JSONDecoder().decode(PrayerActivityAttributes.ContentState.self, from: data).colorTheme, .firuze)
+        var old = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        old.removeValue(forKey: "colorThemeID")
+        let oldData = try JSONSerialization.data(withJSONObject: old)
+        let decoded = try JSONDecoder().decode(PrayerActivityAttributes.ContentState.self, from: oldData)
+        XCTAssertNil(decoded.colorThemeID)
+        XCTAssertEqual(decoded.colorTheme, AppTheme.current)
+    }
+
     private let cities: [Place] = [
         Place(lat: 41.0082, lon: 28.9784, city: "İstanbul", tz: "Europe/Istanbul"),
         Place(lat: 39.9334, lon: 32.8597, city: "Ankara", tz: "Europe/Istanbul"),

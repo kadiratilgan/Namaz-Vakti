@@ -17,10 +17,11 @@ struct NamazVaktiApp: App {
                 .environment(\.locale, Loc.locale)
                 .preferredColorScheme(state.colorScheme)
                 .tint(Theme.accent)
-                // A new colour theme or language redraws every screen.
-                .id(state.language + "-" + state.colorTheme.rawValue)
+                .environment(\.appColorTheme, state.colorTheme)
+                // Only a language change recreates the root; colours update in place.
+                .id(state.language)
         }
-        .onChange(of: scenePhase) { _, phase in
+        .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active {
                 state.refreshAll()
                 Self.scheduleRefresh()
@@ -84,10 +85,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 }
 
 struct RootView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
     @State private var tab = 0
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         if state.onboarded {
             TabView(selection: $tab) {
                 VakitlerView()
@@ -95,6 +98,7 @@ struct RootView: View {
                 TakvimView()
                     .tabItem { Label(Loc.s("Takvim"), systemImage: "calendar") }.tag(1)
                 KibleView()
+                    .id(state.colorTheme) // Refresh the compass artwork without changing its code.
                     .tabItem { Label(Loc.s("Kıble"), systemImage: "location.north.circle") }.tag(2)
                 AyarlarView()
                     .tabItem { Label(Loc.s("Ayarlar"), systemImage: "slider.horizontal.3") }.tag(3)
@@ -107,10 +111,12 @@ struct RootView: View {
 
 /// First launch: explains why location and notifications are needed, then asks for them.
 struct OnboardingView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
     @State private var step = 0
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         ZStack {
             Theme.heroGradient.ignoresSafeArea()
             VStack(spacing: 24) {

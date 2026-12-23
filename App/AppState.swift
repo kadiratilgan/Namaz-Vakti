@@ -11,7 +11,9 @@ final class AppState: ObservableObject {
     @Published var language: String { didSet { d.set(language, forKey: K.language); afterChange() } }
     @Published var theme: String { didSet { d.set(theme, forKey: K.theme) } }
     /// Colour theme (app colours, widgets and Home Screen icon together).
-    @Published var colorTheme: AppTheme { didSet { if colorTheme != oldValue { d.set(colorTheme.rawValue, forKey: K.colorTheme); applyColorTheme() } } }
+    @Published private(set) var colorTheme: AppTheme
+    enum IconStatus: Equatable { case idle, changing, failed, unavailable }
+    @Published private(set) var iconStatus: IconStatus = .idle
     @Published var autoLocation: Bool {
         didSet {
             d.set(autoLocation, forKey: K.autoLocation)
@@ -26,6 +28,12 @@ final class AppState: ObservableObject {
         }
     }
     @Published private(set) var locationStatus: String?
+    /// Only real problems are shown as a card. The short "Konum güncelleniyor…" step at every launch is not:
+    /// it appeared for a moment and disappeared, pushing the whole screen down and up (a visible jolt).
+    var locationIssue: String? {
+        guard let s = locationStatus, s != "Konum güncelleniyor…" else { return nil }
+        return s
+    }
     @Published private(set) var locationCurrent = false
     @Published private(set) var notificationIssue = NotificationService.lastIssue
     @Published var notif: NotifSettings { didSet { NotifSettings.stored = notif; reschedule() } }
@@ -150,13 +158,45 @@ final class AppState: ObservableObject {
 
     // MARK: Derived values
 
-    /// Widgets redraw with the new colours; the Home Screen icon follows the theme (iOS shows a short notice).
-    private func applyColorTheme() {
-        SharedStore.reloadWidgets()
+    /// Keep a colour choice even if the native icon request fails: show status and allow retry.
+    /// Write the shared value before publishing, so views and timeline requests see the same palette.
+    func selectColorTheme(_ selected: AppTheme) {
+        guard iconStatus != .changing else { return }
+        if selected != colorTheme {
+            d.set(selected.rawValue, forKey: K.colorTheme)
+            colorTheme = selected
+            SharedStore.reloadWidgets()
+            syncLiveActivity()
+        }
+        syncColorIcon()
+    }
+
+    /// Reconcile the actual SpringBoard icon with the persisted choice. One system request at a time.
+    /// The UI test mode bypasses the system-owned icon confirmation dialog only.
+    func syncColorIcon() {
+        guard iconStatus != .changing else { return }
+        guard !ProcessInfo.processInfo.arguments.contains("-uitest") else { return }
         let app = UIApplication.shared
-        guard app.supportsAlternateIcons, app.alternateIconName != colorTheme.iconName else { return }
-        app.setAlternateIconName(colorTheme.iconName) { error in
-            if let error { print("Alternate icon:", error.localizedDescription) }
+        let requested = colorTheme.iconName
+        guard app.alternateIconName != requested else {
+            iconStatus = .idle
+            return
+        }
+        guard app.supportsAlternateIcons else {
+            iconStatus = .unavailable
+            return
+        }
+        guard app.applicationState == .active else { return }
+        iconStatus = .changing
+        app.setAlternateIconName(requested) { [weak self] error in
+            Task { @MainActor in
+                guard let self else { return }
+                if error == nil && UIApplication.shared.alternateIconName == requested {
+                    self.iconStatus = .idle
+                } else {
+                    self.iconStatus = .failed
+                }
+            }
         }
     }
 
@@ -281,6 +321,8 @@ final class AppState: ObservableObject {
     }
 
     func refreshAll() {
+        // Check an icon mismatch on launch/resume; after a failure let the user retry explicitly.
+        if iconStatus == .idle { syncColorIcon() }
         if autoLocation {
             locationCurrent = false
             if location.isAuthorized {

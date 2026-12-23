@@ -3,6 +3,7 @@ import MapKit
 import CoreLocation
 
 struct AyarlarView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
 
     private var version: String {
@@ -13,6 +14,7 @@ struct AyarlarView: View {
     }
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         NavigationStack {
             ScreenScroll {
                 ScreenTitle(title: Loc.s("Ayarlar"))
@@ -38,6 +40,26 @@ struct AyarlarView: View {
                         }
                         Text(Loc.s("Uygulama renkleri, widgetlar ve ana ekran simgesi birlikte değişir."))
                             .font(.caption).foregroundStyle(Theme.muted)
+                        switch state.iconStatus {
+                        case .idle:
+                            EmptyView()
+                        case .changing:
+                            HStack(spacing: 8) {
+                                ProgressView()
+                                Text(Loc.s("Ana ekran simgesi güncelleniyor…"))
+                            }
+                            .font(.caption).foregroundStyle(Theme.muted)
+                        case .failed:
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(Loc.s("Ana ekran simgesi değiştirilemedi. Renk teması kaydedildi."))
+                                    .font(.caption).foregroundStyle(Theme.muted)
+                                Button(Loc.s("Simgeyi yeniden dene")) { state.syncColorIcon() }
+                                    .font(.footnote.weight(.semibold))
+                            }
+                        case .unavailable:
+                            Text(Loc.s("Bu cihazda ana ekran simgesi değiştirilemiyor. Renk teması kaydedildi."))
+                                .font(.caption).foregroundStyle(Theme.muted)
+                        }
                     }
                 }
                 Card {
@@ -185,7 +207,7 @@ struct AyarlarView: View {
     private func themeButton(_ t: AppTheme) -> some View {
         let p = t.palette
         let selected = state.colorTheme == t
-        return Button { state.colorTheme = t } label: {
+        return Button { state.selectColorTheme(t) } label: {
             VStack(spacing: 6) {
                 RoundedRectangle(cornerRadius: 13, style: .continuous)
                     .fill(LinearGradient(colors: [Color(hex: p.iconLightA), Color(hex: p.iconLightB)], startPoint: .topLeading, endPoint: .bottomTrailing))
@@ -199,6 +221,8 @@ struct AyarlarView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .disabled(state.iconStatus == .changing)
+        .accessibilityIdentifier("colorTheme.\(t.rawValue)")
         .accessibilityLabel(Loc.s(t.nameKey))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
@@ -223,9 +247,11 @@ struct AyarlarView: View {
 // MARK: - Calculation method
 
 struct HesaplamaView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         List {
             Group {
             Section {
@@ -281,6 +307,7 @@ struct HesaplamaView: View {
 // MARK: - Manual location
 
 struct KonumView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
@@ -296,6 +323,7 @@ struct KonumView: View {
     @State private var label = ""
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         List {
             Group {
             Section {
@@ -453,10 +481,12 @@ enum LegalInfo {
 }
 
 struct LegalView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     enum Kind { case privacy }
     let kind: Kind
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         ScreenScroll {
             switch kind {
             case .privacy:

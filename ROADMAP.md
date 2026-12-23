@@ -15,7 +15,17 @@ DSA: uygulama "trader" olarak beyan edildi (15 Ara 2026).
    - `SupportCard.isEnabled = true` (App/Services/TipStore.swift)
    - Ürünler build ile birlikte incelemeye gönderilecek
 2. **Tasarlanmış mağaza görselleri** (TR/DE/EN): marka renkli arka plan, başlık, iPhone çerçevesi; 4–5 görsel, 1206×2622
-## Sonraki sürüm (1.5, build 12) — hazırlananlar
+## Sonraki sürüm (1.5, build 13) — hazırlananlar
+- 23 Ara: 1.5 (build 13) App Store Connect'te oluşturuldu (sürüm id fe7205ce…), Yenilikler + açıklamalar (renk temaları, namaz takibi, Ramazan sayacı) TR/EN/DE güncellendi, inceleme notu 1.5'e göre yazıldı, build 13 bağlandı; kullanıcı incelemeye gönderdi → Waiting for Review.
+- 23 Ara tema: renk teması değişince bazı ekran parçaları (ör. Namaz Takibi çubukları) eski temanın renginde kalıyordu. Tüm ekranlar seçili temayı izleyip anında yeniden çiziliyor.
+- 23 Ara yakındaki camiler: arama 6 yerine 14 dilde (İspanyolca, İtalyanca, Portekizce, Arnavutça, Rusça, Yunanca, Bengalce, Çince eklendi); isim eşleştirmesi büyük/küçük harf ve aksandan bağımsız; adında cami kelimesi geçmeyen yerler (ör. "Eyüp Sultan") en az 3 farklı dil aramasında çıkıyorsa kabul ediliyor.
+- 23 Ara bildirim: Ramazan'da akşam vakti girince "Akşam" ve "İftar (Ramazan)" bildirimleri aynı saniyede iki kez geliyordu. Ayrı iftar bildirimi ve ayarı kaldırıldı; iftarı normal akşam vakti bildirimi bildiriyor.
+- 23 Ara açılış sarsıntısı: her açılışta Vakitler ekranında bir anlığına "Konum güncelleniyor…" kartı çıkıp kayboluyor, tüm ekranı aşağı-yukarı kaydırıyordu (ekran kaydında görüldü). Bu ara adım artık kart olarak gösterilmiyor; sadece gerçek konum sorunları gösteriliyor.
+- 23 Ara: Kullanıcının beş renkli Build 12 projesi temel alındı. Kıble kodu ve ayarları değiştirilmedi.
+- Ayarlar sekmesi renk geçişinde korunur; ikon değişimi seri ve yeniden denenebilir; widget ve mevcut Live Activity için tema durumuyla güncelleme gönderilir.
+- Widget kontrastı artırıldı; ikon görselleri ve uygulamanın beş ana renk paleti değişmedi. TR/EN/DE durum metinleri, iki birim testi ve bir UI testi eklendi. Xcode ve iPhone testi bekliyor.
+
+## 1.5, build 12 — tarihsel notlar
 - 23 Ara widget: sıradaki vakit satırı tüm widgetlarda altın sarısı (koyu modda bordoydu).
 - 23 Ara widget koyu mod: bordo yazılar pembemsi görünüyordu; logodaki bordoya yaklaştırıldı (şehir/alt yazı 0xC9677F→0xC44660, sıradaki vakit 0xD9718A→0xCB4E67). Logodaki koyu bordo siyah zeminde okunmadığı için okunabilir en koyu ton seçildi.
 - 23 Ara widget: şehir adının yanındaki konum simgesi kaldırıldı (sadece süstü; otomatik/elle konumdan bağımsız hep görünüyordu). Artık üç widgetta da aynı başlık, şehir adına daha çok yer.

@@ -70,11 +70,13 @@ final class TipStore: ObservableObject {
 
 /// Card at the bottom of Settings.
 struct SupportCard: View {
+    @Environment(\.appColorTheme) private var appColorTheme
 
     @StateObject private var store = TipStore()
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
+        let _ = appColorTheme
         Card {
           VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {

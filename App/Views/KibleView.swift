@@ -2,9 +2,11 @@ import SwiftUI
 import MapKit
 
 struct KibleView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         NavigationStack {
             KibleContent(location: state.location)
                 .toolbar(.hidden, for: .navigationBar)
@@ -13,6 +15,7 @@ struct KibleView: View {
 }
 
 private struct KibleContent: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
     @ObservedObject var location: LocationService
     @Environment(\.scenePhase) private var scenePhase
@@ -31,6 +34,7 @@ private struct KibleContent: View {
     }
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         let origin = target
         let qibla = origin.map(PrayerEngine.qibla)
         let distance = origin.map(PrayerEngine.distanceToKaaba)
@@ -175,11 +179,13 @@ private struct KibleContent: View {
 
 /// The 1.4 compass: the dial turns with the phone, the gold needle and Kaaba mark show the qibla.
 private struct Compass: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @Environment(\.colorScheme) private var scheme
     let heading: Double
     let qibla: Double
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         let dark = scheme == .dark
         ZStack {
             ZStack {
@@ -241,6 +247,7 @@ private struct Mosque: Identifiable {
 }
 
 private struct NearbyMosques: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     let place: Place
     @State private var mosques: [Mosque] = []
     @State private var loading = true
@@ -250,12 +257,24 @@ private struct NearbyMosques: View {
     private struct SearchID: Equatable { let place: Place; let retry: Int }
 
     /// Apple Maps has no "mosque" category, so we search by name in several languages and keep only real matches.
-    private static let queries = ["mosque", "Moschee", "cami", "mosquée", "moskee", "masjid"]
-    private static let keywords = ["mosque", "moschee", "cami", "camii", "mescid", "mescit", "masjid", "mosquée", "mosquee",
-                                   "moskee", "moské", "moske", "meczet", "džamija", "dzamija", "ditib", "igmg", "vikz", "atib",
-                                   "islam", "مسجد", "جامع"]
+    /// One query per language where mosques are commonly named differently (Apple Maps matches words, not a category).
+    private static let queries = ["mosque", "Moschee", "cami", "mosquée", "moskee", "masjid",
+                                  "mezquita", "moschea", "mesquita", "xhamia", "мечеть", "τζαμί", "মসজিদ", "清真寺"]
+    /// Compared without case or accents (mosquée = mosquee, τζαμί = τζαμι, džamija = dzamija).
+    private static let keywords: [String] = ["mosque", "moschee", "cami", "camii", "mescid", "mescit", "kulliye", "masjid", "masjed",
+                                   "mosquee", "moskee", "moske", "meczet", "dzamija", "џамија", "dzamia", "xhami",
+                                   "mezquita", "moschea", "mesquita", "мечеть", "τζαμι", "মসজিদ", "清真寺",
+                                   "ditib", "igmg", "vikz", "atib", "islam", "مسجد", "جامع"].map { NearbyMosques.fold($0) }
+    /// A place returned by this many different-language searches is a mosque even if its name has none of the words
+    /// above (e.g. "Eyüp Sultan", "Fatih"): Apple Maps itself treats it as one.
+    private static let confirmingHits = 3
+
+    private static func fold(_ s: String) -> String {
+        s.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+    }
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         VStack(alignment: .leading, spacing: 10) {
             SectionTitle(key: "YAKINDAKİ CAMİLER")
             if loading || loadedPlace != place {
@@ -314,6 +333,8 @@ private struct NearbyMosques: View {
         let here = CLLocation(latitude: place.lat, longitude: place.lon)
         let region = MKCoordinateRegion(center: center, latitudinalMeters: 15_000, longitudinalMeters: 15_000)
         var found: [String: Mosque] = [:]
+        var hits: [String: Int] = [:]
+        var named: Set<String> = []
         var successes = 0
         await withTaskGroup(of: [MKMapItem]?.self) { group in
             for q in Self.queries {
@@ -332,21 +353,25 @@ private struct NearbyMosques: View {
             for await result in group {
                 guard let items = result else { continue }
                 successes += 1
+                var seen: Set<String> = []
                 for item in items {
-                    let name = (item.name ?? "").lowercased()
-                    guard Self.keywords.contains(where: { name.contains($0) }) else { continue }
                     let c = item.placemark.coordinate
                     let km = here.distance(from: CLLocation(latitude: c.latitude, longitude: c.longitude)) / 1000
                     guard km <= 25 else { continue }
                     let key = String(format: "%.4f,%.4f", c.latitude, c.longitude)
-                    found[key] = Mosque(id: key, item: item, distance: km)
+                    guard seen.insert(key).inserted else { continue }
+                    hits[key, default: 0] += 1
+                    let name = Self.fold(item.name ?? "")
+                    if Self.keywords.contains(where: { name.contains($0) }) { named.insert(key) }
+                    if found[key] == nil { found[key] = Mosque(id: key, item: item, distance: km) }
                 }
             }
         }
         guard !Task.isCancelled else { return }
         loadedPlace = requestedPlace
         failed = successes == 0
-        mosques = Array(found.values.sorted { $0.distance < $1.distance }.prefix(10))
+        let accepted = found.filter { named.contains($0.key) || (hits[$0.key] ?? 0) >= Self.confirmingHits }
+        mosques = Array(accepted.values.sorted { $0.distance < $1.distance }.prefix(10))
         loading = false
     }
 }

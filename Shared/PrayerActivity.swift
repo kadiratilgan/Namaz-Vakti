@@ -12,6 +12,11 @@ struct PrayerActivityAttributes: ActivityAttributes {
         var showIsland: Bool
         var isEstimated: Bool? = nil
         var timeZoneID: String? = nil
+        var colorThemeID: String? = nil
+
+        var colorTheme: AppTheme {
+            colorThemeID.flatMap(AppTheme.init(rawValue:)) ?? .current
+        }
     }
 
     var city: String

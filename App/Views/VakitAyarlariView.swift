@@ -3,9 +3,11 @@ import SwiftUI
 // MARK: - Fine-tuning the times (presets, high latitude, minute corrections, hijri date)
 
 struct VakitAyarlariView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         List {
             Group {
             Section {
@@ -97,6 +99,7 @@ func choiceRow(_ title: String, _ detail: String?, selected: Bool, action: @esca
 // MARK: - Friday prayer
 
 struct CumaView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
 
     private var fixed: Binding<Bool> {
@@ -114,6 +117,7 @@ struct CumaView: View {
     }
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         List {
             Group {
             Section {
@@ -151,6 +155,7 @@ struct CumaView: View {
 // MARK: - Calendar export
 
 struct TakvimeEkleView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
     @State private var syncing = CalendarExport.isSyncing
     @State private var hasCalendar = CalendarExport.hasSavedCalendar
@@ -159,6 +164,7 @@ struct TakvimeEkleView: View {
     @State private var shareFile: SharedFile?
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         List {
             Group {
             if !SharedStore.placeIsSet {

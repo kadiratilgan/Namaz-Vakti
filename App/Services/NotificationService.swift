@@ -146,10 +146,8 @@ enum NotificationService {
                     items.append(Pending(id: "nv.\(key).suhoor", date: at, title: Loc.s("Sahur (Ramazan)"),
                                          body: Loc.f("İmsak %@", Fmt.time(t.time(.fajr), in: place.timeZone)), category: nil, sound: "bildirim", info: [:], alwaysAllowed: true, priority: 2))
                 }
-                if special.iftar {
-                    items.append(Pending(id: "nv.\(key).iftar", date: t.time(.maghrib), title: Loc.s("İftar (Ramazan)"),
-                                         body: Loc.s("Akşam vaktinde iftar bildirimi"), category: nil, sound: "ezan", info: [:], alwaysAllowed: true, priority: 2))
-                }
+                // No separate iftar notification: the regular "Akşam" prayer notification marks iftar
+                // (it fired at the same second, so users got two alerts at once).
             }
             // Holy nights (from the Umm al-Qura calendar; announced dates can differ by a day)
             if special.holyNights, let name = holyNightKey(on: day, place: place) {

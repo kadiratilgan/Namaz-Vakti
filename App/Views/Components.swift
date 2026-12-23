@@ -1,9 +1,11 @@
 import SwiftUI
 
 struct Card<Content: View>: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     var padding: CGFloat = 14
     @ViewBuilder var content: Content
     var body: some View {
+        let _ = appColorTheme // Invalidate this view when the selected palette changes.
         VStack(alignment: .leading, spacing: 0) { content }
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -12,8 +14,10 @@ struct Card<Content: View>: View {
 }
 
 struct SectionTitle: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     let key: String
     var body: some View {
+        let _ = appColorTheme // Invalidate this view when the selected palette changes.
         Text(Loc.s(key))
             .font(.caption.weight(.bold)).tracking(0.8)
             .foregroundStyle(Theme.muted)
@@ -24,9 +28,11 @@ struct SectionTitle: View {
 }
 
 struct ScreenTitle: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     let title: String
     var subtitle: String?
     var body: some View {
+        let _ = appColorTheme // Invalidate this view when the selected palette changes.
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.system(size: 30, weight: .bold)).foregroundStyle(Theme.text)
             if let subtitle { Text(subtitle).font(.footnote).foregroundStyle(Theme.muted) }
@@ -36,10 +42,12 @@ struct ScreenTitle: View {
 }
 
 struct ToggleRow: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     let title: String
     var subtitle: String?
     @Binding var isOn: Bool
     var body: some View {
+        let _ = appColorTheme // Invalidate this view when the selected palette changes.
         Toggle(isOn: $isOn) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.body.weight(.semibold)).foregroundStyle(Theme.text)
@@ -52,13 +60,19 @@ struct ToggleRow: View {
 }
 
 struct RowDivider: View {
-    var body: some View { Rectangle().fill(Theme.line).frame(height: 1) }
+    @Environment(\.appColorTheme) private var appColorTheme
+    var body: some View {
+        let _ = appColorTheme // Invalidate this view when the selected palette changes.
+        Rectangle().fill(Theme.line).frame(height: 1)
+    }
 }
 
 struct ChipPicker<T: Hashable>: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     let options: [(T, String)]
     @Binding var selection: T
     var body: some View {
+        let _ = appColorTheme // Invalidate this view when the selected palette changes.
         FlowLayout(spacing: 6) {
             ForEach(options, id: \.0) { option in
                 let selected = option.0 == selection
@@ -106,8 +120,10 @@ struct FlowLayout: Layout {
 }
 
 struct ScreenScroll<Content: View>: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @ViewBuilder var content: Content
     var body: some View {
+        let _ = appColorTheme // Invalidate this view when the selected palette changes.
         ScrollView {
             VStack(alignment: .leading, spacing: 16) { content }
                 .padding(.horizontal, 20)
@@ -118,9 +134,11 @@ struct ScreenScroll<Content: View>: View {
 }
 
 struct CheckCircle: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     let checked: Bool
     var size: CGFloat = 30
     var body: some View {
+        let _ = appColorTheme // Invalidate this view when the selected palette changes.
         ZStack {
             Circle().fill(checked ? Theme.accent : Color.clear)
             Circle().stroke(checked ? Theme.accent : Theme.muted.opacity(0.5), lineWidth: 2)
@@ -134,12 +152,14 @@ struct CheckCircle: View {
 
 /// Bordo gradient in dark mode, frosted glass with soft colour glow in light mode.
 struct HeroBackground: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @Environment(\.colorScheme) private var scheme
     var cornerRadius: CGFloat = 28
     /// Matches the app icon: bordo in light mode, dark grey in dark mode.
     var brand = false
 
     var body: some View {
+        let _ = appColorTheme // Invalidate this view when the selected palette changes.
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         if brand {
             ZStack {

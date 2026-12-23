@@ -15,8 +15,8 @@ struct NamazVaktiWidgetBundle: WidgetBundle {
 }
 
 private extension View {
-    func brandBackground() -> some View {
-        containerBackground(for: .widget) { WidgetBackground() }
+    func brandBackground(_ theme: AppTheme) -> some View {
+        containerBackground(for: .widget) { WidgetBackground(theme: theme) }
     }
 }
 
@@ -24,21 +24,25 @@ private extension View {
 /// near-black with bordo and gold in dark mode.
 struct WidgetPalette {
     let light: Bool
-    init(_ scheme: ColorScheme) { light = scheme == .light }
-    var ink: Color { Theme.cream }
-    var sub: Color { light ? Theme.goldText : Color(hex: AppTheme.current.palette.widgetSubDark) }
-    var gold: Color { Theme.gold }
-    /// The next prayer is highlighted in gold in every widget, light or dark (like the countdown).
-    var accent: Color { Theme.gold }
+    let palette: ThemePalette
+    init(_ scheme: ColorScheme, theme: AppTheme) {
+        light = scheme == .light
+        palette = theme.palette
+    }
+    var ink: Color { Color(hex: palette.cream) }
+    var sub: Color { Color(hex: light ? palette.widgetSubLight : palette.widgetSubDark) }
+    var gold: Color { Color(hex: light ? palette.widgetGoldLight : palette.gold) }
+    var accent: Color { gold }
 }
 
 private struct WidgetBackground: View {
     @Environment(\.colorScheme) private var scheme
+    let theme: AppTheme
     var body: some View {
         if scheme == .light {
             // Matched to the icon as iOS shows it on the Home Screen (measured on a screenshot): the widget gets
             // more of iOS's light sheen than the icon, so its colours start a little darker, top to bottom like the icon.
-            LinearGradient(colors: [Color(hex: AppTheme.current.palette.widgetA), Color(hex: AppTheme.current.palette.widgetB)], startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [Color(hex: theme.palette.widgetA), Color(hex: theme.palette.widgetB)], startPoint: .top, endPoint: .bottom)
         } else {
             // iOS adds its own top-lit sheen to Home Screen widgets (about +27 at the top, +12 at the bottom).
             // Pure black underneath ends up at the icon's own near-black (measured ~26 → 10 on the icon).
@@ -62,7 +66,7 @@ struct NextPrayerWidget: Widget {
 
 struct NextPrayerView: View {
     @Environment(\.colorScheme) private var scheme
-    private var p: WidgetPalette { WidgetPalette(scheme) }
+    private var p: WidgetPalette { WidgetPalette(scheme, theme: entry.colorTheme) }
     @Environment(\.widgetFamily) private var family
     let entry: PrayerEntry
 
@@ -71,9 +75,9 @@ struct NextPrayerView: View {
         case .accessoryCircular: LockNextCircular(entry: entry).containerBackground(for: .widget) { Color.clear }
         case .accessoryRectangular: LockNextRectangular(entry: entry).containerBackground(for: .widget) { Color.clear }
         case .accessoryInline: LockNextInline(entry: entry).containerBackground(for: .widget) { Color.clear }
-        case .systemMedium: medium.brandBackground()
-        case .systemLarge: large.brandBackground()
-        default: small.brandBackground()
+        case .systemMedium: medium.brandBackground(entry.colorTheme)
+        case .systemLarge: large.brandBackground(entry.colorTheme)
+        default: small.brandBackground(entry.colorTheme)
         }
     }
 
@@ -166,11 +170,11 @@ struct NextPrayerView: View {
             Image(systemName: k.symbol).font(.system(size: 10, weight: .semibold)).frame(width: 14)
                 .foregroundStyle(isNext ? p.gold : p.sub)
             Text(k.name).font(.system(size: 12, weight: isNext ? .bold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
+                .foregroundStyle(isNext ? p.gold : passed ? p.sub : p.ink)
             Spacer(minLength: 2)
             Text(t.formattedTime(k, in: entry.place.timeZone)).font(.system(size: 12, weight: .bold, design: .rounded)).monospacedDigit()
-                .foregroundStyle(isNext ? p.gold : p.ink)
+                .foregroundStyle(isNext ? p.gold : passed ? p.sub : p.ink)
         }
-        .opacity(passed ? 0.45 : 1)
         .frame(height: 20)
     }
 
@@ -207,7 +211,11 @@ struct NextPrayerView: View {
                         .font(.subheadline)
                         .foregroundStyle(k == entry.moment?.next ? p.accent : p.ink)
                         .padding(.horizontal, 10).frame(height: 28)
-                        .background(k == entry.moment?.current && t.day == entry.moment?.currentDay ? p.gold.opacity(0.16) : Color.clear, in: RoundedRectangle(cornerRadius: 8))
+                        .background {
+                            if k == entry.moment?.current && t.day == entry.moment?.currentDay {
+                                RoundedRectangle(cornerRadius: 8).strokeBorder(p.gold.opacity(0.6), lineWidth: 1)
+                            }
+                        }
                     }
                 }
             }
@@ -231,7 +239,7 @@ struct NextPrayerView: View {
 struct SixTimesWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "SixTimes", provider: PrayerProvider()) { entry in
-            LocatedOr(entry: entry) { SixTimesView(entry: entry).brandBackground() }
+            LocatedOr(entry: entry) { SixTimesView(entry: entry).brandBackground(entry.colorTheme) }
         }
         .configurationDisplayName(Loc.s("Günün vakitleri"))
         .description(Loc.s("Altı vakit küçük bir karede"))
@@ -241,7 +249,7 @@ struct SixTimesWidget: Widget {
 
 struct SixTimesView: View {
     @Environment(\.colorScheme) private var scheme
-    private var p: WidgetPalette { WidgetPalette(scheme) }
+    private var p: WidgetPalette { WidgetPalette(scheme, theme: entry.colorTheme) }
     @Environment(\.widgetRenderingMode) private var mode
     let entry: PrayerEntry
 
@@ -283,13 +291,13 @@ struct SixTimesView: View {
             Spacer(minLength: 2)
             Text(t.formattedTime(k, in: entry.place.timeZone)).font(.system(size: 12, weight: .bold, design: .rounded)).monospacedDigit()
         }
-        .foregroundStyle(full ? (isNext ? p.accent : p.ink) : Color.primary)
-        .opacity(passed ? 0.45 : 1)
+        .foregroundStyle(full ? (isNext ? p.accent : passed ? p.sub : p.ink) : Color.primary)
+        .opacity(!full && passed ? 0.85 : 1)
         .padding(.horizontal, 5).frame(height: 18)
         .background {
             // In the clear / tinted styles a filled background turns into a white block, so outline it instead.
             if isNext {
-                if full { shape.fill(p.gold.opacity(0.2)) } else { shape.stroke(Color.primary.opacity(0.6), lineWidth: 1) }
+                if full { shape.strokeBorder(p.gold.opacity(0.8), lineWidth: 1) } else { shape.stroke(Color.primary.opacity(0.6), lineWidth: 1) }
             }
         }
         .widgetAccentable(isNext)
@@ -479,25 +487,26 @@ struct PrayerLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: PrayerActivityAttributes.self) { context in
             let s = context.state
+            let palette = s.colorTheme.palette
             let current = PrayerKind(rawValue: s.currentKey) ?? .dhuhr
             let next = PrayerKind(rawValue: s.nextKey) ?? .asr
             let stale = context.isStale || s.nextDate <= Date()
             let zone = s.timeZoneID.flatMap(TimeZone.init(identifier:)) ?? SharedStore.place.timeZone
             VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 12) {
-                    AppBadge(size: 40)
+                    AppBadge(size: 40, colorTheme: s.colorTheme)
                     VStack(alignment: .leading, spacing: 2) {
                         if stale {
-                            Text(verbatim: context.attributes.city).font(.caption).foregroundStyle(Theme.goldText)
-                            Text(Loc.s("Güncellemek için uygulamayı aç.")).font(.headline).foregroundStyle(Theme.cream)
+                            Text(verbatim: context.attributes.city).font(.caption).foregroundStyle(Color(hex: palette.goldText))
+                            Text(Loc.s("Güncellemek için uygulamayı aç.")).font(.headline).foregroundStyle(Color(hex: palette.cream))
                         } else {
-                            Text(Loc.f("%@ vakti devam ediyor", current.name)).font(.caption).foregroundStyle(Theme.goldText)
-                            Text(Loc.s(next.untilKey)).font(.headline).foregroundStyle(Theme.cream)
+                            Text(Loc.f("%@ vakti devam ediyor", current.name)).font(.caption).foregroundStyle(Color(hex: palette.goldText))
+                            Text(Loc.s(next.untilKey)).font(.headline).foregroundStyle(Color(hex: palette.cream))
                         }
                     }
                     Spacer()
                     if !stale {
-                        Countdown(to: s.nextDate).font(.system(size: 28, weight: .bold, design: .rounded)).foregroundStyle(Theme.gold)
+                        Countdown(to: s.nextDate).font(.system(size: 28, weight: .bold, design: .rounded)).foregroundStyle(Color(hex: palette.gold))
                             .multilineTextAlignment(.trailing).frame(maxWidth: 110)
                     }
                 }
@@ -505,21 +514,22 @@ struct PrayerLiveActivity: Widget {
                 ProgressView(timerInterval: s.currentStart...max(s.currentStart.addingTimeInterval(1), s.nextDate), countsDown: false) {
                     EmptyView()
                 } currentValueLabel: { EmptyView() }
-                .tint(Theme.gold)
+                .tint(Color(hex: palette.gold))
                 HStack {
                     Text(verbatim: "\(current.name) \(Fmt.time(s.currentStart, in: zone))")
                     Spacer()
                     Text(verbatim: "\(next.name) \((s.isEstimated == true ? "~" : "") + Fmt.time(s.nextDate, in: zone))")
                 }
-                .font(.caption).foregroundStyle(Theme.goldText)
-                if s.isEstimated == true { Text(Loc.s("Tahmini Vakitler")).font(.caption2).foregroundStyle(Theme.goldText) }
+                .font(.caption).foregroundStyle(Color(hex: palette.goldText))
+                if s.isEstimated == true { Text(Loc.s("Tahmini Vakitler")).font(.caption2).foregroundStyle(Color(hex: palette.goldText)) }
                 }
             }
             .padding(16)
-            .activityBackgroundTint(Color(hex: AppTheme.current.palette.activity))
-            .activitySystemActionForegroundColor(Theme.cream)
+            .activityBackgroundTint(Color(hex: palette.activity))
+            .activitySystemActionForegroundColor(Color(hex: palette.cream))
         } dynamicIsland: { context in
             let s = context.state
+            let palette = s.colorTheme.palette
             let next = PrayerKind(rawValue: s.nextKey) ?? .asr
             let stale = context.isStale || s.nextDate <= Date()
             let zone = s.timeZoneID.flatMap(TimeZone.init(identifier:)) ?? SharedStore.place.timeZone
@@ -527,30 +537,30 @@ struct PrayerLiveActivity: Widget {
                 // With "Dynamic Island'da göster" off, the expanded view stays empty as well.
                 DynamicIslandExpandedRegion(.leading) {
                     if s.showIsland {
-                        if stale { Image(systemName: "arrow.clockwise").foregroundStyle(Theme.gold) }
-                        else { Label(next.name, systemImage: next.symbol).font(.headline).foregroundStyle(Theme.gold) }
+                        if stale { Image(systemName: "arrow.clockwise").foregroundStyle(Color(hex: palette.gold)) }
+                        else { Label(next.name, systemImage: next.symbol).font(.headline).foregroundStyle(Color(hex: palette.gold)) }
                     }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     if s.showIsland && !stale {
-                        Countdown(to: s.nextDate).font(.headline).foregroundStyle(Theme.gold).frame(maxWidth: 90)
+                        Countdown(to: s.nextDate).font(.headline).foregroundStyle(Color(hex: palette.gold)).frame(maxWidth: 90)
                     }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     if s.showIsland {
-                        if stale { Text(Loc.s("Güncellemek için uygulamayı aç.")).font(.caption).foregroundStyle(Theme.goldText) }
-                        else { Text(verbatim: "\(context.attributes.city) · \(next.name) \((s.isEstimated == true ? "~" : "") + Fmt.time(s.nextDate, in: zone))").font(.caption).foregroundStyle(Theme.goldText) }
+                        if stale { Text(Loc.s("Güncellemek için uygulamayı aç.")).font(.caption).foregroundStyle(Color(hex: palette.goldText)) }
+                        else { Text(verbatim: "\(context.attributes.city) · \(next.name) \((s.isEstimated == true ? "~" : "") + Fmt.time(s.nextDate, in: zone))").font(.caption).foregroundStyle(Color(hex: palette.goldText)) }
                     }
                 }
             } compactLeading: {
                 // "Dynamic Island'da göster" off: the island stays empty; the countdown is only on the lock screen.
-                if s.showIsland { Image(systemName: stale ? "arrow.clockwise" : s.isEstimated == true ? "exclamationmark.triangle" : next.symbol).foregroundStyle(Theme.gold) }
+                if s.showIsland { Image(systemName: stale ? "arrow.clockwise" : s.isEstimated == true ? "exclamationmark.triangle" : next.symbol).foregroundStyle(Color(hex: palette.gold)) }
             } compactTrailing: {
                 if s.showIsland && !stale {
-                    Countdown(to: s.nextDate).font(.caption.bold()).foregroundStyle(Theme.gold).frame(maxWidth: 56)
+                    Countdown(to: s.nextDate).font(.caption.bold()).foregroundStyle(Color(hex: palette.gold)).frame(maxWidth: 56)
                 }
             } minimal: {
-                if s.showIsland { Image(systemName: stale ? "arrow.clockwise" : "clock").foregroundStyle(Theme.gold) }
+                if s.showIsland { Image(systemName: stale ? "arrow.clockwise" : "clock").foregroundStyle(Color(hex: palette.gold)) }
             }
         }
     }
@@ -578,7 +588,7 @@ struct LocatedOr<Content: View>: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .containerBackground(for: .widget) { Color.clear }
             default:
-                let p = WidgetPalette(scheme)
+                let p = WidgetPalette(scheme, theme: entry.colorTheme)
                 VStack(alignment: .leading, spacing: 6) {
                     Image(systemName: "location.slash.fill").font(.title2).foregroundStyle(p.gold)
                     Spacer(minLength: 0)
@@ -587,7 +597,7 @@ struct LocatedOr<Content: View>: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                .brandBackground()
+                .brandBackground(entry.colorTheme)
             }
         }
     }

@@ -29,7 +29,7 @@ enum LiveActivityService {
         let state = PrayerActivityAttributes.ContentState(
             currentKey: m.current.rawValue, nextKey: m.next.rawValue,
             currentStart: m.currentStart, nextDate: m.nextDate, showIsland: island, isEstimated: m.isEstimated,
-            timeZoneID: place.timeZone.identifier)
+            timeZoneID: place.timeZone.identifier, colorThemeID: AppTheme.current.rawValue)
         let content = ActivityContent(state: state, staleDate: m.nextDate)
 
         if let existing = activities.first, existing.attributes.city == place.city {

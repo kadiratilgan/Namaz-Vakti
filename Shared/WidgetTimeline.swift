@@ -10,14 +10,15 @@ struct PrayerEntry: TimelineEntry {
     /// False while the user's location is unknown (no permission, no city chosen): the widgets then ask
     /// for a city instead of showing times for the example city.
     var located: Bool = true
+    var colorTheme: AppTheme = .current
 
-    static func make(at date: Date) -> PrayerEntry {
+    static func make(at date: Date, colorTheme: AppTheme = .current) -> PrayerEntry {
         let place = SharedStore.place
         let times = PrayerEngine.times(for: date, place: place)
         return PrayerEntry(
             date: date, place: place, times: times,
             moment: PrayerEngine.moment(at: date, place: place),
-            located: SharedStore.placeIsSet)
+            located: SharedStore.placeIsSet, colorTheme: colorTheme)
     }
 }
 
@@ -40,7 +41,8 @@ struct PrayerProvider: TimelineProvider {
                 if update > now { dates.append(update) }
             }
         }
-        let entries = Array(Set(dates)).sorted().prefix(16).map { PrayerEntry.make(at: $0) }
+        let colorTheme = AppTheme.current
+        let entries = Array(Set(dates)).sorted().prefix(16).map { PrayerEntry.make(at: $0, colorTheme: colorTheme) }
         let refresh = now.addingTimeInterval(6 * 3600)
         completion(Timeline(entries: Array(entries), policy: .after(min(refresh, entries.last?.date ?? refresh))))
     }
@@ -100,7 +102,7 @@ struct AccessoryRectangularView: View {
                 Text(verbatim: "\(m.next.name.uppercased(with: Loc.locale)) \(m.estimatePrefix + Fmt.time(m.nextDate, in: entry.place.timeZone))")
                     .font(.headline).widgetAccentable()
                 Countdown(to: m.nextDate).font(.body)
-                ProgressView(value: m.progress(at: entry.date)).tint(Theme.gold)
+                ProgressView(value: m.progress(at: entry.date)).tint(Color(hex: entry.colorTheme.palette.gold))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }

@@ -32,6 +32,30 @@ final class ScreenshotTests: XCTestCase {
         app.terminate()
     }
 
+    func testColorThemeKeepsSettingsSelectedAndPersists() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uitest", "-lang", "tr", "-theme", "acik"]
+        app.launch()
+        let settings = app.tabBars.buttons.element(boundBy: 3)
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+        let firuze = app.buttons["colorTheme.firuze"]
+        XCTAssertTrue(firuze.waitForExistence(timeout: 5))
+        firuze.tap()
+        XCTAssertTrue(settings.isSelected)
+        XCTAssertTrue(firuze.exists)
+        let kum = app.buttons["colorTheme.kum"]
+        XCTAssertTrue(kum.exists)
+        kum.tap()
+        XCTAssertTrue(settings.isSelected)
+        app.terminate()
+        app.launch()
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        XCTAssertTrue(app.buttons["colorTheme.kum"].isSelected)
+        app.buttons["colorTheme.bordo"].tap()
+        app.terminate()
+    }
+
     func testTurkishLight() { run(lang: "tr", theme: "acik") }
     func testTurkishDark() { run(lang: "tr", theme: "koyu") }
     func testGerman() { run(lang: "de", theme: "acik") }

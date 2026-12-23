@@ -2,9 +2,11 @@ import SwiftUI
 
 /// Home: the current prayer time with the time left until it ends, then today's times.
 struct VakitlerView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         NavigationStack {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 content(now: context.date)
@@ -18,8 +20,9 @@ struct VakitlerView: View {
         ScreenScroll {
             header
             if !SharedStore.placeIsSet { noLocationNotice }
-            if let status = state.locationStatus {
+            if let status = state.locationIssue {
                 Card { Text(Loc.s(status)).font(.footnote).foregroundStyle(Theme.muted) }
+                    .transition(.opacity)
             }
             if let issue = state.notificationIssue, state.notif.master {
                 Card {
@@ -88,6 +91,7 @@ struct VakitlerView: View {
 }
 
 private struct Hero: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
     @Environment(\.colorScheme) private var scheme
     let now: Date
@@ -102,6 +106,7 @@ private struct Hero: View {
     }
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -198,12 +203,14 @@ private struct Hero: View {
 }
 
 private struct TimesList: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
     let now: Date
     let times: DayTimes
     let moment: PrayerMoment
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         VStack(alignment: .leading, spacing: 6) {
             Text(Loc.s("Bugünün vakitleri")).font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)
                 .textCase(.uppercase).padding(.leading, 6)
@@ -287,6 +294,7 @@ private struct TimesList: View {
 
 /// Prayer tracker: today's progress and the last seven days. Data stays on the device.
 private struct PrayerTracker: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
     let now: Date
 
@@ -310,6 +318,7 @@ private struct PrayerTracker: View {
     }
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         let today = state.prayedCount(on: now)
         VStack(alignment: .leading, spacing: 6) {
             Text(Loc.s("Namaz Takibi")).font(.footnote.weight(.semibold)).foregroundStyle(Theme.muted)

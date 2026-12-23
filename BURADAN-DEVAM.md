@@ -1,10 +1,19 @@
 # Namaz Vakti – Buradan devam
 
 Bu klasör, App Store'da yayında olan **Namaz Vakti** iPhone uygulamasının tüm kaynak kodudur
-(yayında 1.4, build 9 — 19 Ara 2026). Sonraki sürüm 1.5, build numarası 12 olarak hazırlanmıştır (henüz yayımlanmadı).
+(yayında 1.4, build 9 — 19 Ara 2026). Sonraki sürüm 1.5, build numarası 13 olarak hazırlanmıştır (henüz yayımlanmadı).
 Başka bir yapay zekâ aracıyla (Claude Code, Codex, Cursor vb.) devam ederken bu dosyayı ilk olarak okut.
 
-## 1.5 Build 12 (22 Ara 2026)
+## 1.5 Build 13 (23 Ara 2026)
+- Kaynak: kullanıcının beş renk temalı güncel Build 12 ZIP dosyası. Kıble pusulası ve konum kaynakları kullanıcının istediği gibi aynen bırakıldı; önceki kıble incelemesindeki sorunlar bu pakette düzeltilmedi.
+- Renk teması değişiminde Ayarlar sekmesinin ve kaydırma durumunun korunması için renk değişimi kök ekranı yeniden oluşturmuyor. Ortak UI bileşenleri tema değişimini izliyor.
+- iOS simge isteği tek seferde bir tane; başarısızlık veya desteklenmeme durumunda açık bilgi ve yeniden deneme (desteklenen cihazlarda). Açılışta/aktifleşmede uyum kontrolü.
+- Widget zaman çizelgesi temayı kaydediyor; canlı etkinliğin içerik durumuna tema eklenip mevcut etkinliğe güncelleme gönderiliyor. iOS güncellemelerin gösterim zamanını yönetir.
+- Widget yazılarının kontrastı artırıldı. Firuze ve Kum açık widget arka planı hafif koyulaştırıldı; açık widget altın/açıklama tonları ve koyu Bordo açıklama tonu iyileştirildi. Logolar, uygulama paletleri ve ürünler korunuyor.
+- 2 XCTest ve 1 UI regresyon testi eklendi. Kaynak/yapılandırma kontrolleri ve sayısal kontrast denetimi yapıldı; Xcode, XCTest ve gerçek iPhone üzerinde test henüz yapılmadı.
+- Önce Xcode Run, renk geçişlerini ve ana ekran/kilit ekranını cihazda dene, Product > Test; ardından 1.5 (13) Archive.
+
+## 1.5 Build 12 (22 Ara 2026) — önceki tarihsel notlar (kullanıcı daha sonra pusula tasarımını değiştirdi)
 - Kıble ekranı yalnızca Kâbe'ye dönülmesi gereken açıyı gösteren tek dinamik oka dönüştürüldü. Kuzey yalnızca hesaplama referansıdır.
 - Cihazın gerçek ve güncel GPS konumu kıble için öncelikli; izin yoksa seçili şehir ve WMM2025 manyetik sapma düzeltmesi kullanılır. Namaz vakti şehri değiştirilmez.
 - GPS kesilmesi geçerli pusula verisini silmez; son ölçüm 30 saniye sonra yaklaşık olarak işaretlenir ve sensör yeniden başlatılabilir. Eski, düşük hassasiyetli veya doğrulanmamış konumla kesin yön onayı verilmez.

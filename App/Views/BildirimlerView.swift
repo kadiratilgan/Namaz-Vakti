@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct BildirimlerView: View {
+    @Environment(\.appColorTheme) private var appColorTheme
     @EnvironmentObject private var state: AppState
     @State private var open: PrayerKind? = .asr
     @State private var tested = false
@@ -9,6 +10,7 @@ struct BildirimlerView: View {
     @State private var testFailed = false
 
     var body: some View {
+        let _ = appColorTheme // Redraw with the selected colour theme.
         ScreenScroll {
             ScreenTitle(title: Loc.s("Bildirimler"),
                         subtitle: Loc.f("%lld vakit açık · %@ saatine göre", PrayerKind.allCases.filter { state.notif.setting($0).on }.count, state.place.city))
@@ -28,8 +30,6 @@ struct BildirimlerView: View {
                     ToggleRow(title: Loc.s("Cuma namazı"), subtitle: fridaySubtitle, isOn: $state.special.friday)
                     RowDivider()
                     ToggleRow(title: Loc.s("Sahur (Ramazan)"), subtitle: Loc.s("İmsaktan 45 dk önce uyandırır"), isOn: $state.special.suhoor)
-                    RowDivider()
-                    ToggleRow(title: Loc.s("İftar (Ramazan)"), subtitle: Loc.s("Akşam vaktinde iftar bildirimi"), isOn: $state.special.iftar)
                     RowDivider()
                     ToggleRow(title: Loc.s("Kandiller ve dini günler"), subtitle: Loc.s("Bir gün önce akşam vaktinde"), isOn: $state.special.holyNights)
                     RowDivider()
